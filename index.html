@@ -66,17 +66,29 @@
             </div>
         </nav>
 
-        <!-- Page intro (hero) -->
-        <!-- פתיח העמוד -->
-        <div class="container">
-            <h1>יש חבילה בשבילך!</h1>
-            <p>ועוד כמה דברים שכדאי לדעת...</p>
-            <p>כל משלוח מגיע עם סיפור. לפעמים הוא בדיוק מה שהזמנו, ולפעמים... קצת פחות.</p>
-            <p>כאן תלמדו מה לבדוק, איך לזהות חריגות ואיך לדווח עליהן. בלי ניחושים ובלי הפתעות במחסן.</p>
+        <!-- Page intro (hero): fills the screen, content centered in height (Bootstrap flex). The text column leaves room for the conveyor that will be added later -->
+        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ). עמודת הטקסט משאירה מקום למסוע שיתווסף בהמשך -->
+        <div class="hero d-flex align-items-center py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <h1>יש חבילה בשבילך!</h1>
 
-            <!-- Link as a button - scrolls to the first section -->
-            <!-- קישור בעיצוב של כפתור – מוביל למקטע הראשון -->
-            <a href="#package-intro" class="btn btn-secondary btn-lg">יאללה נתחיל?</a>
+                        <!-- Subtitle in the decorative font -->
+                        <!-- תת-כותרת בפונט הדקורטיבי -->
+                        <p class="decorative-line">ועוד כמה דברים שכדאי לדעת. . .</p>
+
+                        <!-- Intro text, a little bigger (Bootstrap lead) -->
+                        <!-- טקסט הפתיחה, מעט גדול יותר (מחלקה של בוטסטרפ לטקסט פתיחה) -->
+                        <p class="lead">כל משלוח מגיע עם סיפור. לפעמים הוא בדיוק מה שהזמנו, ולפעמים... קצת פחות.</p>
+                        <p class="lead">כאן תלמדו מה לבדוק, איך לזהות חריגות ואיך לדווח עליהן. בלי ניחושים ובלי הפתעות במחסן.</p>
+
+                        <!-- Link as a button (our orange pill) – scrolls to the first section -->
+                        <!-- קישור בעיצוב של כפתור (הגלולה הכתומה שלנו) – מוביל למקטע הראשון -->
+                        <a href="#package-intro" class="btn btn-lg btn-beam mt-3">יאללה נתחיל?</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -182,22 +194,186 @@
             </div>
         </section>
 
-        <!-- Sections 2-5: only titles for now, the content will be added later -->
-        <!-- מקטעים 2 עד 5: בינתיים רק כותרות, התוכן יתווסף בהמשך -->
+        <!-- Section 2: What to check – explanation video and a checklist of the 3 checks -->
+        <!-- מקטע 2: מה בודקים – סרטון הסבר וצ'קליסט של 3 הבדיקות -->
         <section id="what-to-check" class="py-5 border-top border-3" aria-labelledby="what-to-check-title">
-            <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
+            <div class="container">
+                <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
+                <p>לפני שמדווחים על קבלת הסחורה, צריך לוודא שלא פספסנו משהו בדרך. אז מה בדיוק בודקים?</p>
+
+                <!-- Centered column for the video and the checklist (Bootstrap grid: full width on small screens, narrower on large screens) -->
+                <!-- עמודה ממורכזת לסרטון ולצ'קליסט (הטבלה של בוטסטרפ: רוחב מלא במסך קטן, צרה יותר במסך גדול) -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+
+                        <!-- Explanation video: browser controls, no autoplay, loads only basic info until played. The captions are burned into the video -->
+                        <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון -->
+                        <video class="guide-video" controls preload="metadata" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                            <source src="assets/videos/tsomet_video_v4.mp4" type="video/mp4">
+                            הדפדפן שלך לא תומך בהצגת סרטונים.
+                        </video>
+
+                        <!-- The checklist: 3 checks, each with a check square drawn in the CSS (not clickable) -->
+                        <!-- הצ'קליסט: 3 בדיקות, לכל אחת ריבוע עם וי שמצויר בעיצוב (לא לחיץ) -->
+                        <h3 class="mt-5">הצ'קליסט שיציל את המשלוח</h3>
+                        <ul class="checklist">
+                            <li><strong>אריזה</strong> האם הקרטון שלם וללא פגמים?</li>
+                            <li><strong>כמות</strong> האם הכמות שספרתם תואמת למה שהוזמן ולמה שכתוב על התעודה?</li>
+                            <li><strong>סוג ודגם</strong> האם הפריט שבקרטון תואם למה שהוזמן ולמה שכתוב על התעודה?</li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- Section 3: How to report – a guided walkthrough inside a sample warehouse system (the learner only watches and moves between steps) -->
+        <!-- מקטע 3: איך מדווחים – סיור מודרך בתוך מערכת מחסן לדוגמה (הלומד רק צופה ומתקדם בין השלבים) -->
         <section id="how-to-report" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
-            <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
+            <div class="container">
+                <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
+
+                <!-- Note: this is an illustration only, not an official procedure -->
+                <!-- הבהרה: זו המחשה בלבד, לא נוהל רשמי -->
+                <p class="small text-body-secondary">ההדגמה מציגה מערכת לדוגמה בלבד, לצורכי למידה.</p>
+
+                <!-- General instruction for the guide (always shown) -->
+                <!-- הנחיה כללית למדריך (מוצגת תמיד) -->
+                <p class="small mt-2">סיימו את 5 השלבים כדי להמשיך</p>
+
+
+                <!-- The guide: progress, the sample system screen, the explanation bubble and the step buttons -->
+                <!-- המדריך: התקדמות, מסך המערכת לדוגמה, בועת ההסבר וכפתורי השלבים -->
+                <div class="wms-guide">
+
+                    <!-- Progress: step number + Bootstrap progress bar (the JS will update both) -->
+                    <!-- התקדמות: מספר השלב ופס ההתקדמות של בוטסטרפ (הקוד יעדכן את שניהם) -->
+                    <p id="guide-step-counter" class="mb-1">שלב 1 מתוך 5</p>
+                    <div class="progress mb-3" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5">
+                        <div class="progress-bar" id="guide-progress-bar"></div>
+                    </div>
+
+                    <!-- The sample system screen. It is a picture for screen readers (role="img"), because its fields cannot be used – the explanation comes from the bubble.
+                         Each area that can be highlighted has data-step with its step number -->
+                    <!-- מסך המערכת לדוגמה. עבור קורא מסך הוא תמונה, כי אי אפשר להשתמש בשדות שלו – ההסבר מגיע מהבועה.
+                         לכל אזור שאפשר להדגיש יש סימון עם מספר השלב שלו -->
+                    <div class="wms-screen" role="img" aria-label="הדמיה של מסך קבלת סחורה במערכת ניהול מחסן">
+
+                        <!-- Side menu of the sample system -->
+                        <!-- תפריט הצד של המערכת לדוגמה -->
+                        <div class="wms-sidebar">
+                            <ul>
+                                <li>לוח בקרה</li>
+                                <li class="wms-sidebar-active">קבלת סחורה</li>
+                                <li>מלאי</li>
+                                <li>דוחות</li>
+                            </ul>
+                        </div>
+
+                        <!-- Main area of the sample system -->
+                        <!-- האזור הראשי של המערכת לדוגמה -->
+                        <div class="wms-main">
+                            <p class="wms-title">קבלת סחורה</p>
+
+                            <!-- Step 1: order search -->
+                            <!-- שלב 1: חיפוש ההזמנה -->
+                            <div class="wms-area" data-step="1">
+                                <span class="wms-label">מספר הזמנה</span>
+                                <span class="wms-field" lang="en">PO-2026-1045</span>
+                                <span class="wms-button">חיפוש</span>
+                            </div>
+
+                            <!-- Steps 2 and 3: the order table (step 2 = item code + description cells, step 3 = ordered + received quantity cells) -->
+                            <!-- שלבים 2 ו-3: טבלת ההזמנה (שלב 2 = תאי המק"ט והתיאור, שלב 3 = תאי הכמות שהוזמנה והכמות שהתקבלה) -->
+                            <table class="table wms-table">
+                                <thead>
+                                    <tr>
+                                        <th>מק"ט</th>
+                                        <th>תיאור</th>
+                                        <th>הוזמן</th>
+                                        <th>התקבל</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="wms-area" data-step="2" lang="en">PEN-BL-025</td>
+                                        <td class="wms-area" data-step="2">עטים כדוריים כחולים 0.7 מ"מ</td>
+                                        <td class="wms-area" data-step="3">100</td>
+                                        <td class="wms-area" data-step="3"><span class="wms-field" id="wms-received">—</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Step 4: exception report (type + description) -->
+                            <!-- שלב 4: דיווח על חריגה (סוג החריגה ותיאור החריגה) -->
+                            <div class="wms-area" data-step="4">
+                                <span class="wms-label">סוג חריגה</span>
+                                <span class="wms-field" id="wms-exception-type">—</span>
+                                <span class="wms-label">תיאור החריגה</span>
+                                <span class="wms-field" id="wms-exception-description">—</span>
+                            </div>
+
+                            <!-- Step 5: confirm button + summary and confirmation message (hidden until step 5) -->
+                            <!-- שלב 5: כפתור אישור, וסיכום והודעת אישור (מוסתרים עד שלב 5) -->
+                            <div class="wms-area" data-step="5">
+                                <span class="wms-button wms-button-primary">אישור דיווח</span>
+                                <p class="wms-confirmation" id="wms-confirmation" hidden>
+                                    הזמנה <span lang="en">PO-2026-1045</span> · התקבלו 50 · חסרות 50 · הדיווח נשמר בהצלחה ✓
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explanation bubble: the step title and text. aria-live = the screen reader reads it again on every step change -->
+                    <!-- בועת ההסבר: כותרת השלב והטקסט שלו. קורא המסך מקריא אותה מחדש בכל מעבר שלב -->
+                    <div class="guide-bubble" aria-live="polite">
+                        <h3 id="guide-bubble-title">איתור ההזמנה</h3>
+                        <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה. מקלידים את מספר ההזמנה מהמדבקה, והמערכת שולפת אותה.</p>
+                    </div>
+
+                    <!-- Step buttons: previous (locked on step 1) and next (locked on step 5) – same design for both -->
+                    <!-- כפתורי השלבים: הקודם (נעול בשלב 1) והבא (נעול בשלב 5) – אותו עיצוב לשניהם -->
+                    <div class="d-flex justify-content-between gap-2 mt-3">
+                        <button type="button" class="btn guide-nav-button" id="guide-prev" disabled>הקודם</button>
+                        <button type="button" class="btn guide-nav-button" id="guide-next">הבא</button>
+                    </div>
+
+                    <!-- End of the guide: message (hidden until the end) and the button to the game – really locked (disabled) until all 5 steps are done -->
+                    <!-- סוף המדריך: הודעה (מוסתרת עד הסוף) וכפתור למשחק – נעול באמת עד שמסיימים את 5 השלבים -->
+                    <div class="text-center mt-4">
+                        <p id="guide-finish-message" class="guide-finish-message" hidden>את התיאוריה עברתם, עכשיו נראה אתכם בפעולה!</p>
+                        <button type="button" class="btn btn-lg btn-beam" id="go-to-game" disabled>יאללה, למשחק!</button>
+                    </div>
+
+                </div>
+            </div>
         </section>
 
+        <!-- Section 4: game – only the title for now, the content will be added later -->
+        <!-- מקטע 4: משחק – בינתיים רק כותרת, התוכן יתווסף בהמשך -->
         <section id="game" class="py-5 border-top border-3" aria-labelledby="game-title">
             <h2 id="game-title">משלוח חדש.</h2>
         </section>
 
+        <!-- Section 5: summary quiz – the questions are built by js/quiz.js from the data in js/quizData.js -->
+        <!-- מקטע 5: טופס מסכם – השאלות נבנות על ידי קובץ הבוחן מתוך הנתונים שבקובץ נתוני הבוחן -->
         <section id="summary-quiz" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
-            <h2 id="summary-quiz-title">טופס מסכם</h2>
+            <div class="container">
+                <h2 id="summary-quiz-title">טופס מסכם</h2>
+
+                <!-- The form. novalidate = the browser does not show its own messages, we show ours -->
+                <!-- הטופס. הדפדפן לא מציג את ההודעות האוטומטיות שלו, אנחנו מציגות הודעות משלנו -->
+                <form id="quiz-form" novalidate>
+
+                    <!-- Empty place – the JS fills it with the questions -->
+                    <!-- מקום ריק – הקוד ממלא אותו בשאלות -->
+                    <div id="quiz-questions"></div>
+
+                    <!-- Check answers button (the text comes from the data file) -->
+                    <!-- כפתור בדיקת התשובות (הטקסט מגיע מקובץ הנתונים) -->
+                    <button type="submit" class="btn btn-lg btn-beam" id="quiz-submit">בדיקת תשובות</button>
+                </form>
+            </div>
         </section>
 
     </main>
@@ -209,6 +385,11 @@
     <!-- Our site script (must come after Bootstrap, because it uses it) -->
     <!-- קובץ הקוד שלנו (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
     <script src="js/main.js"></script>
+
+    <!-- The quiz: first the data (questions, answers, feedback), then the code that builds and checks the form -->
+    <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
+    <script src="js/quizData.js"></script>
+    <script src="js/quiz.js"></script>
 </body>
 
 </html>

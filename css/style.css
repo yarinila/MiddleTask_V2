@@ -1,6 +1,6 @@
-/* This file has 5 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles  5. Section 1 – the label
+/* This file has 8 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz
    Bootstrap gives the layout and components; this file only adds what Bootstrap does not provide */
-/* בקובץ הזה 5 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי  5. מקטע 1 – המדבקה
+/* בקובץ הזה 8 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם
    בוטסטרפ נותן את הפריסה והרכיבים; הקובץ הזה מוסיף רק מה שבוטסטרפ לא מספק */
 
 
@@ -88,6 +88,10 @@
                                        /* כפתורים ראשיים במעבר עכבר */
     --color-success-soft: #A9BE98;     /* soft fill for correct answers */
                                        /* מילוי עדין לתשובה נכונה */
+    --color-error-soft: color-mix(in srgb, var(--color-stamp-red) 30%, var(--color-paper));    /* soft fill for wrong answers (stamp red mixed with paper) */
+                                       /* מילוי עדין לתשובה שגויה (אדום חותמת מעורבב עם נייר) */
+    --color-partial-soft: color-mix(in srgb, var(--color-rack-blue) 25%, var(--color-paper));  /* soft fill for partial answers (rack blue mixed with paper) */
+                                       /* מילוי עדין לתשובה חלקית (כחול מדף מעורבב עם נייר) */
 
     /* Font families */
     /* משפחות פונטים */
@@ -225,6 +229,76 @@ h3 {
     outline-offset: 3px;
 }
 
+/* Main action button (used on the whole site, e.g. "let's start" and "let's go to the game"):
+   Bootstrap button in our colors – beam orange pill with ink outline and hard shadow */
+/* כפתור הפעולה הראשית (משמש בכל האתר, למשל "יאללה נתחיל?" ו"יאללה, למשחק!"):
+   כפתור של בוטסטרפ בצבעים שלנו – גלולה בכתום קורה עם קו מתאר בצבע דיו וצל קשה */
+.btn-beam {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-bg: var(--color-beam-orange);
+    --bs-btn-border-color: var(--color-ink);
+    --bs-btn-border-width: 3px;
+    --bs-btn-border-radius: var(--radius-pill);
+    --bs-btn-font-weight: 600;
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: var(--color-beam-orange-hover);
+    --bs-btn-hover-border-color: var(--color-ink);
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: var(--color-beam-orange);
+    --bs-btn-active-border-color: var(--color-ink);
+    --bs-btn-disabled-color: var(--color-ink);
+    --bs-btn-disabled-bg: var(--color-wall-shade);
+    --bs-btn-disabled-border-color: var(--color-ink);
+    box-shadow: var(--shadow-small);
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* Hover: lifts a little */
+/* מעבר עכבר: מתרומם מעט */
+.btn-beam:hover {
+    transform: translateY(-2px);
+}
+
+/* Locked (disabled): grey, no shadow (Bootstrap also makes it a bit transparent) */
+/* נעול: אפור, בלי צל (בוטסטרפ גם הופך אותו לשקוף מעט) */
+.btn-beam:disabled {
+    box-shadow: none;
+}
+
+/* Decorative line (subtitles like "and a few more things worth knowing..."): data font, secondary color */
+/* שורה דקורטיבית (תתי-כותרות כמו "ועוד כמה דברים שכדאי לדעת..."): פונט נתונים, צבע טקסט משני */
+.decorative-line {
+    font-family: var(--font-data);
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+}
+
+/* No motion on the main button for users who asked for less motion */
+/* בלי תנועה בכפתור הראשי למי שביקש פחות תנועה */
+@media (prefers-reduced-motion: reduce) {
+    .btn-beam {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   4b. Page intro (hero)
+   4b. פתיח העמוד
+   ========================================================= */
+
+/* The intro fills the screen (minus the fixed menu), so the first section is not seen at the top */
+/* הפתיח ממלא את המסך (פחות התפריט הקבוע), כך שהמקטע הראשון לא נראה בראש העמוד */
+.hero {
+    min-height: calc(100vh - var(--nav-height));
+}
+
+/* The intro title: the biggest size in the type scale */
+/* כותרת הפתיח: הגודל הגדול ביותר בסולם הגדלים */
+.hero h1 {
+    font-size: var(--font-size-display);
+}
+
 
 /* =========================================================
    5. Section 1 – shipping label and explanations
@@ -269,10 +343,10 @@ h3 {
     grid-column: 1 / -1;
 }
 
-/* Dashed line between two fields in the same row (fields 2 and 4 are the first in their row) */
-/* קו מקווקו בין שני שדות באותה שורה (שדות 2 ו-4 הם הראשונים בשורה שלהם) */
-.label-field:nth-child(2),
-.label-field:nth-child(4) {
+/* Dashed line between two fields in the same row (fields 2 and 4 are the first in their row, when they are not wide) */
+/* קו מקווקו בין שני שדות באותה שורה (שדות 2 ו-4 הם הראשונים בשורה שלהם, כשהם לא רחבים) */
+.label-field:nth-child(2):not(.label-field-wide),
+.label-field:nth-child(4):not(.label-field-wide) {
     border-inline-end: 2px dashed var(--color-text-secondary);
 }
 
@@ -510,22 +584,22 @@ h3 {
 
     /* Both in the same cell (row 1, column 1) */
     /* שתיהן באותו תא (שורה 1, עמודה 1) */
-    .shipping-label,
+    .label-diagram .shipping-label,
     .label-explanations {
         grid-area: 1 / 1;
     }
 
-    /* The label: fixed width, in the middle */
-    /* המדבקה: רוחב קבוע, באמצע */
-    .shipping-label {
+    /* The label in the diagram: fixed width, in the middle (only in section 1 – not the delivery note in the quiz) */
+    /* המדבקה שבתרשים: רוחב קבוע, באמצע (רק במקטע 1 – לא תעודת המשלוח בטופס) */
+    .label-diagram .shipping-label {
         width: var(--label-width);
         justify-self: center;
         padding-block: var(--label-padding-y);
     }
 
-    /* The label fields: 6 rows of equal height */
-    /* שדות המדבקה: 6 שורות בגובה שווה */
-    .shipping-label dl {
+    /* The label fields in the diagram: 6 rows of equal height */
+    /* שדות המדבקה שבתרשים: 6 שורות בגובה שווה */
+    .label-diagram .shipping-label dl {
         height: 100%;
         grid-template-rows: repeat(6, minmax(0, 1fr));
     }
@@ -587,5 +661,583 @@ h3 {
     .label-explanations li:nth-child(7)::after,
     .label-explanations li:nth-child(8)::after {
         inset-inline-start: calc(-1 * var(--diagram-gap));
+    }
+}
+
+
+/* =========================================================
+   6. Section 3 – guided walkthrough in the sample warehouse system
+   6. מקטע 3 – הסיור המודרך במערכת המחסן לדוגמה
+   ========================================================= */
+
+/* The sample "computer screen": label paper, ink outline, hard shadow. Side menu + main area side by side */
+/* "מסך המחשב" לדוגמה: נייר מדבקה, קו מתאר בצבע דיו, צל קשה. תפריט צד ואזור ראשי זה לצד זה */
+.wms-screen {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    background-color: var(--color-paper);
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+/* Side menu: rack blue with light text */
+/* תפריט הצד: כחול מדף עם טקסט בהיר */
+.wms-sidebar {
+    padding: 1rem 0.75rem;
+    border-inline-end: var(--border-main);
+    background-color: var(--color-rack-blue);
+    color: var(--color-paper);
+}
+
+/* Side menu items one under the other, without bullets */
+/* פריטי תפריט הצד אחד מתחת לשני, בלי נקודות */
+.wms-sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* One side menu item */
+/* פריט אחד בתפריט הצד */
+.wms-sidebar li {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-small);
+    font-size: 0.9rem;
+}
+
+/* The selected menu item ("receiving goods"): tape color */
+/* הפריט הנבחר בתפריט ("קבלת סחורה"): צבע סרט הדבקה */
+.wms-sidebar-active {
+    border: var(--border-small);
+    background-color: var(--color-tape);
+    color: var(--color-ink);
+}
+
+/* Main area: the parts one under the other */
+/* האזור הראשי: החלקים אחד מתחת לשני */
+.wms-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+/* Title of the sample screen */
+/* הכותרת של המסך לדוגמה */
+.wms-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+}
+
+/* An area that can be highlighted: transparent outline at first, smooth change between steps */
+/* אזור שאפשר להדגיש: מסגרת שקופה בהתחלה, ומעבר חלק בין השלבים */
+.wms-area {
+    border-radius: var(--radius-small);
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition: opacity var(--duration-base) var(--ease-out),
+        outline-color var(--duration-base) var(--ease-out);
+}
+
+/* The areas that are not in the table: label, field and button in one row */
+/* האזורים שלא בטבלה: תווית, שדה וכפתור בשורה אחת */
+.wms-main > .wms-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem;
+}
+
+/* Field label: small data font */
+/* תווית של שדה: פונט נתונים קטן */
+.wms-label {
+    font-family: var(--font-data);
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+/* Sample field: looks like a form field */
+/* שדה לדוגמה: נראה כמו שדה בטופס */
+.wms-field {
+    display: inline-block;
+    min-width: 3rem;
+    padding: 0.2rem 0.6rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-wall);
+    font-family: var(--font-data);
+}
+
+/* Sample button: outlined pill */
+/* כפתור לדוגמה: גלולה עם קו מתאר */
+.wms-button {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border: var(--border-small);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-wall);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* The main sample button ("confirm report"): beam orange with hard shadow */
+/* הכפתור הראשי לדוגמה ("אישור דיווח"): כתום קורה עם צל קשה */
+.wms-button-primary {
+    background-color: var(--color-beam-orange);
+    box-shadow: var(--shadow-small);
+}
+
+/* The order table (Bootstrap table): transparent background, small text */
+/* טבלת ההזמנה (טבלה של בוטסטרפ): רקע שקוף, טקסט קטן */
+.wms-table {
+    --bs-table-bg: transparent;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Table headers: small data font */
+/* כותרות הטבלה: פונט נתונים קטן */
+.wms-table th {
+    font-family: var(--font-data);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+/* Summary and confirmation message: soft green with a check */
+/* הסיכום והודעת האישור: ירוק עדין עם סימן וי */
+.wms-confirmation {
+    width: 100%;
+    margin: 0.25rem 0 0;
+    padding: 0.5rem 0.75rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-success-soft);
+    font-weight: 600;
+}
+
+/* Spotlight – the highlighted area: orange outline (and tape background inside the table) */
+/* זרקור – האזור המודגש: מסגרת כתומה (ורקע סרט הדבקה בתוך הטבלה) */
+.wms-area.is-highlighted {
+    outline-color: var(--color-beam-orange);
+    --bs-table-bg: var(--color-tape);
+}
+
+/* Spotlight – dim everything else: the side menu, the title, the table header,
+   and every area that is not highlighted, does not contain the highlighted area and is not inside it */
+/* זרקור – מעמעמים את כל השאר: תפריט הצד, הכותרת, כותרות הטבלה,
+   וכל אזור שלא מודגש, לא מכיל את האזור המודגש ולא נמצא בתוכו */
+.wms-sidebar,
+.wms-title,
+.wms-table thead,
+.wms-area:not(.is-highlighted):not(:has(.is-highlighted)):not(.is-highlighted .wms-area) {
+    opacity: 0.4;
+}
+
+/* Explanation bubble: a comic speech bubble with a tail pointing up toward the screen.
+   Fixed minimum height (fits the longest text), so the buttons under it do not jump between steps */
+/* בועת ההסבר: בועת דיבור מצוירת עם זנב שמצביע למעלה, לכיוון המסך.
+   גובה מינימלי קבוע (מתאים לטקסט הארוך ביותר), כדי שהכפתורים שמתחתיה לא יקפצו בין השלבים */
+.guide-bubble {
+    position: relative;
+    min-height: 9rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+/* The tail: a small square turned 45 degrees, with only two borders, so it looks like an arrow tip */
+/* הזנב: ריבוע קטן מסובב ב-45 מעלות, עם שני קווים בלבד, כך שהוא נראה כמו חוד של חץ */
+.guide-bubble::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    inset-inline-start: 2rem;
+    width: 20px;
+    height: 20px;
+    border-top: var(--border-main);
+    border-left: var(--border-main);
+    background-color: var(--color-paper);
+    transform: rotate(45deg);
+}
+
+/* Bubble title and text */
+/* הכותרת והטקסט של הבועה */
+.guide-bubble h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+}
+
+.guide-bubble p {
+    margin: 0;
+}
+
+/* Progress bar (Bootstrap) in our colors: orange fill, ink outline, pill shape */
+/* פס ההתקדמות (של בוטסטרפ) בצבעים שלנו: מילוי כתום, קו מתאר בצבע דיו, צורת גלולה */
+.wms-guide .progress {
+    --bs-progress-height: 1rem;
+    --bs-progress-bg: var(--color-paper);
+    --bs-progress-bar-bg: var(--color-beam-orange);
+    --bs-progress-border-radius: var(--radius-pill);
+    border: var(--border-small);
+}
+
+/* "Previous" and "next" buttons: the same design – paper pill with ink outline and hard shadow (Bootstrap button in our colors) */
+/* כפתורי "הקודם" ו"הבא": אותו עיצוב – גלולה בצבע נייר עם קו מתאר בצבע דיו וצל קשה (כפתור של בוטסטרפ בצבעים שלנו) */
+.guide-nav-button {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-bg: var(--color-paper);
+    --bs-btn-border-color: var(--color-ink);
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-radius: var(--radius-pill);
+    --bs-btn-font-weight: 600;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: var(--color-tape);
+    --bs-btn-hover-border-color: var(--color-ink);
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: var(--color-tape);
+    --bs-btn-active-border-color: var(--color-ink);
+    --bs-btn-disabled-color: var(--color-ink);
+    --bs-btn-disabled-bg: var(--color-wall-shade);
+    --bs-btn-disabled-border-color: var(--color-ink);
+    box-shadow: var(--shadow-small);
+}
+
+/* Locked step button: no shadow (Bootstrap also makes it a bit transparent) */
+/* כפתור שלב נעול: בלי צל (בוטסטרפ גם הופך אותו לשקוף מעט) */
+.guide-nav-button:disabled {
+    box-shadow: none;
+}
+
+/* Finish message: stands out like a stamped tag – tape color, ink outline, heading font, slightly tilted.
+   On its own line above the button, as wide as its text and centered */
+/* הודעת הסיום: בולטת כמו תגית מוחתמת – צבע סרט הדבקה, קו מתאר בצבע דיו, פונט כותרות, מוטה מעט.
+   בשורה משלה מעל הכפתור, ברוחב הטקסט שלה ובמרכז */
+.guide-finish-message {
+    width: fit-content;
+    margin: 0 auto 1.25rem;
+    padding: 0.5rem 1.25rem;
+    border: var(--border-main);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tape);
+    box-shadow: var(--shadow-small);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-heading);
+    transform: rotate(-2deg);
+}
+
+/* No motion for users who asked for less motion */
+/* בלי תנועה למי שביקש פחות תנועה */
+@media (prefers-reduced-motion: reduce) {
+    .wms-area {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   7. Section 2 – explanation video and checklist
+   7. מקטע 2 – סרטון ההסבר והצ'קליסט
+   ========================================================= */
+
+/* The video: full column width, rack blue frame (video frames in the design), rounded corners and hard shadow */
+/* הסרטון: ברוחב מלא של העמודה, מסגרת בכחול מדף (מסגרות וידאו בעיצוב), פינות מעוגלות וצל קשה */
+.guide-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--color-rack-blue);
+    border-radius: var(--radius-card);
+    background-color: var(--color-ink);
+    box-shadow: var(--shadow-card);
+}
+
+/* Checklist: no bullets, items one under the other */
+/* הצ'קליסט: בלי נקודות, פריטים אחד מתחת לשני */
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* One check: square in one column, the title and the question under each other in the other */
+/* בדיקה אחת: הריבוע בעמודה אחת, הכותרת והשאלה אחת מתחת לשנייה בעמודה השנייה */
+.checklist li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+}
+
+/* The check square (decorative, not clickable): tape fill, ink outline, small hard shadow.
+   The "/ ''" part = empty text for screen readers, so they do not read "check mark" (the first line is a fallback for older browsers) */
+/* ריבוע הוי (קישוט, לא לחיץ): מילוי סרט הדבקה, קו מתאר בצבע דיו, צל קשה קטן.
+   החלק שאחרי הלוכסן = טקסט ריק לקורא מסך, כדי שלא יקריא "סימן וי" (השורה הראשונה היא גיבוי לדפדפנים ישנים) */
+.checklist li::before {
+    content: "✓";
+    content: "✓" / "";
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tape);
+    box-shadow: var(--shadow-small);
+    font-weight: 700;
+}
+
+/* The check title: semi bold and a little bigger, on its own line */
+/* כותרת הבדיקה: חצי מודגשת וקצת גדולה יותר, בשורה נפרדת */
+.checklist strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   8. Section 5 – summary quiz
+   8. מקטע 5 – הטופס המסכם
+   ========================================================= */
+
+/* One question: a paper card with ink outline and hard shadow */
+/* שאלה אחת: כרטיס נייר עם קו מתאר בצבע דיו וצל קשה */
+.quiz-question {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+/* Question title: headings font */
+/* כותרת השאלה: פונט הכותרות */
+.quiz-question legend {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-heading);
+}
+
+/* One part of question 3: separated from the previous part by a dashed line */
+/* חלק אחד של שאלה 3: מופרד מהחלק הקודם בקו מקווקו */
+.quiz-part {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px dashed var(--color-text-secondary);
+}
+
+/* The title of a checkbox part inside question 3: regular font, semi bold (not a big heading) */
+/* הכותרת של חלק תיבות הסימון בשאלה 3: פונט רגיל, חצי מודגש (לא כותרת גדולה) */
+.quiz-part legend {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Answer option: an outlined row (Bootstrap form-check), with room for the check box at the start */
+/* אפשרות תשובה: שורה עם קו מתאר (רכיב הבחירה של בוטסטרפ), עם מקום לתיבה בהתחלה */
+.quiz-question .form-check {
+    margin-bottom: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    padding-inline-start: 2.6rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-wall);
+}
+
+/* Selected option: the row turns tape colored */
+/* אפשרות שנבחרה: השורה נצבעת בצבע סרט הדבקה */
+.quiz-question .form-check:has(.form-check-input:checked) {
+    background-color: var(--color-tape);
+}
+
+/* The check box / radio circle itself: ink outline, ink fill when checked */
+/* תיבת הסימון או עיגול הבחירה עצמם: קו מתאר בצבע דיו, מילוי בצבע דיו כשמסומן */
+.quiz-question .form-check-input {
+    border: var(--border-small);
+}
+
+.quiz-question .form-check-input:checked {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+}
+
+/* Text and number fields: ink outline, limited width */
+/* שדות טקסט ומספר: קו מתאר בצבע דיו, רוחב מוגבל */
+.quiz-question .form-control {
+    max-width: 20rem;
+    border: var(--border-small);
+    background-color: var(--color-wall);
+}
+
+/* Focus on quiz fields: replace Bootstrap's blue glow with our dashed outline (Bootstrap removes the outline on focus) */
+/* פוקוס על שדות הבוחן: במקום ההילה הכחולה של בוטסטרפ, המסגרת המקווקוות שלנו (בוטסטרפ מוחק את המסגרת בפוקוס) */
+.quiz-question .form-check-input:focus,
+.quiz-question .form-control:focus {
+    border-color: var(--color-ink);
+    box-shadow: none;
+}
+
+.quiz-question .form-check-input:focus-visible,
+.quiz-question .form-control:focus-visible {
+    outline: 3px dashed var(--color-rack-blue);
+    outline-offset: 2px;
+}
+
+/* Question 3 delivery note: uses the same design as the label in section 1 (shipping-label, label-field).
+   Here we only set its size and place */
+/* תעודת המשלוח של שאלה 3: משתמשת באותו עיצוב כמו המדבקה במקטע 1.
+   כאן רק קובעים את הגודל והמיקום שלה */
+.delivery-note {
+    max-width: 24rem;
+    margin-top: 1.5rem;
+}
+
+/* The first part of question 3 (next to the note): no dashed line above it */
+/* החלק הראשון של שאלה 3 (ליד התעודה): בלי קו מקווקו מעליו */
+.quiz-question .quiz-part:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+/* Delivery note title: data font, dashed line under it (like the field lines of the label) */
+/* כותרת תעודת המשלוח: פונט נתונים, קו מקווקו מתחתיה (כמו הקווים בין השדות במדבקה) */
+.delivery-note-title {
+    margin: 0.5rem 0 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px dashed var(--color-text-secondary);
+    font-family: var(--font-data);
+    font-weight: 600;
+}
+
+/* Feedback box under each question: hidden while empty, a thick outline (color by result) when there is feedback */
+/* תיבת המשוב מתחת לכל שאלה: מוסתרת כשהיא ריקה, ומסגרת עבה (צבע לפי התוצאה) כשיש משוב */
+.quiz-feedback {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border: 3px solid var(--color-ink);
+    border-radius: var(--radius-small);
+    background-color: var(--color-wall);
+}
+
+.quiz-feedback:empty {
+    display: none;
+}
+
+/* The result tag at the start of the feedback: like a rubber stamp – outlined, data font, slightly tilted */
+/* תגית התוצאה בתחילת המשוב: כמו חותמת גומי – עם קו מתאר, פונט נתונים, מוטה מעט */
+.quiz-feedback-label {
+    display: inline-block;
+    margin-inline-end: 0.5rem;
+    padding: 0.1rem 0.6rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-paper);
+    font-family: var(--font-data);
+    font-weight: 600;
+    transform: rotate(-3deg);
+}
+
+/* Correct: green outline, soft green background */
+/* נכונה: מסגרת ירוקה, רקע ירוק עדין */
+.quiz-feedback-correct {
+    border-color: var(--color-stamp-green);
+    background-color: var(--color-success-soft);
+}
+
+/* Partial: rack blue outline, soft blue background (different from the tape color of a selected answer) */
+/* חלקית: מסגרת בכחול מדף, רקע כחול עדין (שונה מצבע סרט הדבקה של תשובה שנבחרה) */
+.quiz-feedback-partial {
+    border-color: var(--color-rack-blue);
+    background-color: var(--color-partial-soft);
+}
+
+/* Wrong: red outline and soft red background, like the green of a correct answer (never a red flash) */
+/* שגויה: מסגרת אדומה ורקע אדום עדין, כמו הירוק של תשובה נכונה (אף פעם לא הבהוב אדום) */
+.quiz-feedback-wrong {
+    border-color: var(--color-stamp-red);
+    background-color: var(--color-error-soft);
+}
+
+/* Missing or invalid: red dashed outline – "something needs to be filled or fixed" */
+/* חסרה או לא תקינה: מסגרת אדומה מקווקוות – "צריך למלא או לתקן משהו" */
+.quiz-feedback-missing,
+.quiz-feedback-invalid {
+    border-color: var(--color-stamp-red);
+    border-style: dashed;
+}
+
+/* A field with a missing or invalid answer: red dashed outline */
+/* שדה עם תשובה חסרה או לא תקינה: מסגרת אדומה מקווקוות */
+.quiz-question .form-control[aria-invalid="true"] {
+    border-color: var(--color-stamp-red);
+    border-style: dashed;
+}
+
+/* Correct answer: the tag "thumps" in like a stamp */
+/* תשובה נכונה: התגית "נוחתת" כמו חותמת */
+.quiz-feedback-correct .quiz-feedback-label {
+    animation: feedback-stamp var(--duration-slow) var(--ease-pop);
+}
+
+@keyframes feedback-stamp {
+    from {
+        transform: rotate(-3deg) scale(1.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotate(-3deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Wrong answer: a small horizontal shake */
+/* תשובה שגויה: רעידה קטנה לצדדים */
+.quiz-feedback-wrong {
+    animation: feedback-shake var(--duration-base) var(--ease-out);
+}
+
+@keyframes feedback-shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* No feedback animations for users who asked for less motion */
+/* בלי אנימציות משוב למי שביקש פחות תנועה */
+@media (prefers-reduced-motion: reduce) {
+    .quiz-feedback-correct .quiz-feedback-label,
+    .quiz-feedback-wrong {
+        animation: none;
     }
 }

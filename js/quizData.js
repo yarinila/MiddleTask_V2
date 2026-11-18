@@ -28,13 +28,11 @@ const quizQuestions = [
   {
     id: "q1",
     type: "checkbox",
-    title: "שאלה 1: אילו פרטים צריכים להיכלל בדיווח?",
-    instructions: "סמנו את כל הפרטים הנדרשים.",
+    title: "שאלה 1?",
+    instructions: "אילו פרטים צריכים להיכלל בדיווח? סמנו את כל הפרטים הנדרשים.",
 
     // correct: true = must be checked
     // correct: true = פרט שחייב להיות מסומן
-    // TODO: confirm the answer key
-    // לבדוק: לאשר את מפתח התשובות
     options: [
       { value: "po",       text: "מספר הזמנה",     correct: true },
       { value: "name",     text: "שם הפריט",       correct: true },
@@ -62,13 +60,8 @@ const quizQuestions = [
   {
     id: "q2",
     type: "radio",
-    title: "שאלה 2: מקרה שכיח",
+    title: "שאלה 2",
     scenario: "בהזמנה רשומות 10 חבילות נייר A4. גם על תעודת המשלוח רשומות 10 חבילות. פתחתם את הקרטון, ובפנים יש 8 חבילות.",
-
-    // TODO: add the image file
-    // לבדוק: להוסיף את קובץ התמונה
-    image: "assets/img/quiz-q2-paper.jpg",
-    imageAlt: "קרטון פתוח ובו 8 חבילות נייר A4",
 
     question: "מה מצאתם בבדיקה? בחרו תשובה אחת.",
 
@@ -96,13 +89,28 @@ const quizQuestions = [
   {
     id: "q3",
     type: "group",
-    title: "שאלה 3: מקרה פחות שכיח",
-    scenario: "לפניכם תעודת המשלוח של מארזי הטושים.",
+    title: "שאלה 3",
+    scenario: "לפניכם תעודת משלוח. בפועל הגיעו 12 קלסרים חצי שקופים.",
 
-    // TODO: add the delivery note image, and confirm the numbers and SKU below
-    // לבדוק: להוסיף את תמונת תעודת המשלוח, ולאשר את המספרים והמק"ט שבהמשך
-    image: "assets/img/quiz-q3-delivery-note.jpg",
-    imageAlt: "תעודת משלוח: מארזי טושים צבעוניים. כמות בהזמנה: 10 מארזים. כמות שסופקה: 12 מארזים.",
+    // The delivery note: a full document with the same fields and structure as the label in section 1 (different values).
+    // wide: true = the field takes a full row | english: true = English text (read in English by screen readers) |
+    // barcode: true = the barcode field (bars are drawn, the title is for screen readers only)
+    // תעודת המשלוח: מסמך מלא עם אותם שדות ואותו מבנה כמו המדבקה במקטע 1 (ערכים אחרים).
+    // שדה רחב = תופס שורה שלמה | טקסט באנגלית = קורא המסך מקריא אותו באנגלית |
+    // ברקוד = שדה הברקוד (הפסים מצוירים, הכותרת רק לקורא מסך)
+    deliveryNote: {
+      title: "תעודת משלוח",
+      rows: [
+        { label: "ספק",         value: "ART SUPPLY",            wide: true, english: true },
+        { label: "מס' הזמנה",   value: "PO-2026-1088",          english: true },
+        { label: "מק\"ט",        value: "MRK-12-AS",             english: true },
+        { label: "קרטון",       value: "1 / 1" },
+        { label: "כמות",        value: "10 מארזים" },
+        { label: "תכולה",       value: "מארזי טושים צבעוניים", wide: true },
+        { label: "ברקוד",       value: "7290012349876",         wide: true, barcode: true },
+        { label: "יעד",         value: "מרכז לוגיסטי צומת",    wide: true }
+      ]
+    },
 
     parts: [
 
@@ -111,12 +119,12 @@ const quizQuestions = [
         id: "q3-count",
         type: "number",
         label: "כמה מארזים הגיעו ע\"פ התעודה?",
-        answer: 12,
+        answer: 10,
         feedback: {
           missing: "לא הזנתם כמות.",
           invalid: "יש להזין מספר שלם (בלי אותיות או נקודה עשרונית).",
-          correct: "נכון, לפי התעודה הגיעו 12 מארזים.",
-          wrong:   "בדקו שוב את התעודה: בשורה \"כמות שסופקה\" כתוב 12 מארזים."
+          correct: "נכון, לפי התעודה הגיעו 10 מארזים.",
+          wrong:   "בדקו שוב את התעודה: בשדה \"כמות\" כתוב 10 מארזים."
         }
       },
 
@@ -126,7 +134,7 @@ const quizQuestions = [
       {
         id: "q3-sku",
         type: "text",
-        label: "מה המק\"ט שמופיע על מארז הטושים?",
+        label: "מה המק\"ט שמופיע על התעודה?",
         answer: "MRK-12-AS",
         feedback: {
           missing: "לא הזנתם מק\"ט.",
@@ -135,23 +143,49 @@ const quizQuestions = [
         }
       },
 
-      // Checkboxes / תיבות סימון
+      // Checkboxes: the exception types (2 are correct: quantity gap and wrong item)
+      // תיבות סימון: סוגי החריגות (2 נכונות: פער בכמות ופריט שגוי)
       {
-        id: "q3-details",
+        id: "q3-types",
         type: "checkbox",
-        label: "אילו פרטים תכללו בשדה \"תיאור הממצא\"?",
-        instructions: "מספר המשלוח כבר הוזן, ובחרתם \"כמות\" כסוג אי־ההתאמה. סמנו את כל הפרטים הדרושים לתיאור הפער.",
+        label: "מה סוגי החריגות שיש?",
+        instructions: "סמנו את כל סוגי החריגות שמתאימים למקרה.",
         options: [
-          { value: "name",    text: "שם הפריט — מארזי טושים",          correct: true },
-          { value: "ordered", text: "הכמות שהוזמנה — 10 מארזים",       correct: true },
-          { value: "counted", text: "הכמות שספרתם בפועל — 12 מארזים", correct: true },
-          { value: "color",   text: "צבע הקרטון — חום",                correct: false }
+          { value: "quantity", text: "פער בכמות",    correct: true },
+          { value: "damaged",  text: "פריט פגום",    correct: false },
+          { value: "wrong",    text: "פריט שגוי",    correct: true },
+          { value: "package",  text: "אריזה פגומה", correct: false }
         ],
         feedback: {
-          missing: "לא סימנתם אף פרט לתיאור.",
-          correct: "מעולה! הוזמנו 10, הגיעו 12 – עודף של 2 מארזים. דיווח ברור ומלא.",
-          partial: "חלקית. בלי שם הפריט, הכמות שהוזמנה והכמות שנספרה – אי אפשר להבין מה הפער.",
-          wrong:   "צבע הקרטון לא עוזר להבין את הפער. התיאור צריך: שם הפריט, כמה הוזמן וכמה נספר."
+          missing: "לא סימנתם אף סוג חריגה.",
+          correct: "מעולה! יש פער בכמות (12 במקום 10) וגם פריט שגוי (קלסרים במקום טושים).",
+          partial: "חלקית. יש כאן שתי חריגות – השוו לתעודה גם את הכמות וגם את סוג הפריט.",
+          wrong:   "לא בדיוק. הפריטים והאריזה לא פגומים – הבעיה היא בכמות ובסוג הפריט."
+        }
+      },
+
+      // One choice: the exception description. Each option has its own message
+      // בחירה אחת: תיאור החריגה. לכל תשובה יש הודעה משלה
+      {
+        id: "q3-description",
+        type: "radio",
+        label: "איזה תיאור חריגה הכי מתאים?",
+        options: [
+          { value: "both", text: "הגיעו 2 יחידות יותר, הגיעו קלסרים חצי שקופים במקום טושים צבעוניים.",
+            correct: true,
+            message: "נכון! התיאור מציין גם את הפער בכמות וגם את הפריט השגוי." },
+          { value: "quantity", text: "הגיעו 2 יחידות יותר.",
+            correct: false,
+            message: "חסר חלק: לא ציינתם שהגיע פריט אחר מזה שבתעודה." },
+          { value: "item", text: "הגיעו קלסרים חצי שקופים במקום טושים צבעוניים.",
+            correct: false,
+            message: "חסר חלק: לא ציינתם שהגיעו 2 יחידות יותר מהכתוב בתעודה." },
+          { value: "reversed", text: "הגיעו 2 יחידות פחות, הגיעו טושים צבעוניים במקום קלסרים חצי שקופים.",
+            correct: false,
+            message: "בדקו את הכיוון: הגיעו 12 – יותר מ-10, והגיעו קלסרים ולא טושים." }
+        ],
+        feedback: {
+          missing: "בחרו תיאור אחד."
         }
       }
     ]
@@ -162,7 +196,14 @@ const quizQuestions = [
 /* ----- הודעות כלליות ----- */
 const quizMessages = {
   submitButton: "בדיקת תשובות",
-  // The score line. "{score}" and "{total}" are replaced by numbers
-  // שורת הציון. במקום "{score}" ו-"{total}" יופיעו מספרים
-  scoreLine: "עניתם נכון על {score} מתוך {total} שאלות."
+
+  // The tag shown at the start of each feedback (a symbol + a word, so the result is not shown by color only)
+  // התגית שמופיעה בתחילת כל משוב (סמל ומילה, כדי שהתוצאה לא תוצג רק בצבע)
+  statusLabels: {
+    correct: "✓ נכון",
+    partial: "◐ חלקית",
+    wrong:   "✗ לא נכון",
+    missing: "! חסרה תשובה",
+    invalid: "! לא תקין"
+  }
 };
