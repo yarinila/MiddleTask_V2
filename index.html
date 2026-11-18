@@ -44,7 +44,7 @@
 
                 <!-- Links to the page sections -->
                 <!-- קישורים למקטעי העמוד -->
-                <div class="collapse navbar-collapse" id="navLinks">
+                <div class="collapse navbar-collapse" id="nav-links">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="#package-intro">הכרת חבילה</a></li>
                         <li class="nav-item"><a class="nav-link" href="#what-to-check">מה בודקים</a></li>
@@ -75,13 +75,90 @@
     <!-- התוכן הראשי -->
     <main id="main-content">
 
-        <!-- Section 1: Package intro – "Every box has its story" (the shipping label) -->
-        <!-- מקטע 1: הכרת חבילה – "כל קרטון והסיפור שלו" (מדבקת המשלוח) -->
+        <!-- Section 1: Package intro -->
+        <!-- מקטע 1: הכרת חבילה-->
         <section id="package-intro" aria-labelledby="package-intro-title">
+            <!-- Bootstrap container – limits width and holds the row -->
+            <!-- מכולה של Bootstrap – מגבילה רוחב ועוטפת את ה-row -->
+            <div class="container">
             <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
-            <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו – שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.
-הכירו את המדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
+            <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו - שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.</p>
+            <p>הכירו את המדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
             <p>ספוילר: זה לא סתם אוסף של מספרים.</p>
+
+            <!-- Label + explanations row: on large screens the label is in the middle, explanations 1-4 on the right and 5-8 on the left; on small screens they stack in code order -->
+            <!-- שורת המדבקה וההסברים: במסך גדול המדבקה באמצע, הסברים 1 עד 4 מימין ו-5 עד 8 משמאל; במסך קטן הם מסודרים אחד מתחת לשני לפי הסדר בקוד -->
+            <div class="row">
+
+                <!-- Column 1: sample shipping label (field name in dt, value in dd, number circle hidden from screen readers) -->
+                <!-- עמודה 1: מדבקת משלוח לדוגמה (שם השדה, הערך שלו, ועיגול מספר שקורא המסך מדלג עליו) -->
+                <div class="col-lg-4 order-lg-2">
+                    <!-- role="group" tells the screen reader that the content inside the div is a group of related items -->
+                    <!-- רול גרופ אומר לקורא המסך שמה שיש בתוך הדיב הוא קבוצה של פריטים ששייכים יחד -->
+                    <div class="shipping-label" role="group" aria-label="דוגמה למדבקת משלוח">
+                        <dl>
+                            <dt>ספק</dt>
+                            <dd><span lang="en">OFFICE PLUS</span> <span class="field-number" aria-hidden="true">1</span></dd>
+
+                            <dt>מס' הזמנה</dt>
+                            <dd><span lang="en">PO-2026-1045</span> <span class="field-number" aria-hidden="true">2</span></dd>
+
+                            <dt>מק"ט</dt>
+                            <dd><span lang="en">PEN-BL-025</span> <span class="field-number" aria-hidden="true">3</span></dd>
+
+                            <dt>קרטון</dt>
+                            <dd>3 / 8 <span class="field-number" aria-hidden="true">4</span></dd>
+
+                            <dt>כמות</dt>
+                            <dd>50 יחידות <span class="field-number" aria-hidden="true">5</span></dd>
+
+                            <dt>תכולה</dt>
+                            <dd>עטים כדוריים כחולים 0.7 מ"מ <span class="field-number" aria-hidden="true">6</span></dd>
+
+                            <!-- Barcode has no visible title, so the title is visible to screen readers only -->
+                            <!-- לברקוד אין כותרת גלויה, ולכן הכותרת מוסתרת מהעין ונשמעת רק לקורא מסך -->
+                            <dt class="visually-hidden">ברקוד</dt>
+                            <dd>7290012345678 <span class="field-number" aria-hidden="true">7</span></dd>
+
+                            <dt>יעד</dt>
+                            <dd>מרכז לוגיסטי צומת <span class="field-number" aria-hidden="true">8</span></dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- Column 2: explanations 1-4 (numbered list) -->
+                <!-- עמודה 2: הסברים 1 עד 4 (רשימה ממוספרת) -->
+                <div class="col-lg-4 order-lg-1">
+                    <ol class="label-explanations">
+                        <li><strong>ספק</strong> – זה שם הספק ששלח את הקרטון.</li>
+                        <li><strong>מספר הזמנה</strong> – המספר עוזר למצוא את ההזמנה שהקרטון משויך אליה.</li>
+                        <li><strong>מק"ט</strong> – קוד פנימי שמזהה את סוג הפריט.</li>
+                        <li><strong>מספר הקרטון</strong> – "3 מתוך 8" פירושו שזה הקרטון השלישי מתוך שמונה קרטונים במשלוח.</li>
+                    </ol>
+                </div>
+
+                <!-- Column 3: explanations 5-8 (numbering continues from 5) -->
+                <!-- עמודה 3: הסברים 5 עד 8 (המספור ממשיך מ-5) -->
+                <div class="col-lg-4 order-lg-3">
+                    <!-- start="5" – so the list starts counting from number 5 -->
+                    <!-- סטארט 5 – כדי שהרשימה תתחיל ממספר 5 -->
+                    <ol class="label-explanations" start="5">
+                        <li><strong>כמות</strong> – כמות היחידות שאמורות להיות בתוך הקרטון.</li>
+                        <li><strong>תכולת הקרטון</strong> – המוצר שנמצא בתוך הקרטון.</li>
+                        <li><strong>ברקוד</strong> – את הפסים קוראים בסורק. הספרות שמתחתיהם מציגות את אותו קוד לקריאה ידנית.</li>
+                        <li><strong>יעד</strong> – בדוגמה הזו, יעד מסירת הקרטון הוא המרכז הלוגיסטי צומת.</li>
+                    </ol>
+                </div>
+
+            </div>
+
+            <!-- Arrow link to the next section (screen readers skip the arrow and read the hidden text) -->
+            <!-- חץ שמוביל למקטע הבא (קורא המסך מדלג על החץ ומקריא את הטקסט המוסתר) -->
+            <a href="#what-to-check">
+                <span aria-hidden="true">↓</span>
+                <span class="visually-hidden">למקטע הבא: רגע, הכל תקין?</span>
+            </a>
+            </div>
         </section>
 
         <section id="what-to-check" aria-labelledby="what-to-check-title">
