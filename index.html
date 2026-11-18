@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>מרכז לוגיסטי צומת-הדרכה לעובדים חדשים במחסן</title>
+    <meta name="description" content="יחידת למידה קצרה לעובדי מחסן חדשים במרכז הלוגיסטי צומת: איך בודקים משלוח נכנס ומדווחים על אי התאמה.">
+    <meta name="author" content="סטודנטיות קורס תכנות 3">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+</head>
+
+<!-- Scrollspy: Bootstrap marks the nav link of the section currently on screen -->
+<!-- Scrollspy: Bootstrap מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך -->
+<body data-bs-spy="scroll" data-bs-target="#main-nav">
+
+    ***<!-- Skip link for keyboard users (visible only on focus) -->
+    ***<!-- קישור דילוג למשתמשי מקלדת (מופיע רק כשמגיעים אליו עם Tab) -->
+    ***<a href="#main-content" class="visually-hidden-focusable">דלג לתוכן הראשי</a>
+
+    <!-- Page header with logo and main navigation -->
+    <!-- כותרת העמוד עם לוגו ותפריט ניווט ראשי -->
+    <header>
+        <!-- Main navigation bar: items in one row, collapses to a hamburger on small screens -->
+        <!-- סרגל ניווט ראשי: פריטים בשורה אחת, מתקפל לכפתור המבורגר במסכים קטנים -->
+        <nav id="main-nav" class="navbar navbar-expand-lg sticky-top bg-body-tertiary" aria-label="תפריט ראשי">
+            <div class="container">
+
+                <!-- Logo – links to the top of the page (navbar-brand: Bootstrap class that aligns the logo in the navbar) -->
+                <!-- לוגו - מוביל לראש העמוד (navbar-brand: מחלקה של Bootstrap שמיישרת את הלוגו בסרגל הניווט) -->
+                <a class="navbar-brand" href="#top">
+                    <img src="assets/images/logo.png" alt="מרכז לוגיסטי צומת לוגו – לראש העמוד" height="48">
+                </a>
+
+                <!-- Toggle button for the menu on small screens -->
+                <!-- כפתור לפתיחה וסגירה של התפריט במסכים קטנים -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links"
+                    aria-controls="nav-links" aria-expanded="false" aria-label="פתיחת תפריט הניווט">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Links to the page sections -->
+                <!-- קישורים למקטעי העמוד -->
+                <div class="collapse navbar-collapse" id="navLinks">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#package-intro">הכרת חבילה</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#what-to-check">מה בודקים</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#how-to-report">איך מדווחים</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#game">משחק</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#summary-quiz">טופס מסכם</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- Page intro (hero) -->
+        <!-- פתיח העמוד -->
+        <div class="container">
+            <h1>יש חבילה בשבילך!</h1>
+            <p>ועוד כמה דברים שכדאי לדעת...</p>
+            <p>כל משלוח מגיע עם סיפור. לפעמים הוא בדיוק מה שהזמנו, ולפעמים... קצת פחות.</p>
+            <p>כאן תלמדו מה לבדוק, איך לזהות חריגות ואיך לדווח עליהן. בלי ניחושים ובלי הפתעות במחסן.</p>
+
+            <!-- Link as a button - scrolls to the first section -->
+            <!-- קישור בעיצוב של כפתור – מוביל למקטע הראשון -->
+            <a href="#package-intro" class="btn btn-secondary btn-lg">יאללה נתחיל?</a>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <!-- התוכן הראשי -->
+    <main id="main-content">
+
+        <!-- Section 1: Package intro – "Every box has its story" (the shipping label) -->
+        <!-- מקטע 1: הכרת חבילה – "כל קרטון והסיפור שלו" (מדבקת המשלוח) -->
+        <section id="package-intro" aria-labelledby="package-intro-title">
+            <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
+            <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו – שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.
+הכירו את המדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
+            <p>ספוילר: זה לא סתם אוסף של מספרים.</p>
+        </section>
+
+        <section id="what-to-check" aria-labelledby="what-to-check-title">
+            <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
+        </section>
+
+        <section id="how-to-report" aria-labelledby="how-to-report-title">
+            <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
+        </section>
+
+        <section id="game" aria-labelledby="game-title">
+            <h2 id="game-title">משלוח חדש.</h2>
+        </section>
+
+        <section id="summary-quiz" aria-labelledby="summary-quiz-title">
+            <h2 id="summary-quiz-title">טופס מסכם</h2>
+        </section>
+
+    </main>
+
+    <!-- Bootstrap JS (needed for the collapsing menu and scrollspy) -->
+    <!-- הקוד של Bootstrap (נדרש לתפריט המתקפל ול-scrollspy) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our site script -->
+    <!-- קובץ ה-JS שלנו -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
