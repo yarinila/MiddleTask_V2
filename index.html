@@ -2,14 +2,19 @@
 <html lang="he" dir="rtl">
 
 <head>
+    <!-- Basic settings: Hebrew characters and correct size on mobile -->
+    <!-- הגדרות בסיס: תמיכה בתווים בעברית והתאמת הגודל למובייל -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Page title and metadata (for search engines and sharing) -->
+    <!-- כותרת העמוד ומידע עליו (למנועי חיפוש ולשיתוף) -->
     <title>מרכז לוגיסטי צומת-הדרכה לעובדים חדשים במחסן</title>
     <meta name="description" content="יחידת למידה קצרה לעובדי מחסן חדשים במרכז הלוגיסטי צומת: איך בודקים משלוח נכנס ומדווחים על אי התאמה.">
     <meta name="author" content="סטודנטיות קורס תכנות 3">
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap CSS (right-to-left version) -->
+    <!-- קובץ העיצוב של בוטסטרפ (גרסה מימין לשמאל) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
 
     <!-- Our site styles (after Bootstrap, so our rules win) -->
@@ -18,7 +23,7 @@
 </head>
 
 <!-- Scrollspy: Bootstrap marks the nav link of the section currently on screen -->
-<!-- Scrollspy: Bootstrap מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך -->
+<!-- מעקב גלילה: בוטסטרפ מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך -->
 <body data-bs-spy="scroll" data-bs-target="#main-nav">
 
     ***<!-- Skip link for keyboard users (visible only on focus) -->
@@ -30,11 +35,11 @@
     <header>
         <!-- Main navigation bar: items in one row, collapses to a hamburger on small screens -->
         <!-- סרגל ניווט ראשי: פריטים בשורה אחת, מתקפל לכפתור המבורגר במסכים קטנים -->
-        <nav id="main-nav" class="navbar navbar-expand-lg fixed-top bg-body-tertiary" aria-label="תפריט ראשי">
+        <nav id="main-nav" class="navbar navbar-expand-lg fixed-top bg-body-secondary" aria-label="תפריט ראשי">
             <div class="container">
 
                 <!-- Logo – links to the top of the page (navbar-brand: Bootstrap class that aligns the logo in the navbar) -->
-                <!-- לוגו - מוביל לראש העמוד (navbar-brand: מחלקה של Bootstrap שמיישרת את הלוגו בסרגל הניווט) -->
+                <!-- לוגו - מוביל לראש העמוד (מחלקה של בוטסטרפ שמיישרת את הלוגו בסרגל הניווט) -->
                 <a class="navbar-brand" href="#top">
                     <img src="assets/images/logo.png" alt="מרכז לוגיסטי צומת לוגו – לראש העמוד" height="72">
                 </a>
@@ -81,114 +86,128 @@
 
         <!-- Section 1: Package intro -->
         <!-- מקטע 1: הכרת חבילה-->
-        <section id="package-intro" aria-labelledby="package-intro-title">
-            <!-- Bootstrap container – limits width and holds the row -->
-            <!-- מכולה של Bootstrap – מגבילה רוחב ועוטפת את ה-row -->
+        <section id="package-intro" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="package-intro-title">
+            <!-- Bootstrap container – limits the width and lines the content up with the logo -->
+            <!-- מכולה של בוטסטרפ – מגבילה את הרוחב ומיישרת את התוכן לקו של הלוגו -->
             <div class="container">
             <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
             <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו - שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.</p>
-            <p>הכירו את המדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
             <p>ספוילר: זה לא סתם אוסף של מספרים.</p>
 
-            <!-- Label + explanations row: on large screens the label is in the middle, explanations 1-4 on the right and 5-8 on the left; on small screens they stack in code order -->
-            <!-- שורת המדבקה וההסברים: במסך גדול המדבקה באמצע, הסברים 1 עד 4 מימין ו-5 עד 8 משמאל; במסך קטן הם מסודרים אחד מתחת לשני לפי הסדר בקוד -->
-            <div class="row">
+            <!-- Instruction for the hotspots, right above the label -->
+            <!-- הוראה ללחיצה על המספרים, ממש מעל המדבקה -->
+            <p>תלחצו על המספרים במדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
 
-                <!-- Column 1: sample shipping label (field name in dt, value in dd, number circle hidden from screen readers) -->
-                <!-- עמודה 1: מדבקת משלוח לדוגמה (שם השדה, הערך שלו, ועיגול מספר שקורא המסך מדלג עליו) -->
-                <div class="col-lg-4 order-lg-2">
+            <!-- Label diagram: the label + one list of explanations. On large screens the CSS places each explanation next to its field; on small screens the list is under the label -->
+            <!-- תרשים המדבקה: המדבקה ורשימת הסברים אחת. במסך גדול העיצוב מציב כל הסבר ליד השדה שלו; במסך קטן הרשימה מופיעה מתחת למדבקה -->
+            <div class="label-diagram">
+
+                <!-- Sample shipping label (field name in dt, value in dd). The number circles are hotspot buttons: a click opens or closes the matching explanation (Bootstrap collapse) -->
+                <!-- מדבקת משלוח לדוגמה (שם השדה והערך שלו). עיגולי המספרים הם כפתורים: לחיצה פותחת או סוגרת את ההסבר המתאים (רכיב הקיפול של בוטסטרפ) -->
                     <!-- role="group" tells the screen reader that the content inside the div is a group of related items -->
                     <!-- רול גרופ אומר לקורא המסך שמה שיש בתוך הדיב הוא קבוצה של פריטים ששייכים יחד -->
                     <div class="shipping-label" role="group" aria-label="דוגמה למדבקת משלוח">
+                        <!-- Each field (name + value) is wrapped in its own div, so the fields can be arranged in rows. label-field-wide = a field that takes a full row -->
+                        <!-- כל שדה (שם וערך) עטוף בדיב משלו, כדי שאפשר יהיה לסדר את השדות בשורות. שדה רחב = שדה שתופס שורה שלמה -->
                         <dl>
-                            <dt>ספק</dt>
-                            <dd><span lang="en">OFFICE PLUS</span> <span class="field-number" aria-hidden="true">1</span></dd>
+                            <div class="label-field label-field-wide">
+                                <dt>ספק</dt>
+                                <dd><span lang="en">OFFICE PLUS</span> <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-1" aria-controls="explanation-1" aria-expanded="false" aria-label="הסבר על ספק">1</button></dd>
+                            </div>
 
-                            <dt>מס' הזמנה</dt>
-                            <dd><span lang="en">PO-2026-1045</span> <span class="field-number" aria-hidden="true">2</span></dd>
+                            <div class="label-field">
+                                <dt>מס' הזמנה</dt>
+                                <dd><span lang="en">PO-2026-1045</span> <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-2" aria-controls="explanation-2" aria-expanded="false" aria-label="הסבר על מספר הזמנה">2</button></dd>
+                            </div>
 
-                            <dt>מק"ט</dt>
-                            <dd><span lang="en">PEN-BL-025</span> <span class="field-number" aria-hidden="true">3</span></dd>
+                            <div class="label-field">
+                                <dt>מק"ט</dt>
+                                <dd><span lang="en">PEN-BL-025</span> <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-3" aria-controls="explanation-3" aria-expanded="false" aria-label='הסבר על מק"ט'>3</button></dd>
+                            </div>
 
-                            <dt>קרטון</dt>
-                            <dd>3 / 8 <span class="field-number" aria-hidden="true">4</span></dd>
+                            <div class="label-field">
+                                <dt>קרטון</dt>
+                                <dd>3 / 8 <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-4" aria-controls="explanation-4" aria-expanded="false" aria-label="הסבר על מספר הקרטון">4</button></dd>
+                            </div>
 
-                            <dt>כמות</dt>
-                            <dd>50 יחידות <span class="field-number" aria-hidden="true">5</span></dd>
+                            <div class="label-field">
+                                <dt>כמות</dt>
+                                <dd>50 יחידות <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-5" aria-controls="explanation-5" aria-expanded="false" aria-label="הסבר על כמות">5</button></dd>
+                            </div>
 
-                            <dt>תכולה</dt>
-                            <dd>עטים כדוריים כחולים 0.7 מ"מ <span class="field-number" aria-hidden="true">6</span></dd>
+                            <div class="label-field label-field-wide">
+                                <dt>תכולה</dt>
+                                <dd>עטים כדוריים כחולים 0.7 מ"מ <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-6" aria-controls="explanation-6" aria-expanded="false" aria-label="הסבר על תכולת הקרטון">6</button></dd>
+                            </div>
 
                             <!-- Barcode has no visible title, so the title is visible to screen readers only -->
                             <!-- לברקוד אין כותרת גלויה, ולכן הכותרת מוסתרת מהעין ונשמעת רק לקורא מסך -->
-                            <dt class="visually-hidden">ברקוד</dt>
-                            <dd>7290012345678 <span class="field-number" aria-hidden="true">7</span></dd>
+                            <div class="label-field label-field-wide label-barcode">
+                                <dt class="visually-hidden">ברקוד</dt>
+                                <dd>7290012345678 <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-7" aria-controls="explanation-7" aria-expanded="false" aria-label="הסבר על ברקוד">7</button></dd>
+                            </div>
 
-                            <dt>יעד</dt>
-                            <dd>מרכז לוגיסטי צומת <span class="field-number" aria-hidden="true">8</span></dd>
+                            <div class="label-field label-field-wide">
+                                <dt>יעד</dt>
+                                <dd>מרכז לוגיסטי צומת <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-8" aria-controls="explanation-8" aria-expanded="false" aria-label="הסבר על יעד">8</button></dd>
+                            </div>
                         </dl>
                     </div>
-                </div>
 
-                <!-- Column 2: explanations 1-4 (numbered list) -->
-                <!-- עמודה 2: הסברים 1 עד 4 (רשימה ממוספרת) -->
-                <div class="col-lg-4 order-lg-1">
-                    <ol class="label-explanations">
-                        <li><strong>ספק</strong> – זה שם הספק ששלח את הקרטון.</li>
-                        <li><strong>מספר הזמנה</strong> – המספר עוזר למצוא את ההזמנה שהקרטון משויך אליה.</li>
-                        <li><strong>מק"ט</strong> – קוד פנימי שמזהה את סוג הפריט.</li>
-                        <li><strong>מספר הקרטון</strong> – "3 מתוך 8" פירושו שזה הקרטון השלישי מתוך שמונה קרטונים במשלוח.</li>
-                    </ol>
-                </div>
-
-                <!-- Column 3: explanations 5-8 (numbering continues from 5) -->
-                <!-- עמודה 3: הסברים 5 עד 8 (המספור ממשיך מ-5) -->
-                <div class="col-lg-4 order-lg-3">
-                    <!-- start="5" – so the list starts counting from number 5 -->
-                    <!-- סטארט 5 – כדי שהרשימה תתחיל ממספר 5 -->
-                    <ol class="label-explanations" start="5">
-                        <li><strong>כמות</strong> – כמות היחידות שאמורות להיות בתוך הקרטון.</li>
-                        <li><strong>תכולת הקרטון</strong> – המוצר שנמצא בתוך הקרטון.</li>
-                        <li><strong>ברקוד</strong> – את הפסים קוראים בסורק. הספרות שמתחתיהם מציגות את אותו קוד לקריאה ידנית.</li>
-                        <li><strong>יעד</strong> – בדוגמה הזו, יעד מסירת הקרטון הוא המרכז הלוגיסטי צומת.</li>
-                    </ol>
-                </div>
+                <!-- Explanations 1-8 in one numbered list, in reading order (the CSS moves each one next to its field on large screens).
+                     Each box is hidden at first ("collapse") and opens only from its number on the label -->
+                <!-- הסברים 1 עד 8 ברשימה ממוספרת אחת, לפי סדר הקריאה (במסך גדול העיצוב מזיז כל הסבר ליד השדה שלו).
+                     כל קופסה מוסתרת בהתחלה ונפתחת רק מהמספר שלה במדבקה -->
+                <ol class="label-explanations">
+                    <li class="collapse" id="explanation-1" value="1"><strong>ספק</strong> זה שם הספק ששלח את הקרטון.</li>
+                    <li class="collapse" id="explanation-2" value="2"><strong>מספר הזמנה</strong> המספר עוזר למצוא את ההזמנה שהקרטון משויך אליה.</li>
+                    <li class="collapse" id="explanation-3" value="3"><strong>מק"ט</strong> קוד פנימי שמזהה את סוג הפריט.</li>
+                    <li class="collapse" id="explanation-4" value="4"><strong>מספר הקרטון</strong> "3 מתוך 8" פירושו שזה הקרטון השלישי מתוך שמונה קרטונים במשלוח.</li>
+                    <li class="collapse" id="explanation-5" value="5"><strong>כמות</strong> כמות היחידות שאמורות להיות בתוך הקרטון.</li>
+                    <li class="collapse" id="explanation-6" value="6"><strong>תכולת הקרטון</strong> המוצר שנמצא בתוך הקרטון.</li>
+                    <li class="collapse" id="explanation-7" value="7"><strong>ברקוד</strong> את הפסים קוראים בסורק. הספרות שמתחתיהם מציגות את אותו קוד לקריאה ידנית.</li>
+                    <li class="collapse" id="explanation-8" value="8"><strong>יעד</strong> בדוגמה הזו, יעד מסירת הקרטון הוא המרכז הלוגיסטי צומת.</li>
+                </ol>
 
             </div>
 
-            <!-- Arrow link to the next section (screen readers skip the arrow and read the hidden text) -->
-            <!-- חץ שמוביל למקטע הבא (קורא המסך מדלג על החץ ומקריא את הטקסט המוסתר) -->
-            <a href="#what-to-check">
-                <span aria-hidden="true">↓</span>
-                <span class="visually-hidden">למקטע הבא: רגע, הכל תקין?</span>
-            </a>
+            <!-- Arrow link to the next section, centered (screen readers skip the arrow and read the hidden text) -->
+            <!-- חץ שמוביל למקטע הבא, במרכז (קורא המסך מדלג על החץ ומקריא את הטקסט המוסתר) -->
+            <div class="d-flex justify-content-center mt-4">
+                <a href="#what-to-check" class="next-section-link">
+                    <span aria-hidden="true">↓</span>
+                    <span class="visually-hidden">למקטע הבא: רגע, הכל תקין?</span>
+                </a>
+            </div>
             </div>
         </section>
 
-        <section id="what-to-check" aria-labelledby="what-to-check-title">
+        <!-- Sections 2-5: only titles for now, the content will be added later -->
+        <!-- מקטעים 2 עד 5: בינתיים רק כותרות, התוכן יתווסף בהמשך -->
+        <section id="what-to-check" class="py-5 border-top border-3" aria-labelledby="what-to-check-title">
             <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
         </section>
 
-        <section id="how-to-report" aria-labelledby="how-to-report-title">
+        <section id="how-to-report" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
             <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
         </section>
 
-        <section id="game" aria-labelledby="game-title">
+        <section id="game" class="py-5 border-top border-3" aria-labelledby="game-title">
             <h2 id="game-title">משלוח חדש.</h2>
         </section>
 
-        <section id="summary-quiz" aria-labelledby="summary-quiz-title">
+        <section id="summary-quiz" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
             <h2 id="summary-quiz-title">טופס מסכם</h2>
         </section>
 
     </main>
 
-    <!-- Bootstrap JS (needed for the collapsing menu and scrollspy) -->
-    <!-- הקוד של Bootstrap (נדרש לתפריט המתקפל ול-scrollspy) -->
+    <!-- Bootstrap JS (needed for the collapsing menu, the scroll tracking and opening the label explanations) -->
+    <!-- הקוד של בוטסטרפ (נדרש לתפריט המתקפל, למעקב הגלילה ולפתיחת ההסברים של המדבקה) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Our site script -->
-    <!-- קובץ ה-JS שלנו -->
+    <!-- Our site script (must come after Bootstrap, because it uses it) -->
+    <!-- קובץ הקוד שלנו (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
     <script src="js/main.js"></script>
 </body>
 
