@@ -1,0 +1,217 @@
+/* =========================================================
+   1. Fonts
+   1. פונטים
+   ========================================================= */
+
+/* Headings font */
+/* פונט לכותרות */
+@font-face {
+    font-family: "Reisinger Michal";
+    src: url("../assets/fonts/Reisinger-Michal-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Body text font – regular */
+/* פונט לטקסט רגיל – משקל רגיל */
+@font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("../assets/fonts/NotoSansHebrew-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Body text font – semi bold (emphasis and buttons) */
+/* פונט לטקסט רגיל – משקל חצי מודגש (להדגשות ולכפתורים) */
+@font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("../assets/fonts/NotoSansHebrew-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-display: swap;
+}
+
+/* Data font (codes, tags, small labels) */
+/* פונט לנתונים (קודים, תגיות, כותרות קטנות) */
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("../assets/fonts/CascadiaCode-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+
+/* =========================================================
+   2. Variables
+   2. משתנים
+   ========================================================= */
+
+:root {
+    /* Colors that are safe for text on light backgrounds (wall, label paper) */
+    /* צבעים שמותר להשתמש בהם לטקסט על רקע בהיר (קיר, נייר מדבקה) */
+    --color-ink: #1F1C19;              /* main text and outlines – any background */
+                                       /* טקסט ראשי וקווי מתאר – על כל רקע */
+    --color-text-secondary: #4A4741;   /* secondary text – any background */
+                                       /* טקסט משני – על כל רקע */
+    --color-rack-blue: #4D6A7B;        /* secondary accent and focus ring – text only on wall or paper */
+                                       /* הדגשה משנית ומסגרת פוקוס – כטקסט רק על קיר או נייר */
+    --color-stamp-red: #A4513F;        /* errors – text only on wall or paper */
+                                       /* שגיאות – כטקסט רק על קיר או נייר */
+    --color-stamp-green: #557148;      /* correct – text only on wall or paper */
+                                       /* תשובה נכונה – כטקסט רק על קיר או נייר */
+
+    /* Background colors */
+    /* צבעי רקע */
+    --color-wall: #F0EEE9;             /* page background */
+                                       /* רקע העמוד */
+    --color-wall-shade: #E5E2DA;       /* alternate section background */
+                                       /* רקע לסירוגין בין המקטעים */
+    --color-paper: #FBF9F4;            /* cards and bubbles */
+                                       /* כרטיסים ובועות */
+
+    /* Fill-only colors (never for text) */
+    /* צבעים למילוי בלבד (אף פעם לא לטקסט) */
+    --color-kraft: #C59B63;            /* cardboard */
+                                       /* קרטון */
+    --color-kraft-shade: #A47D4A;      /* cardboard shaded side */
+                                       /* הצד המוצל של הקרטון */
+    --color-tape: #DDC28E;             /* selected states and highlights */
+                                       /* מצב נבחר והדגשות */
+    --color-beam-orange: #CF7B45;      /* primary buttons only (with ink text) */
+                                       /* כפתורים ראשיים בלבד (עם טקסט בצבע דיו) */
+    --color-beam-orange-hover: #D98A57;
+    --color-success-soft: #A9BE98;     /* soft fill for correct answers */
+                                       /* מילוי עדין לתשובה נכונה */
+
+    /* Font families */
+    /* משפחות פונטים */
+    --font-heading: "Reisinger Michal", "Noto Sans Hebrew", sans-serif;
+    --font-body: "Noto Sans Hebrew", Arial, sans-serif;
+    --font-data: "Cascadia Code", Consolas, monospace;
+
+    /* Font sizes – golden ratio scale, shrinks on small screens */
+    /* גדלי טקסט – סולם יחס הזהב, קטן יותר במסכים קטנים */
+    --font-size-base: 1rem;
+    --font-size-md: 1.618rem;
+    --font-size-lg: clamp(1.618rem, 4vw, 2.618rem);
+    --font-size-xl: clamp(2.618rem, 7vw, 4.236rem);
+    --font-size-display: clamp(4.236rem, 10vw, 6.854rem);
+
+    /* Line heights */
+    /* מרווחי שורות */
+    --line-height-heading: 1.05;
+    --line-height-body: 1.65;
+
+    /* Outlines */
+    /* עובי קווי מתאר */
+    --border-main: 3px solid var(--color-ink);
+    --border-small: 2px solid var(--color-ink);
+
+    /* Rounded corners */
+    /* עיגול פינות */
+    --radius-small: 10px;
+    --radius-card: 18px;
+    --radius-pill: 999px;
+
+    /* Hard flat shadows (no blur) */
+    /* צללים קשים ושטוחים (בלי טשטוש) */
+    --shadow-card: -5px 5px 0 var(--color-ink);
+    --shadow-small: -3px 3px 0 var(--color-ink);
+
+    /* Motion timing and easing (used in later stages) */
+    /* מהירויות ועקומות תנועה (ישמשו בשלבים הבאים) */
+    --duration-fast: 160ms;
+    --duration-base: 280ms;
+    --duration-slow: 520ms;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+
+    /* Height of the fixed navigation bar (logo 72px + Bootstrap's inner spacing) */
+    /* גובה סרגל הניווט הקבוע (לוגו בגובה 72 פיקסלים + הריווח הפנימי של בוטסטרפ) */
+    --nav-height: 6.25rem;
+
+
+    /* =========================================================
+       3. Bootstrap variables connected to our variables
+       3. חיבור המשתנים של בוטסטרפ למשתנים שלנו
+       ========================================================= */
+
+    /* Page background and text */
+    /* רקע העמוד וצבע הטקסט */
+    --bs-body-bg: var(--color-wall);
+    --bs-body-color: var(--color-ink);
+    --bs-body-color-rgb: 31, 28, 25;
+    --bs-emphasis-color: var(--color-ink);
+    --bs-emphasis-color-rgb: 31, 28, 25;
+    --bs-secondary-color: var(--color-text-secondary);
+    --bs-tertiary-bg: var(--color-wall-shade);
+    --bs-tertiary-bg-rgb: 229, 226, 218;
+
+    /* Links */
+    /* קישורים */
+    --bs-link-color: var(--color-ink);
+    --bs-link-color-rgb: 31, 28, 25;
+    --bs-link-hover-color: var(--color-ink);
+    --bs-link-hover-color-rgb: 31, 28, 25;
+
+    /* Fonts */
+    /* פונטים */
+    --bs-body-font-family: var(--font-body);
+    --bs-body-line-height: var(--line-height-body);
+    --bs-heading-color: var(--color-ink);
+
+    /* Borders and rounded corners */
+    /* מסגרות ועיגול פינות */
+    --bs-border-color: var(--color-ink);
+    --bs-border-radius: var(--radius-small);
+    --bs-border-radius-lg: var(--radius-card);
+    --bs-border-radius-pill: var(--radius-pill);
+}
+
+
+/* =========================================================
+   4. Base styles for the whole page
+   4. עיצוב בסיסי לכל העמוד
+   ========================================================= */
+
+/* When jumping to a section, stop below the fixed navigation bar (plus a little breathing room) */
+/* בקפיצה למקטע, עוצרים מתחת לסרגל הניווט הקבוע (ועוד קצת מרווח) */
+html {
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+}
+
+/* Leave room at the top so the fixed navigation bar does not hide content */
+/* משאירים מקום למעלה כדי שסרגל הניווט הקבוע לא יסתיר תוכן */
+body {
+    padding-top: var(--nav-height);
+}
+
+/* Headings: headings font, tight line height */
+/* כותרות: פונט הכותרות, מרווח שורות צפוף */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: var(--line-height-heading);
+}
+
+/* Heading sizes from the type scale */
+/* גדלי הכותרות לפי סולם הגדלים */
+h1 {
+    font-size: var(--font-size-xl);
+}
+
+h2 {
+    font-size: var(--font-size-lg);
+}
+
+h3 {
+    font-size: var(--font-size-md);
+}
+
+/* Visible dashed focus outline on every interactive element (keyboard users) */
+/* מסגרת פוקוס מקווקוות וברורה על כל רכיב אינטראקטיבי (למשתמשי מקלדת) */
+:focus-visible {
+    outline: 3px dashed var(--color-rack-blue);
+    outline-offset: 3px;
+}
