@@ -1,13 +1,11 @@
-// This file has 4 parts:
+// This file has 3 parts:
 // 1. Close the mobile menu after a link is clicked
-// 2. A pulse on the label numbers when the label comes into view
-// 3. The label explanations: all open on small screens, closed on large screens
-// 4. The guided walkthrough in the sample warehouse system (section 3)
-// בקובץ הזה 4 חלקים:
+// 2. The label explanations: all open on small screens, closed on large screens
+// 3. The guided walkthrough in the sample warehouse system (section 3)
+// בקובץ הזה 3 חלקים:
 // 1. סגירת התפריט במובייל אחרי לחיצה על קישור
-// 2. גל הבהוב על המספרים שבמדבקה כשהמדבקה נכנסת למסך
-// 3. ההסברים של המדבקה: כולם פתוחים במסך קטן, וסגורים במסך גדול
-// 4. הסיור המודרך במערכת המחסן לדוגמה (מקטע 3)
+// 2. ההסברים של המדבקה: כולם פתוחים במסך קטן, וסגורים במסך גדול
+// 3. הסיור המודרך במערכת המחסן לדוגמה (מקטע 3)
 
 
 // =========================================================
@@ -44,44 +42,8 @@ navLinks.forEach(function (link) {
 
 
 // =========================================================
-// 2. Pulse on the label numbers when the label comes into view (once)
-// 2. הפעלת הגל על המספרים שבמדבקה כשהמדבקה נכנסת למסך (פעם אחת)
-//    JS decides WHEN (adds a class), the CSS decides HOW (the ring animation)
-//    הקוד מחליט מתי (מוסיף מחלקה), העיצוב מחליט איך (אנימציית הטבעת)
-// =========================================================
-
-// Save the label in a variable – querySelector finds the element with the given class
-// שומרים במשתנה את המדבקה – קוואיירי סלקטור מחפש אלמנט עם המחלקה שנותנים לו
-const shippingLabel = document.querySelector(".shipping-label");
-
-// IntersectionObserver – a browser tool that tells us when an element enters the screen.
-// entries – the report the browser sends: a list that says if the label is on the screen
-// שומר הכניסה למסך – כלי של הדפדפן שמודיע לנו כשאלמנט נכנס למסך.
-// הרשומות – הדוח שהדפדפן שולח: רשימה שאומרת אם המדבקה נמצאת על המסך
-const labelObserver = new IntersectionObserver(function (entries) {
-
-    // When at least half of the label is on screen (threshold 0.5)
-    // כשלפחות חצי מהמדבקה על המסך (סף של חצי)
-    if (entries[0].isIntersecting) {
-
-        // Add the class that turns on the animation in the CSS
-        // מוסיפים מחלקה שמדליקה את האנימציה בקובץ העיצוב
-        shippingLabel.classList.add("is-pulsing");
-
-        // Stop watching, so the pulse happens only once
-        // מפסיקים לשמור, כדי שהגל יקרה רק פעם אחת
-        labelObserver.disconnect();
-    }
-}, { threshold: 0.5 });
-
-// Start watching the label
-// מתחילים לשמור על המדבקה
-labelObserver.observe(shippingLabel);
-
-
-// =========================================================
-// 3. Label explanations by screen size
-// 3. ההסברים של המדבקה לפי גודל המסך
+// 2. Label explanations by screen size
+// 2. ההסברים של המדבקה לפי גודל המסך
 //    Small screens (list under the label): all open. Large screens: all closed, discovered with the numbers
 //    מסך קטן (רשימה מתחת למדבקה): כולם פתוחים. מסך גדול: כולם סגורים, ומגלים אותם עם המספרים
 // =========================================================
@@ -126,8 +88,8 @@ smallScreenQuery.addEventListener("change", updateExplanationsForScreen);
 
 
 // =========================================================
-// 4. Guided walkthrough (section 3)
-// 4. הסיור המודרך (מקטע 3)
+// 3. Guided walkthrough (section 3)
+// 3. הסיור המודרך (מקטע 3)
 //    One function (showGuideStep) updates everything on the screen according to the current step.
 //    The "next" and "previous" buttons only change the step number and call it
 //    פונקציה אחת מעדכנת את כל מה שבמסך לפי השלב הנוכחי.
@@ -219,7 +181,6 @@ const goToGameButton = document.getElementById("go-to-game");
 // ההודעה "את התיאוריה עברתם..." (מוצגת רק אחרי הסיום)
 const guideFinishMessage = document.getElementById("guide-finish-message");
 // All the areas of the sample screen that can be highlighted (they have data-step)
-// כל האזורים במסך לדוגמה שאפשר להדגיש (יש להם סימון של מספר שלב)
 const guideAreas = document.querySelectorAll(".wms-screen [data-step]");
 
 // Update everything on the screen according to the current step

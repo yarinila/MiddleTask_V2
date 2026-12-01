@@ -26,9 +26,9 @@
 <!-- מעקב גלילה: בוטסטרפ מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך -->
 <body data-bs-spy="scroll" data-bs-target="#main-nav">
 
-    ***<!-- Skip link for keyboard users (visible only on focus) -->
-    ***<!-- קישור דילוג למשתמשי מקלדת (מופיע רק כשמגיעים אליו עם Tab) -->
-    ***<a href="#main-content" class="visually-hidden-focusable">דלג לתוכן הראשי</a>
+    <!-- Skip link for keyboard users (visible only on focus) -->
+    <!-- קישור דילוג למשתמשי מקלדת (מופיע רק כשמגיעים אליו עם Tab) -->
+    <a href="#main-content" class="visually-hidden-focusable">דלג לתוכן הראשי</a>
 
     <!-- Page header with logo and main navigation -->
     <!-- כותרת העמוד עם לוגו ותפריט ניווט ראשי -->
@@ -66,11 +66,13 @@
             </div>
         </nav>
 
-        <!-- Page intro (hero): fills the screen, content centered in height (Bootstrap flex). The text column leaves room for the conveyor that will be added later -->
-        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ). עמודת הטקסט משאירה מקום למסוע שיתווסף בהמשך -->
+        <!-- Page intro (hero): fills the screen, content centered in height (Bootstrap flex).
+             Two columns (Bootstrap grid): the text, and Tzachi's picture to its left. On a small screen the picture comes under the text -->
+        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ).
+             שתי עמודות (רשת של בוטסטרפ): הטקסט, והתמונה של צחי משמאלו. במסך קטן התמונה באה מתחת לטקסט -->
         <div class="hero d-flex align-items-center py-5">
             <div class="container">
-                <div class="row">
+                <div class="row align-items-center g-4">
                     <div class="col-lg-7">
                         <h1>יש חבילה בשבילך!</h1>
 
@@ -86,6 +88,12 @@
                         <!-- Link as a button (our orange pill) – scrolls to the first section -->
                         <!-- קישור בעיצוב של כפתור (הגלולה הכתומה שלנו) – מוביל למקטע הראשון -->
                         <a href="#package-intro" class="btn btn-lg btn-beam mt-3">יאללה נתחיל?</a>
+                    </div>
+
+                    <!-- Tzachi waving next to a pile of cartons -->
+                    <!-- צחי מנופף לשלום ליד ערמת קרטונים -->
+                    <div class="col-lg-5 text-center">
+                        <img src="assets/images/tzachi/welcome.png" alt="צחי, עובד המחסן, מנופף לשלום ליד ערמת קרטונים" class="hero-image" width="577" height="638">
                     </div>
                 </div>
             </div>
@@ -104,7 +112,7 @@
             <div class="container">
             <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
             <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו - שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.</p>
-            <p>ספוילר: זה לא סתם אוסף של מספרים.</p>
+            <p class="text-data">ספוילר: זה לא סתם אוסף של מספרים.</p>
 
             <!-- Instruction for the hotspots, right above the label -->
             <!-- הוראה ללחיצה על המספרים, ממש מעל המדבקה -->
@@ -181,15 +189,6 @@
                     <li class="collapse" id="explanation-8" value="8"><strong>יעד</strong> בדוגמה הזו, יעד מסירת הקרטון הוא המרכז הלוגיסטי צומת.</li>
                 </ol>
 
-            </div>
-
-            <!-- Arrow link to the next section, centered (screen readers skip the arrow and read the hidden text) -->
-            <!-- חץ שמוביל למקטע הבא, במרכז (קורא המסך מדלג על החץ ומקריא את הטקסט המוסתר) -->
-            <div class="d-flex justify-content-center mt-4">
-                <a href="#what-to-check" class="next-section-link">
-                    <span aria-hidden="true">↓</span>
-                    <span class="visually-hidden">למקטע הבא: רגע, הכל תקין?</span>
-                </a>
             </div>
             </div>
         </section>
@@ -349,10 +348,266 @@
             </div>
         </section>
 
-        <!-- Section 4: game – only the title for now, the content will be added later -->
-        <!-- מקטע 4: משחק – בינתיים רק כותרת, התוכן יתווסף בהמשך -->
+        <!-- Section 4: game – inspect the packages on the conveyor. The packages are shown by js/game.js from the data in js/gameData.js -->
+        <!-- מקטע 4: משחק – בודקים את החבילות על המסוע. החבילות מוצגות על ידי קובץ המשחק מתוך הנתונים שבקובץ נתוני המשחק -->
         <section id="game" class="py-5 border-top border-3" aria-labelledby="game-title">
-            <h2 id="game-title">משלוח חדש.</h2>
+            <!-- The game uses the full width of the screen (Bootstrap fluid container) -->
+            <!-- המשחק משתמש בכל רוחב המסך (מכל רחב של בוטסטרפ) -->
+            <div class="container-fluid px-lg-5">
+                <h2 id="game-title">משלוח חדש</h2>
+                <p class="decorative-line">בואו נראה מה דפקו הפעם.</p>
+
+                <!-- The game bar: the counter (which package / report of how many – the JS fills it) and the sound on/off button -->
+                <!-- סרגל המשחק: המונה (איזו חבילה / דיווח מתוך כמה – הקוד ממלא אותו) וכפתור הפעלה וכיבוי של הצליל -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <p class="game-counter mb-0" id="game-counter"></p>
+                    <button type="button" class="btn btn-sm guide-nav-button" id="game-sound-button">🔊 צליל פועל</button>
+                </div>
+
+                <!-- Two columns (Bootstrap) on a wide screen: Tzachi | the current stage of the game.
+                     On a small screen Tzachi comes after the stage, so his answer is seen right after an action -->
+                <!-- שתי עמודות (בוטסטרפ) במסך רחב: צחי | השלב הנוכחי של המשחק.
+                     במסך קטן צחי בא אחרי השלב, כדי שרואים את התשובה שלו מיד אחרי פעולה -->
+                <div class="row g-4">
+
+                    <!-- Tzachi, the game host: his picture (the JS changes his face: natural / happy / confused) and his speech bubble.
+                         His lines and the game feedback are shown inside the bubble, and screen readers read them when they change -->
+                    <!-- צחי, המלווה של המשחק: התמונה שלו (הקוד מחליף את ההבעה: רגילה / שמחה / מבולבלת) ובועת הדיבור שלו.
+                         המשפטים שלו והמשוב של המשחק מוצגים בתוך הבועה, וקורא המסך מקריא אותם כשהם משתנים -->
+                    <div class="col-lg-3 order-last order-lg-first">
+                        <div class="game-host game-side-panel">
+                            <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="1248" height="1668">
+                            <div class="game-host-bubble">
+                                <p class="game-host-intro" id="game-host-intro" aria-live="polite"></p>
+                                <div class="quiz-feedback" id="game-feedback" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- The stages of the game: only one is shown at a time (the JS switches them) -->
+                    <!-- השלבים של המשחק: רק אחד מוצג בכל פעם (הקוד מחליף ביניהם) -->
+                    <div class="col-lg-9">
+
+                        <!-- ===== Stage 1: checking and sorting the packages ===== -->
+                        <!-- ===== שלב 1: בדיקה ומיון של החבילות ===== -->
+                        <div id="game-sorting-stage">
+                            <div class="row g-4">
+
+                                <!-- Inspection station: the carton on the conveyor, and the button that opens it -->
+                                <!-- עמדת הבדיקה: הקרטון על המסוע, והכפתור שפותח אותו -->
+                                <div class="col-md-8">
+                                    <p>גררו את הקרטון לכל כיוון כדי לבדוק אותו מכל הצדדים (או השתמשו בחצים), ופתחו אותו כדי לראות מה בפנים. כשהחלטתם – לחצו על הערמה המתאימה.</p>
+
+                                    <div class="game-station" id="game-station">
+                                        <!-- Background: a faint shelving rack with boxes (decorative drawing) -->
+                                        <!-- רקע: מדף חלש עם קופסאות (ציור לקישוט) -->
+                                        <svg class="game-rack" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+                                            <rect x="8" y="0" width="10" height="200"></rect>
+                                            <rect x="222" y="0" width="10" height="200"></rect>
+                                            <rect x="8" y="58" width="224" height="8"></rect>
+                                            <rect x="8" y="124" width="224" height="8"></rect>
+                                            <rect x="8" y="190" width="224" height="8"></rect>
+                                            <rect x="30" y="24" width="48" height="34"></rect>
+                                            <rect x="84" y="34" width="36" height="24"></rect>
+                                            <rect x="150" y="18" width="56" height="40"></rect>
+                                            <rect x="34" y="96" width="62" height="28"></rect>
+                                            <rect x="128" y="84" width="40" height="40"></rect>
+                                            <rect x="172" y="100" width="40" height="24"></rect>
+                                            <rect x="60" y="160" width="54" height="30"></rect>
+                                            <rect x="140" y="150" width="64" height="40"></rect>
+                                        </svg>
+
+                                        <!-- Turning the carton: four arrow buttons (data-turn-x / data-turn-y = how many degrees to turn) and the name of the side that faces the learner (read by screen readers when it changes) -->
+                                        <!-- סיבוב הקרטון: ארבעה כפתורי חצים (המאפיינים אומרים בכמה מעלות לסובב) ושם הצד שמול הלומדת (קורא המסך מקריא אותו כשהוא משתנה) -->
+                                        <div class="game-turn-controls">
+                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="0" data-turn-y="90" aria-label="סיבוב הקרטון ימינה">→</button>
+                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="90" data-turn-y="0" aria-label="סיבוב הקרטון למעלה">↑</button>
+                                            <p class="game-side-name" id="game-side-name" aria-live="polite"></p>
+                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="-90" data-turn-y="0" aria-label="סיבוב הקרטון למטה">↓</button>
+                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="0" data-turn-y="-90" aria-label="סיבוב הקרטון שמאלה">←</button>
+                                        </div>
+
+                                        <!-- Empty place – the JS puts the current carton here -->
+                                        <!-- מקום ריק – הקוד מכניס לכאן את הקרטון הנוכחי -->
+                                        <div id="game-carton"></div>
+
+                                        <!-- The conveyor (decorative): the belt surface, the steel rail with rollers, and two legs -->
+                                        <!-- המסוע (קישוט): משטח הרצועה, המסילה עם הגלגלות, ושתי רגליים -->
+                                        <div class="game-belt" aria-hidden="true">
+                                            <div class="game-belt-surface"></div>
+                                            <div class="game-belt-rail"></div>
+                                            <div class="game-belt-leg"></div>
+                                            <div class="game-belt-leg"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Opening the carton: a box cutter cuts the tape and the flaps open -->
+                                    <!-- פתיחת הקרטון: סכין חיתוך חותך את סרט ההדבקה והדשים נפתחים -->
+                                    <div class="text-center mt-3">
+                                        <button type="button" class="btn guide-nav-button" id="game-open-button">✂ פתיחת הקרטון</button>
+                                    </div>
+                                </div>
+
+                                <!-- Inspection desk: the purchase order (always shown, to compare), what is inside the carton (after opening it), and the two piles -->
+                                <!-- שולחן הבדיקה: הזמנת הרכש (תמיד מוצגת, כדי להשוות), מה יש בתוך הקרטון (אחרי שפותחים אותו), ושתי הערמות -->
+                                <div class="col-md-4">
+                                    <div class="game-desk game-side-panel">
+                                        <h3 class="game-desk-title">שולחן הבדיקה</h3>
+                                        <div id="game-order"></div>
+
+                                        <div class="game-contents-note" id="game-contents" hidden>
+                                            <h4 class="game-desk-title mb-1">בתוך הקרטון</h4>
+                                            <p class="mb-0" id="game-contents-text"></p>
+                                        </div>
+
+                                        <!-- The two piles (Bootstrap grid): a sign button above a pallet; the sorted cartons pile up on the pallet -->
+                                        <!-- שתי הערמות (רשת של בוטסטרפ): כפתור שלט מעל משטח; הקרטונים שמוינו נערמים על המשטח -->
+                                        <div class="row g-2 mt-3">
+                                            <div class="col-6">
+                                                <div class="game-pile" data-pile="ok">
+                                                    <button type="button" class="btn guide-nav-button game-pile-button" data-pile="ok" aria-label="שליחה לערמת תקין">✓ תקין</button>
+                                                    <div class="game-pile-stack" aria-hidden="true"></div>
+                                                    <div class="game-pile-pallet" aria-hidden="true"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="game-pile" data-pile="problem">
+                                                    <button type="button" class="btn guide-nav-button game-pile-button" data-pile="problem" aria-label="שליחה לערמת לא תקין">✕ לא תקין</button>
+                                                    <div class="game-pile-stack" aria-hidden="true"></div>
+                                                    <div class="game-pile-pallet" aria-hidden="true"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== Between the stages: the conveyor stops (shown after the last package) ===== -->
+                        <!-- ===== בין השלבים: המסוע נעצר (מוצג אחרי החבילה האחרונה) ===== -->
+                        <div class="game-message-card" id="game-transition" tabindex="-1" hidden>
+                            <h3 class="game-message-title">המסוע נעצר. הניירת מתחילה.</h3>
+                            <p>מיינתם את כל החבילות, אבל המערכת עוד לא שמעה עליהן. הגיע הזמן לדווח!</p>
+                            <button type="button" class="btn btn-lg btn-beam" id="game-to-report">קדימה, לדיווח!</button>
+                        </div>
+
+                        <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). Built by js/gameReport.js ===== -->
+                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). נבנה על ידי קובץ הדיווח ===== -->
+                        <div class="wms-window" id="game-report-stage" hidden>
+
+                            <!-- The window title bar of the system -->
+                            <!-- שורת הכותרת של חלון המערכת -->
+                            <div class="wms-titlebar">
+                                <h3 class="wms-window-title" id="report-title" tabindex="-1">WMS · קליטת סחורה</h3>
+                                <span class="wms-note">הדמיה לצורכי למידה</span>
+                            </div>
+
+                            <div class="row g-0">
+
+                                <!-- The package to report (its shipping label and its pile) and the open orders table -->
+                                <!-- המשלוח לדיווח (מדבקת המשלוח שלו והערמה שלו) וטבלת ההזמנות הפתוחות -->
+                                <div class="col-md-6 wms-panel">
+                                    <h4 class="wms-heading">המשלוח לדיווח</h4>
+                                    <p class="wms-sorted-tag" id="report-sorted-tag"></p>
+                                    <div id="report-package"></div>
+
+                                    <h4 class="wms-heading mt-4">הזמנות פתוחות</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm wms-orders-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">מס' הזמנה</th>
+                                                    <th scope="col">מק"ט</th>
+                                                    <th scope="col">מוצר</th>
+                                                    <th scope="col">כמות</th>
+                                                    <th scope="col">סטטוס</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="report-orders"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- The report form: 2 lists, a number field and check boxes. novalidate = our own feedback instead of the browser's -->
+                                <!-- טופס הדיווח: 2 רשימות, שדה מספר ותיבות סימון. ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
+                                <div class="col-md-6 wms-panel">
+                                    <h4 class="wms-heading">דיווח קבלה</h4>
+                                    <form id="report-form" novalidate>
+                                        <div class="mb-3">
+                                            <label for="report-order" class="form-label">מספר הזמנת רכש</label>
+                                            <select class="form-select" id="report-order"></select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="report-sku" class="form-label">מק"ט הפריט שהתקבל</label>
+                                            <select class="form-select" id="report-sku"></select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="report-quantity" class="form-label">כמות שהתקבלה</label>
+                                            <input type="number" class="form-control" id="report-quantity" min="0" step="1" inputmode="numeric">
+                                        </div>
+                                        <fieldset class="mb-3 wms-fieldset" id="report-problems">
+                                            <legend class="form-label fs-6">סוג חריגה (אפשר לסמן יותר מאחד)</legend>
+                                            <div id="report-problem-options"></div>
+                                        </fieldset>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <button type="submit" class="btn btn-beam" id="report-submit">אישור דיווח</button>
+                                            <button type="button" class="btn guide-nav-button" id="report-hint" hidden>צריכים רמז?</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== The end screen: a summary of the shift ===== -->
+                        <!-- ===== מסך הסיום: סיכום המשמרת ===== -->
+                        <div class="game-message-card" id="game-end" tabindex="-1" hidden>
+                            <h3 class="game-message-title">המשמרת הסתיימה. המחסן ניצל!</h3>
+                            <p>הצלחתם לבדוק, למיין ולדווח על המשלוחים. אבי היה גאה בכם... אם הוא היה זוכר לבדוק את הכמות.</p>
+
+                            <!-- The results (Bootstrap grid): 4 stamped cards. The JS fills the numbers -->
+                            <!-- התוצאות (רשת של בוטסטרפ): 4 כרטיסים מוחתמים. הקוד ממלא את המספרים -->
+                            <div class="row g-3 justify-content-center my-3">
+                                <div class="col-6 col-md-3">
+                                    <div class="game-stat"><span class="game-stat-number" id="stat-packages"></span><span class="game-stat-label">חבילות נבדקו</span></div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="game-stat"><span class="game-stat-number" id="stat-problems"></span><span class="game-stat-label">חריגות זוהו נכון בניסיון הראשון</span></div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="game-stat"><span class="game-stat-number" id="stat-reports"></span><span class="game-stat-label">דיווחים הושלמו</span></div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="game-stat"><span class="game-stat-number" id="stat-mistakes"></span><span class="game-stat-label">טעויות במהלך המשחק</span></div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-lg btn-beam" id="game-replay">משחק חוזר</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enlarged label (Bootstrap modal, large): opens when the label on the carton is clicked.
+                     The purchase order is shown next to it (Bootstrap grid), so the learner can still compare the two. The JS fills both -->
+                <!-- מדבקה מוגדלת (חלונית גדולה של בוטסטרפ): נפתחת בלחיצה על המדבקה שעל הקרטון.
+                     הזמנת הרכש מוצגת לידה (רשת של בוטסטרפ), כדי שהלומדת עדיין תוכל להשוות ביניהן. הקוד ממלא את שתיהן -->
+                <div class="modal fade" id="game-label-modal" tabindex="-1" aria-labelledby="game-label-modal-title" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content game-label-modal">
+                            <div class="modal-header">
+                                <h3 class="modal-title game-desk-title" id="game-label-modal-title">מדבקת המשלוח מול הזמנת הרכש</h3>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row g-4 align-items-start">
+                                    <div class="col-md-6" id="game-label-modal-body"></div>
+                                    <div class="col-md-6" id="game-label-modal-order"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </section>
 
         <!-- Section 5: summary quiz – the questions are built by js/quiz.js from the data in js/quizData.js -->
@@ -390,6 +645,15 @@
     <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
     <script src="js/quizData.js"></script>
     <script src="js/quiz.js"></script>
+
+    <!-- The game: first the data (the packages), then the code. It comes after quiz.js because it uses its document builder -->
+    <!-- המשחק: קודם הנתונים (החבילות), ואחר כך הקוד. הוא בא אחרי קובץ הבוחן כי הוא משתמש בפונקציה שבונה ממנו מסמך -->
+    <script src="js/gameData.js"></script>
+    <script src="js/game.js"></script>
+
+    <!-- The report stage and the end screen of the game (uses the results of the sorting stage from game.js) -->
+    <!-- שלב הדיווח ומסך הסיום של המשחק (משתמש בתוצאות של שלב המיון מקובץ המשחק) -->
+    <script src="js/gameReport.js"></script>
 </body>
 
 </html>

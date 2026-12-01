@@ -1,6 +1,6 @@
-/* This file has 8 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz
+/* This file has 9 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz  9. Section 4 – the game
    Bootstrap gives the layout and components; this file only adds what Bootstrap does not provide */
-/* בקובץ הזה 8 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם
+/* בקובץ הזה 9 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם  9. מקטע 4 – המשחק
    בוטסטרפ נותן את הפריסה והרכיבים; הקובץ הזה מוסיף רק מה שבוטסטרפ לא מספק */
 
 
@@ -36,12 +36,21 @@
     font-display: swap;
 }
 
-/* Data font (codes, tags, small labels) */
-/* פונט לנתונים (קודים, תגיות, כותרות קטנות) */
+/* Data font (codes, tags, small labels) – regular */
+/* פונט לנתונים (קודים, תגיות, כותרות קטנות) – משקל רגיל */
 @font-face {
     font-family: "Cascadia Code";
     src: url("../assets/fonts/CascadiaCode-Regular.ttf") format("truetype");
     font-weight: 400;
+    font-display: swap;
+}
+
+/* The same font – bold (used for the headings, and for bold data such as the game results) */
+/* אותו פונט – מודגש (משמש לכותרות, ולנתונים מודגשים כמו תוצאות המשחק) */
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("../assets/fonts/CascadiaCode-Bold.ttf") format("truetype");
+    font-weight: 700;
     font-display: swap;
 }
 
@@ -80,8 +89,20 @@
                                        /* קרטון */
     --color-kraft-shade: #A47D4A;      /* cardboard shaded side */
                                        /* הצד המוצל של הקרטון */
+    --color-kraft-light: #D2AC76;      /* cardboard inner flaps and torn edges */
+                                       /* דשים פנימיים וקצוות קרועים של קרטון */
+    --color-box-interior: #4E3A27;     /* the dark inside of a box (hand hole, tear) */
+                                       /* הפנים הכהה של קופסה (חור אחיזה, קרע) */
     --color-tape: #DDC28E;             /* selected states and highlights */
                                        /* מצב נבחר והדגשות */
+    --color-tape-sheen: color-mix(in srgb, var(--color-tape) 45%, var(--color-paper));      /* the light stripe on packing tape */
+                                       /* הפס הבהיר על סרט הדבקה */
+    --color-rack-blue-shade: color-mix(in srgb, var(--color-rack-blue) 70%, var(--color-ink)); /* steel in shade (conveyor rollers and legs) */
+                                       /* פלדה בצל (גלגלות ורגלי המסוע) */
+    --color-belt: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));             /* the rubber stripes of the belt */
+                                       /* פסי הגומי של הרצועה */
+    --color-cutter-yellow: #E2B93B;    /* the handle of the box cutter */
+                                       /* הידית של סכין החיתוך */
     --color-beam-orange: #CF7B45;      /* primary buttons only (with ink text) */
                                        /* כפתורים ראשיים בלבד (עם טקסט בצבע דיו) */
     --color-beam-orange-hover: #D98A57;  /* primary buttons on hover */
@@ -273,6 +294,12 @@ h3 {
     color: var(--color-text-secondary);
 }
 
+/* A regular line of text in the data font (for example "spoiler: ..."), without changing its size or color */
+/* שורת טקסט רגילה בפונט הנתונים (למשל "ספוילר: ..."), בלי לשנות את הגודל או הצבע שלה */
+.text-data {
+    font-family: var(--font-data);
+}
+
 /* No motion on the main button for users who asked for less motion */
 /* בלי תנועה בכפתור הראשי למי שביקש פחות תנועה */
 @media (prefers-reduced-motion: reduce) {
@@ -297,6 +324,17 @@ h3 {
 /* כותרת הפתיח: הגודל הגדול ביותר בסולם הגדלים */
 .hero h1 {
     font-size: var(--font-size-display);
+}
+
+/* Tzachi's picture in the intro: never wider than its column.
+   The picture has a white background – "multiply" blends the white into the page background, so no white box is seen */
+/* התמונה של צחי בפתיח: אף פעם לא רחבה מהעמודה שלה.
+   לתמונה יש רקע לבן – מצב הערבוב "הכפלה" ממזג את הלבן ברקע העמוד, כך שלא רואים ריבוע לבן */
+.hero-image {
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    mix-blend-mode: multiply;
 }
 
 
@@ -451,38 +489,6 @@ h3 {
     color: var(--color-tape);
 }
 
-/* Pulse ring around each hotspot (hidden until the label gets the class is-pulsing) */
-/* טבעת הגל סביב כל עיגול (מוסתרת עד שהמדבקה מקבלת את המחלקה של הגל) */
-.shipping-label .field-number::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border: 3px solid var(--color-beam-orange);
-    border-radius: var(--radius-pill);
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* The pulse runs 3 times (about 4 seconds – under the 5 second limit of WCAG 2.2.2), only on hotspots that were not opened yet */
-/* הגל רץ 3 פעמים (בערך 4 שניות – פחות ממגבלת 5 השניות של תקן הנגישות), רק על עיגולים שעוד לא נפתחו */
-.shipping-label.is-pulsing .field-number[aria-expanded="false"]::after {
-    animation: hotspot-pulse 1.4s var(--ease-out) 3;
-}
-
-/* Pulse animation: the ring grows to double size and fades out */
-/* אנימציית הגל: הטבעת גדלה פי 2 ונעלמת */
-@keyframes hotspot-pulse {
-    from {
-        transform: scale(1);
-        opacity: 0.8;
-    }
-
-    to {
-        transform: scale(2);
-        opacity: 0;
-    }
-}
-
 /* Explanations list: no default numbers (we draw our own circles), boxes one under the other */
 /* רשימת ההסברים: בלי המספרים הרגילים (אנחנו מציירות עיגולים), קופסאות אחת מתחת לשנייה */
 .label-explanations {
@@ -523,49 +529,11 @@ h3 {
     color: var(--color-tape);
 }
 
-/* Arrow to the next section: round button with ink outline, paper fill and hard shadow */
-/* החץ למקטע הבא: כפתור עגול עם קו מתאר בצבע דיו, מילוי נייר וצל קשה */
-.next-section-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border: var(--border-main);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-paper);
-    box-shadow: var(--shadow-small);
-    font-size: 1.5rem;
-    text-decoration: none;
-    transition: transform var(--duration-fast) var(--ease-out),
-        box-shadow var(--duration-fast) var(--ease-out);
-}
-
-/* Hover: lifts a little */
-/* מעבר עכבר: מתרומם מעט */
-.next-section-link:hover {
-    transform: translateY(-2px);
-}
-
-/* Press: moves into the shadow */
-/* לחיצה: זז לתוך הצל */
-.next-section-link:active {
-    transform: translate(-3px, 3px);
-    box-shadow: none;
-}
-
 /* No hover/press motion for users who asked for less motion */
 /* בלי תנועה במעבר עכבר ובלחיצה למי שביקש פחות תנועה */
 @media (prefers-reduced-motion: reduce) {
-    .shipping-label .field-number,
-    .next-section-link {
+    .shipping-label .field-number {
         transition: none;
-    }
-
-    /* No pulse ring at all */
-    /* בלי טבעת גל בכלל */
-    .shipping-label.is-pulsing .field-number::after {
-        animation: none;
     }
 }
 
@@ -1064,6 +1032,20 @@ h3 {
     background-color: var(--color-wall);
 }
 
+/* Short answers side by side: as many columns as fit (each at least 11rem wide), so on a phone there are 1–2 columns
+   and on a computer 3–4. The space between them comes from the grid, not from the bottom margin of each answer */
+/* תשובות קצרות אחת ליד השנייה: כמה עמודות שנכנסות (כל אחת ברוחב 11rem לפחות), כך שבטלפון יש 1–2 עמודות
+   ובמחשב 3–4. הרווח ביניהן מגיע מהרשת, ולא מהשוליים התחתונים של כל תשובה */
+.quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.5rem;
+}
+
+.quiz-options-grid .form-check {
+    margin-bottom: 0;
+}
+
 /* Selected option: the row turns tape colored */
 /* אפשרות שנבחרה: השורה נצבעת בצבע סרט הדבקה */
 .quiz-question .form-check:has(.form-check-input:checked) {
@@ -1239,5 +1221,1152 @@ h3 {
     .quiz-feedback-correct .quiz-feedback-label,
     .quiz-feedback-wrong {
         animation: none;
+    }
+}
+
+
+/* =========================================================
+   9. Section 4 – the game: the warehouse scene, the conveyor, the 3D carton, Tzachi and the two piles
+   9. מקטע 4 – המשחק: סצנת המחסן, המסוע, הקרטון התלת־ממדי, צחי ושתי הערמות
+   ========================================================= */
+
+/* Package counter: data font */
+/* מונה החבילות: פונט נתונים */
+.game-counter {
+    font-family: var(--font-data);
+    font-weight: 600;
+}
+
+/* Inspection station: a warehouse scene in a frame – a warm wall, a floor strip at the bottom (hard edge, no gradient),
+   and the carton standing on the belt */
+/* עמדת הבדיקה: סצנת מחסן במסגרת – קיר חם, פס רצפה למטה (קו חד, בלי מעבר צבע),
+   והקרטון עומד על הרצועה */
+.game-station {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 27rem;
+    padding: 4.5rem 1rem 4.4rem;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background: linear-gradient(to bottom,
+            var(--color-wall) 0 calc(100% - 2.2rem),
+            var(--color-ink) calc(100% - 2.2rem) calc(100% - 2.2rem + 3px),
+            var(--color-wall-shade) calc(100% - 2.2rem + 3px));
+    overflow: hidden;
+}
+
+/* Paper grain over the whole scene, like a printed animation cel (a noise drawing made by an SVG filter).
+   It does not catch clicks */
+/* גרעיניות נייר מעל כל הסצנה, כמו צלולואיד מודפס של אנימציה (ציור רעש שנוצר בפילטר של SVG).
+   היא לא תופסת לחיצות */
+.game-station::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+/* The shelving rack in the background: a faint slate-blue silhouette behind the conveyor */
+/* המדף ברקע: צללית חלשה בכחול מדף מאחורי המסוע */
+.game-rack {
+    position: absolute;
+    bottom: 5.5rem;
+    inset-inline-end: 4%;
+    height: 72%;
+    fill: var(--color-rack-blue);
+    opacity: 0.18;
+}
+
+/* Turning controls: at the top of the station – arrow, side name, arrow */
+/* פקדי הסיבוב: בראש העמדה – חץ, שם הצד, חץ */
+.game-turn-controls {
+    position: absolute;
+    top: 0.75rem;
+    inset-inline: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.game-turn-button {
+    --bs-btn-padding-x: 0.9rem;
+}
+
+.game-side-name {
+    min-width: 6rem;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-data);
+    font-weight: 600;
+}
+
+/* The conveyor: across the bottom of the scene – the belt surface on top, the steel rail under it, and legs to the floor */
+/* המסוע: לרוחב תחתית הסצנה – משטח הרצועה למעלה, מסילת הפלדה מתחתיו, ורגליים עד הרצפה */
+.game-belt {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.6rem;
+    height: 5rem;
+}
+
+/* The belt surface, seen a bit from above: dark rubber with flat diagonal stripes (they slide when the belt moves) */
+/* משטח הרצועה, רואים אותו קצת מלמעלה: גומי כהה עם פסים אלכסוניים שטוחים (הם זזים כשהרצועה נעה) */
+.game-belt-surface {
+    height: 1.6rem;
+    border-block: var(--border-main);
+    background: repeating-linear-gradient(45deg,
+            var(--color-ink) 0 10px,
+            var(--color-belt) 10px 20px);
+}
+
+/* While a carton arrives, the belt moves: the stripes slide by one pattern width (20px on a 45 degree line = 28.28px), again and again */
+/* בזמן שקרטון מגיע, הרצועה נעה: הפסים זזים ברוחב של דוגמה אחת, שוב ושוב */
+.game-station.is-moving .game-belt-surface {
+    animation: belt-move var(--duration-base) linear infinite;
+}
+
+@keyframes belt-move {
+    to {
+        background-position-x: -28.28px;
+    }
+}
+
+/* The steel rail: slate blue with round rollers along it (a flat circle with an outline and a small bolt in the middle) */
+/* מסילת הפלדה: כחול מדף עם גלגלות עגולות לאורכה (עיגול שטוח עם קו מתאר ובורג קטן באמצע) */
+.game-belt-rail {
+    position: relative;
+    height: 2.2rem;
+    border-bottom: var(--border-main);
+    background-color: var(--color-rack-blue);
+    background-image: radial-gradient(circle,
+            var(--color-ink) 0 0.15rem,
+            var(--color-rack-blue-shade) 0.15rem 0.65rem,
+            var(--color-ink) 0.65rem 0.8rem,
+            transparent 0.8rem);
+    background-size: 2.8rem 100%;
+}
+
+/* Worn details on the rail: a strip of old tape (slightly tilted) and a pale scuff mark */
+/* פרטים שחוקים על המסילה: רצועה של סרט הדבקה ישן (מוטה מעט) וסימן שפשוף בהיר */
+.game-belt-rail::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    inset-inline-start: 12%;
+    width: 3rem;
+    height: 1rem;
+    border: var(--border-small);
+    background-color: var(--color-tape);
+    transform: rotate(-4deg);
+}
+
+.game-belt-rail::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 22%;
+    width: 2.2rem;
+    height: 3px;
+    background-color: var(--color-paper);
+    opacity: 0.5;
+    transform: rotate(-8deg);
+}
+
+/* Two short legs from the rail to the floor */
+/* שתי רגליים קצרות מהמסילה עד הרצפה */
+.game-belt-leg {
+    position: absolute;
+    bottom: 0;
+    width: 1.2rem;
+    height: 1.4rem;
+    border: var(--border-main);
+    border-top: none;
+    background-color: var(--color-rack-blue-shade);
+}
+
+.game-belt-leg:nth-child(3) {
+    inset-inline-start: 10%;
+}
+
+.game-belt-leg:nth-child(4) {
+    inset-inline-end: 10%;
+}
+
+/* The moving part of the carton, standing on the belt: arriving, shaking and flying to a pile.
+   The box size is kept in variables, because all 6 sides use it. perspective = how deep the 3D box looks.
+   touch-action: none = on a phone, dragging the carton does not scroll the page */
+/* החלק הזז של הקרטון, עומד על הרצועה: הגעה, רעידה ותעופה לערמה.
+   מידות הקופסה שמורות במשתנים, כי כל 6 הצדדים משתמשים בהן. העומק קובע כמה תלת־ממדית הקופסה נראית.
+   בטלפון, גרירת הקרטון לא גוללת את העמוד */
+.game-carton {
+    --box-width: 17rem;
+    --box-height: 13rem;
+    --box-depth: 11rem;
+    --label-zoom: 0.5;
+    position: relative;
+    z-index: 1;
+    perspective: 60rem;
+    transform-origin: bottom center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+/* The hard shadow of the carton on the belt: solid ink, shifted down-left, never blurred */
+/* הצל הקשה של הקרטון על הרצועה: דיו מלא, מוזז למטה ושמאלה, אף פעם לא מטושטש */
+.game-carton::before {
+    content: "";
+    position: absolute;
+    bottom: -0.45rem;
+    left: -0.6rem;
+    width: 100%;
+    height: 1rem;
+    background-color: var(--color-ink);
+    opacity: 0.45;
+}
+
+/* A new carton arrives from the side, and squashes a little when it stops */
+/* קרטון חדש מגיע מהצד, ונמעך קצת כשהוא נעצר */
+.game-carton.is-arriving {
+    animation: carton-arrive var(--duration-slow) var(--ease-out);
+}
+
+@keyframes carton-arrive {
+    from {
+        transform: translateX(100vw);
+    }
+
+    75% {
+        transform: translateX(0) scale(1.06, 0.92);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+/* While the carton flies to a pile, it can leave the station and is shown above the piles */
+/* בזמן שהקרטון עף לערמה, הוא יכול לצאת מהעמדה ומוצג מעל הערמות */
+.game-station.is-carton-out {
+    overflow: visible;
+}
+
+.game-station.is-carton-out .game-carton {
+    z-index: 10;
+}
+
+/* Right pile: the carton flies to its place on the pile and shrinks to a pile carton (the JS sets the three variables) */
+/* ערמה נכונה: הקרטון עף למקום שלו בערמה ומתכווץ לגודל של קרטון בערמה (הקוד קובע את שלושת המשתנים) */
+.game-carton.is-landing {
+    transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale));
+    opacity: 0;
+    transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-slow) ease-in;
+}
+
+/* Wrong pile: the carton shakes (the same shake as the wrong-answer feedback) */
+/* ערמה שגויה: הקרטון רועד (אותה רעידה כמו במשוב של תשובה שגויה) */
+.game-carton.is-shaking {
+    animation: feedback-shake var(--duration-slow) ease-in-out;
+}
+
+/* The 3D box: its 6 sides keep their places in space, and it turns by the two variables that the JS sets (--turn-x, --turn-y).
+   After a drag or an arrow click it turns smoothly; while dragging it follows the pointer right away */
+/* הקופסה התלת־ממדית: 6 הצדדים שלה שומרים על המקום שלהם בחלל, והיא מסתובבת לפי שני המשתנים שהקוד קובע.
+   אחרי גרירה או לחיצה על חץ היא מסתובבת בצורה רכה; בזמן גרירה היא עוקבת אחרי המצביע מיד */
+.game-carton-box {
+    position: relative;
+    width: var(--box-width);
+    height: var(--box-height);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg));
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.game-carton-box.is-dragging {
+    transition: none;
+    cursor: grabbing;
+}
+
+/* One side of the box: kraft with ink outline. It starts at the center of the box, then turns and moves out to its place.
+   The back of each side is hidden, so only the sides that face the learner are seen.
+   The light comes from the upper left: the front, top and left side are lit; the right side, back and bottom are in shade */
+/* צד אחד של הקופסה: קרטון עם קו מתאר בצבע דיו. הוא מתחיל במרכז הקופסה, ואז מסתובב וזז החוצה למקום שלו.
+   הגב של כל צד מוסתר, ולכן רואים רק את הצדדים שפונים ללומדת.
+   האור מגיע מלמעלה משמאל: החזית, המכסה והצד השמאלי מוארים; הצד הימני, הגב והתחתית בצל */
+.game-carton-side {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--box-width);
+    height: var(--box-height);
+    border: var(--border-main);
+    border-radius: var(--radius-small);
+    background-color: var(--color-kraft);
+    backface-visibility: hidden;
+}
+
+.game-carton-side[data-side="side"],
+.game-carton-side[data-side="back"],
+.game-carton-side[data-side="bottom"] {
+    background-color: var(--color-kraft-shade);
+}
+
+/* Corrugation: a few thin, faint lines near the top and bottom edges of every side */
+/* גלי הקרטון: כמה קווים דקים וחלשים ליד הקצה העליון והתחתון של כל צד */
+.game-carton-side::before {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    border-block: 1px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    pointer-events: none;
+}
+
+.game-carton-side[data-side="front"] {
+    transform: translate(-50%, -50%) translateZ(calc(var(--box-depth) / 2));
+}
+
+.game-carton-side[data-side="back"] {
+    transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--box-depth) / 2));
+}
+
+/* The right and left sides: as wide as the box depth */
+/* הצד הימני והשמאלי: ברוחב של עומק הקופסה */
+.game-carton-side[data-side="side"],
+.game-carton-side[data-side="otherSide"] {
+    width: var(--box-depth);
+}
+
+.game-carton-side[data-side="side"] {
+    transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--box-width) / 2));
+}
+
+.game-carton-side[data-side="otherSide"] {
+    transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--box-width) / 2));
+}
+
+/* The top and bottom: as tall as the box depth */
+/* המכסה והתחתית: בגובה של עומק הקופסה */
+.game-carton-side[data-side="top"],
+.game-carton-side[data-side="bottom"] {
+    height: var(--box-depth);
+}
+
+.game-carton-side[data-side="top"] {
+    transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--box-height) / 2));
+}
+
+.game-carton-side[data-side="bottom"] {
+    transform: translate(-50%, -50%) rotateX(-90deg) translateZ(calc(var(--box-height) / 2));
+}
+
+/* The top: two flaps meet in the middle, sealed with one long strip of packing tape across the seam
+   (the tape has a lighter sheen stripe – a flat tone, not a gradient) */
+/* המכסה: שני דשים נפגשים באמצע, סגורים ברצועה ארוכה אחת של סרט הדבקה לאורך התפר
+   (בסרט יש פס ברק בהיר – גוון שטוח, לא מעבר צבע) */
+.game-carton-side[data-side="top"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% - 1.5rem);
+    height: 3rem;
+    border-block: var(--border-small);
+    background: linear-gradient(to bottom,
+            var(--color-tape) 0 25%,
+            var(--color-tape-sheen) 25% 40%,
+            var(--color-tape) 40%);
+}
+
+/* The printed details of a side fill the whole side */
+/* הפרטים המודפסים של צד ממלאים את כל הצד */
+.game-carton-decor {
+    position: absolute;
+    inset: 0;
+}
+
+/* A vertical strip of packing tape down one edge (right side: near its left edge; left side: near its right edge) */
+/* רצועה אנכית של סרט הדבקה לאורך קצה אחד (צד ימין: ליד הקצה השמאלי שלו; צד שמאל: ליד הקצה הימני שלו) */
+.game-carton-tape {
+    position: absolute;
+    inset-block: 0;
+    width: 2.2rem;
+    border-inline: var(--border-small);
+    background: linear-gradient(to right,
+            var(--color-tape) 0 25%,
+            var(--color-tape-sheen) 25% 40%,
+            var(--color-tape) 40%);
+}
+
+[data-side="side"] .game-carton-tape {
+    left: 0.9rem;
+}
+
+[data-side="otherSide"] .game-carton-tape {
+    right: 0.9rem;
+}
+
+/* The barcode sticker on the right side: a white sticker, black bars, and a row of small digits */
+/* מדבקת הברקוד בצד ימין: מדבקה לבנה, פסים שחורים, ושורה של ספרות קטנות */
+.game-carton-barcode {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 0.9rem;
+    width: 6.6rem;
+    padding: 0.35rem;
+    border: var(--border-small);
+    background-color: var(--color-paper);
+    text-align: center;
+}
+
+.game-carton-barcode-bars {
+    height: 2.4rem;
+    background: repeating-linear-gradient(to right,
+            var(--color-ink) 0 2px,
+            var(--color-paper) 2px 4px,
+            var(--color-ink) 4px 5px,
+            var(--color-paper) 5px 8px,
+            var(--color-ink) 8px 11px,
+            var(--color-paper) 11px 13px);
+}
+
+.game-carton-barcode-digits {
+    font-family: var(--font-data);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+}
+
+/* The back: "this side up" double arrows printed in ink */
+/* הגב: חצים כפולים "הצד הזה למעלה" מודפסים בדיו */
+.game-carton-arrows {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.4rem;
+    width: 3.4rem;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The left side: a cut-out hand hole (a rounded slot, dark inside) */
+/* הצד השמאלי: חור אחיזה חתוך (חריץ מעוגל, כהה מבפנים) */
+.game-carton-handle {
+    position: absolute;
+    top: 22%;
+    left: calc(50% - 2.8rem);
+    width: 4.2rem;
+    height: 1.5rem;
+    border: var(--border-main);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-box-interior);
+}
+
+/* On a wide screen the carton and its label are bigger */
+/* במסך רחב הקרטון והמדבקה שלו גדולים יותר */
+@media (min-width: 992px) {
+    .game-station {
+        min-height: 31rem;
+    }
+
+    .game-carton {
+        --box-width: 22rem;
+        --box-height: 17rem;
+        --box-depth: 14rem;
+        --label-zoom: 0.64;
+    }
+}
+
+/* The label on the front: the same label, shown smaller (by --label-zoom); a click enlarges it */
+/* המדבקה בחזית: אותה מדבקה, מוצגת בגודל קטן יותר (לפי משתנה ההקטנה); לחיצה מגדילה אותה */
+.game-carton-label {
+    zoom: var(--label-zoom);
+    cursor: zoom-in;
+}
+
+.game-carton-label .delivery-note {
+    margin-top: 0;
+}
+
+/* The zoom button: a small round button with a magnifier icon, at the bottom corner of the front */
+/* כפתור ההגדלה: כפתור עגול קטן עם סמל זכוכית מגדלת, בפינה התחתונה של החזית */
+.game-zoom-button {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    position: absolute;
+    bottom: 0.5rem;
+    inset-inline-start: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.game-zoom-button svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+/* A tear in the carton: light torn edges around a dark gap, with the corrugation ridges showing inside.
+   Both parts use the same jagged shape (kept in one variable) */
+/* קרע בקרטון: קצוות קרועים בהירים סביב פער כהה, ובתוכו רואים את גלי הקרטון.
+   לשני החלקים יש אותה צורה משוננת (שמורה במשתנה אחד) */
+.game-carton-damage {
+    --tear-shape: polygon(0% 40%, 12% 10%, 22% 35%, 35% 0%, 48% 30%, 60% 5%, 72% 35%, 88% 12%, 100% 45%,
+            90% 70%, 100% 95%, 75% 80%, 62% 100%, 50% 75%, 35% 95%, 25% 70%, 8% 90%, 12% 62%);
+    position: absolute;
+    inset: 26% 18%;
+    background-color: var(--color-kraft-light);
+    clip-path: var(--tear-shape);
+}
+
+.game-carton-damage::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    background: repeating-linear-gradient(to right,
+            var(--color-box-interior) 0 7px,
+            var(--color-ink) 7px 9px);
+    clip-path: var(--tear-shape);
+}
+
+/* The enlarged label window: paper, ink outline, and the label at its full width */
+/* חלונית המדבקה המוגדלת: נייר, קו מתאר בצבע דיו, והמדבקה ברוחב מלא */
+.game-label-modal {
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+}
+
+.game-label-modal .delivery-note {
+    max-width: none;
+    margin-top: 0;
+}
+
+/* The title of the inspection desk: small, in the data font */
+/* הכותרת של שולחן הבדיקה: קטנה, בפונט הנתונים */
+.game-desk-title {
+    font-size: var(--font-size-base);
+    font-family: var(--font-data);
+    font-weight: 600;
+}
+
+/* On a wide screen, the side columns (Tzachi and the purchase order) stay in view while scrolling, under the fixed navigation bar */
+/* במסך רחב, העמודות שבצדדים (צחי והזמנת הרכש) נשארות מול העיניים בזמן גלילה, מתחת לסרגל הניווט הקבוע */
+@media (min-width: 992px) {
+    .game-side-panel {
+        position: sticky;
+        top: calc(var(--nav-height) + 1rem);
+    }
+}
+
+/* The purchase order: an office form on a clipboard – paper sheet, a metal clip at the top, a header and a ruled table */
+/* הזמנת הרכש: טופס משרדי על לוח כתיבה – דף נייר, תפס מתכת למעלה, כותרת וטבלה עם שורות */
+.game-order-sheet {
+    position: relative;
+    margin-top: 1.75rem;
+    padding: 1.75rem 1rem 1rem;
+    border: var(--border-main);
+    border-radius: var(--radius-small);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+.game-order-sheet::before {
+    content: "";
+    position: absolute;
+    top: -1.1rem;
+    left: calc(50% - 3rem);
+    width: 6rem;
+    height: 1.8rem;
+    border: var(--border-main);
+    border-radius: var(--radius-small);
+    background-color: var(--color-rack-blue);
+}
+
+/* The form header: the title in the heading font, and the order number under it, with a thick line below */
+/* כותרת הטופס: הכותרת בפונט הכותרות, ומספר ההזמנה מתחתיה, עם קו עבה מתחת */
+.game-order-header {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--border-main);
+}
+
+.game-order-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+}
+
+.game-order-number {
+    margin: 0;
+    font-family: var(--font-data);
+}
+
+/* The order table (Bootstrap table): column titles in the data font, ruled lines, transparent background */
+/* טבלת ההזמנה (טבלה של בוטסטרפ): כותרות העמודות בפונט הנתונים, קווים מתחת לשורות, רקע שקוף */
+.game-order-table {
+    --bs-table-bg: transparent;
+    margin: 0;
+}
+
+.game-order-table th {
+    font-family: var(--font-data);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.game-order-table td {
+    font-weight: 600;
+}
+
+/* Tzachi, the game host: his picture next to his speech bubble */
+/* צחי, המלווה של המשחק: התמונה שלו ליד בועת הדיבור שלו */
+.game-host {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.game-host-image {
+    flex-shrink: 0;
+    width: clamp(5.5rem, 18vw, 8rem);
+    height: auto;
+}
+
+/* The speech bubble: off-white, thick ink outline, hard offset shadow, and a short pointed tail toward Tzachi.
+   The tail is a turned square with an outline on two sides only */
+/* בועת הדיבור: לבן־שבור, קו מתאר עבה בצבע דיו, צל קשה, וזנב קצר ומחודד לכיוון צחי.
+   הזנב הוא ריבוע מסובב עם קו מתאר רק בשני צדדים */
+.game-host-bubble {
+    position: relative;
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+.game-host-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: 1.2rem;
+    inset-inline-start: -0.75rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-top: var(--border-main);
+    border-right: var(--border-main);
+    background-color: var(--color-paper);
+    transform: rotate(45deg);
+}
+
+.game-host-intro {
+    margin: 0;
+}
+
+.game-host-bubble .quiz-feedback {
+    margin-top: 0;
+}
+
+/* On a wide screen Tzachi has his own narrow column: the bubble above him, with the tail pointing down to him */
+/* במסך רחב לצחי יש עמודה צרה משלו: הבועה מעליו, והזנב מצביע למטה אליו */
+@media (min-width: 992px) {
+    .game-host {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .game-host-image {
+        width: 11rem;
+    }
+
+    .game-host-bubble {
+        width: 100%;
+        margin-bottom: 0.75rem;
+    }
+
+    .game-host-bubble::before {
+        top: auto;
+        bottom: -0.75rem;
+        inset-inline-start: calc(50% - 0.65rem);
+        transform: rotate(135deg);
+    }
+}
+
+/* A pile: a floor area with a burnt-orange dashed floor marking: the sign button, the pile of cartons, and the pallet.
+   container-type lets the cartons in the pile be sized by the pile width (cqi = 1% of the pile width), so the pile fits small screens */
+/* ערמה: אזור רצפה עם סימון רצפה מקווקו בכתום: כפתור השלט, ערמת הקרטונים, והמשטח.
+   הגדרת המכל מאפשרת לקבוע את גודל הקרטונים לפי רוחב הערמה (יחידה = 1% מרוחב הערמה), כדי שהערמה תתאים למסכים קטנים */
+.game-pile {
+    --pile-box-width: min(2.6rem, 30cqi);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 0.75rem 0.5rem;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-wall-shade);
+    outline: 3px dashed var(--color-beam-orange);
+    outline-offset: -0.6rem;
+}
+
+/* The place of the pile: tall enough for three rows of cartons */
+/* המקום של הערמה: גבוה מספיק לשלוש שורות של קרטונים */
+.game-pile-stack {
+    position: relative;
+    width: 100%;
+    height: calc(var(--pile-box-width) * 2.4);
+    margin-top: 0.75rem;
+}
+
+/* The wooden pallet under the pile: slats with dark gaps between them */
+/* משטח העץ מתחת לערמה: קרשים עם רווחים כהים ביניהם */
+.game-pile-pallet {
+    width: 100%;
+    height: 0.8rem;
+    border: var(--border-main);
+    background: repeating-linear-gradient(to right,
+            var(--color-kraft-shade) 0 1.2rem,
+            var(--color-box-interior) 1.2rem 1.5rem);
+}
+
+/* The pile sign buttons: small, so the two piles fit side by side under the purchase order */
+/* כפתורי השלט של הערמות: קטנים, כדי ששתי הערמות ייכנסו זו ליד זו מתחת להזמנת הרכש */
+.game-pile-button {
+    --bs-btn-padding-x: 0.75rem;
+    white-space: nowrap;
+}
+
+/* One carton in the pile: a small kraft box with a hard shadow, a tape strip and a small label.
+   Its place comes from the JS: --pile-x (sideways, in % of the pile width), --pile-row (0 = on the pallet), --pile-tilt.
+   The rows overlap a little, so every carton rests on the cartons below it */
+/* קרטון אחד בערמה: קופסה קטנה עם צל קשה, רצועת סרט הדבקה ומדבקה קטנה.
+   המקום שלו מגיע מהקוד: הזזה לצד (באחוזים מרוחב הערמה), שורה (0 = על המשטח), וזווית.
+   השורות חופפות קצת, כך שכל קרטון נשען על הקרטונים שמתחתיו */
+.game-pile-box {
+    position: absolute;
+    left: calc(50% + var(--pile-x) * 1cqi);
+    bottom: calc(var(--pile-row) * var(--pile-box-width) * 0.7);
+    width: var(--pile-box-width);
+    aspect-ratio: 4 / 3;
+    border: var(--border-small);
+    border-radius: 3px;
+    background-color: var(--color-kraft);
+    box-shadow: var(--shadow-small);
+    transform: translateX(-50%) rotate(var(--pile-tilt));
+    transform-origin: bottom center;
+}
+
+.game-pile-box::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 12%);
+    width: 24%;
+    border-inline: 1px solid var(--color-ink);
+    background-color: var(--color-tape);
+}
+
+.game-pile-box::after {
+    content: "";
+    position: absolute;
+    bottom: 18%;
+    right: 10%;
+    width: 30%;
+    height: 22%;
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-paper);
+}
+
+/* A carton that waits for the big carton to reach it: hidden (it is already in place, so the JS can measure where to fly) */
+/* קרטון שמחכה שהקרטון הגדול יגיע אליו: מוסתר (הוא כבר במקום, כדי שהקוד יוכל למדוד לאן לעוף) */
+.game-pile-box.is-waiting {
+    opacity: 0;
+}
+
+/* Landing on the pile: drops in, squashes, bounces a little and settles at its angle */
+/* נחיתה על הערמה: נופל, נמעך, קופץ קצת ומתיישב בזווית שלו */
+.game-pile-box:not(.is-waiting) {
+    animation: pile-land var(--duration-slow) var(--ease-out);
+}
+
+@keyframes pile-land {
+    from {
+        transform: translate(-50%, -2.5rem) rotate(0deg);
+    }
+
+    55% {
+        transform: translateX(-50%) rotate(var(--pile-tilt)) scale(1.1, 0.85);
+    }
+
+    78% {
+        transform: translate(-50%, -0.35rem) rotate(var(--pile-tilt)) scale(0.97, 1.04);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(var(--pile-tilt));
+    }
+}
+
+/* ----- Opening the carton ----- */
+/* ----- פתיחת הקרטון ----- */
+
+/* The printed details are above the corrugation lines; on the top, the tape is under the slit and the box cutter */
+/* הפרטים המודפסים מעל קווי הגלים; במכסה, סרט ההדבקה מתחת לחריץ ולסכין החיתוך */
+.game-carton-decor {
+    z-index: 1;
+}
+
+/* The slit that the box cutter cuts along the middle of the tape: grows from one end to the other while cutting */
+/* החריץ שסכין החיתוך חותך לאורך אמצע סרט ההדבקה: גדל מקצה לקצה בזמן החיתוך */
+.game-carton-slit {
+    position: absolute;
+    top: calc(50% - 2px);
+    left: 0;
+    width: 0;
+    height: 4px;
+    background-color: var(--color-ink);
+}
+
+.game-carton.is-cutting .game-carton-slit {
+    animation: carton-slit 900ms linear forwards;
+}
+
+@keyframes carton-slit {
+    to {
+        width: 100%;
+    }
+}
+
+/* The box cutter: a yellow handle with an ink outline and a small light blade at its front. Shown only while cutting */
+/* סכין החיתוך: ידית צהובה עם קו מתאר בצבע דיו ולהב בהיר קטן בקדמת שלה. מוצג רק בזמן החיתוך */
+.game-carton-cutter {
+    position: absolute;
+    top: calc(50% - 0.6rem);
+    left: -3rem;
+    width: 3.2rem;
+    height: 1.2rem;
+    border: var(--border-small);
+    border-radius: 0.3rem 0.6rem 0.6rem 0.3rem;
+    background-color: var(--color-cutter-yellow);
+    opacity: 0;
+}
+
+.game-carton-cutter::after {
+    content: "";
+    position: absolute;
+    top: 0.1rem;
+    right: -0.9rem;
+    width: 0.9rem;
+    height: 0.7rem;
+    border: var(--border-small);
+    background-color: var(--color-paper);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.game-carton.is-cutting .game-carton-cutter {
+    opacity: 1;
+    animation: carton-cutter 900ms linear forwards;
+}
+
+@keyframes carton-cutter {
+    to {
+        left: calc(100% - 2rem);
+    }
+}
+
+/* The open box: the tape is gone, the dark inside is seen with the inner flaps folded back at the edges,
+   and simple product shapes inside. The flaps open with a quick overshoot */
+/* הקופסה הפתוחה: סרט ההדבקה נעלם, רואים את הפנים הכהים עם הדשים הפנימיים מקופלים בקצוות,
+   וצורות פשוטות של מוצרים בפנים. הדשים נפתחים עם קפיצה קטנה */
+.game-carton-inside {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem;
+    border-block: 1.3rem solid var(--color-kraft-light);
+    background-color: var(--color-box-interior);
+}
+
+.game-carton.is-open .game-carton-inside {
+    display: flex;
+    animation: carton-flaps var(--duration-slow) var(--ease-pop);
+}
+
+.game-carton.is-open .game-carton-side[data-side="top"]::after {
+    display: none;
+}
+
+@keyframes carton-flaps {
+    from {
+        transform: scaleY(0.2);
+    }
+}
+
+/* One product inside the box: a flat rectangle, each one in another color and at a small angle */
+/* מוצר אחד בתוך הקופסה: מלבן שטוח, כל אחד בצבע אחר ובזווית קטנה */
+.game-carton-product {
+    width: 22%;
+    height: 45%;
+    border: var(--border-small);
+    background-color: var(--color-paper);
+    transform: rotate(-3deg);
+}
+
+.game-carton-product:nth-child(2) {
+    background-color: var(--color-rack-blue);
+    transform: rotate(2deg);
+}
+
+.game-carton-product:nth-child(3) {
+    background-color: var(--color-beam-orange);
+    transform: rotate(-1deg);
+}
+
+.game-carton-product:nth-child(4) {
+    background-color: var(--color-success-soft);
+    transform: rotate(4deg);
+}
+
+/* "Inside the carton" on the desk: a sticky note in tape color, slightly tilted */
+/* "בתוך הקרטון" על השולחן: פתק דביק בצבע סרט הדבקה, מוטה מעט */
+.game-contents-note {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: var(--border-main);
+    background-color: var(--color-tape);
+    box-shadow: var(--shadow-small);
+    transform: rotate(-1deg);
+}
+
+
+/* ----- The message cards: between the stages, and the end screen ----- */
+/* ----- כרטיסי ההודעה: בין השלבים, ומסך הסיום ----- */
+
+.game-message-card {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+.game-message-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-heading);
+}
+
+/* One result on the end screen: like a stamped card – a big number in stamp green and a small title */
+/* תוצאה אחת במסך הסיום: כמו כרטיס מוחתם – מספר גדול בירוק חותמת וכותרת קטנה */
+.game-stat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 0.5rem;
+    border: var(--border-main);
+    border-radius: var(--radius-small);
+    background-color: var(--color-wall);
+    transform: rotate(-2deg);
+}
+
+.game-stat-number {
+    font-family: var(--font-data);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-stamp-green);
+}
+
+.game-stat-label {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* ----- Stage 2: the warehouse system of the game (WMS simulation). Its class names are different from the
+   sample screen of section 3 (wms-screen), so the styles of the two do not mix ----- */
+/* ----- שלב 2: מערכת המחסן של המשחק (הדמיה). שמות המחלקות שלה שונים מהמסך לדוגמה של מקטע 3,
+   כדי שהעיצובים של השניים לא יתערבבו ----- */
+
+/* The system window: paper, ink outline, hard shadow, and a slate-blue title bar */
+/* חלון המערכת: נייר, קו מתאר בצבע דיו, צל קשה, ושורת כותרת בכחול מדף */
+.wms-window {
+    overflow: hidden;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+.wms-titlebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-bottom: var(--border-main);
+    background-color: var(--color-rack-blue);
+    color: var(--color-paper);
+}
+
+.wms-window-title {
+    margin: 0;
+    font-family: var(--font-data);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.wms-note {
+    font-size: 0.85rem;
+}
+
+/* The two panels of the window, with a dashed line between them on a wide screen */
+/* שני החלקים של החלון, עם קו מקווקו ביניהם במסך רחב */
+.wms-panel {
+    padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .wms-panel + .wms-panel {
+        border-inline-start: 2px dashed var(--color-text-secondary);
+    }
+}
+
+.wms-heading {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: var(--border-small);
+    font-family: var(--font-data);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+}
+
+/* The tag of the pile the package was sorted to */
+/* התגית של הערמה שאליה החבילה מוינה */
+.wms-sorted-tag {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border: var(--border-small);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tape);
+    font-family: var(--font-data);
+    font-weight: 600;
+}
+
+/* The open orders table (Bootstrap table): small, transparent; a reported order is shown in a lighter text */
+/* טבלת ההזמנות הפתוחות (טבלה של בוטסטרפ): קטנה, שקופה; הזמנה שדווחה מוצגת בטקסט בהיר יותר */
+.wms-orders-table {
+    --bs-table-bg: transparent;
+    font-size: 0.85rem;
+}
+
+.wms-orders-table th {
+    font-family: var(--font-data);
+}
+
+.wms-orders-table tr.is-reported td {
+    color: var(--color-text-secondary);
+}
+
+/* The form fields: ink outline, and a focus ring in rack blue */
+/* שדות הטופס: קו מתאר בצבע דיו, וטבעת פוקוס בכחול מדף */
+.wms-window .form-control,
+.wms-window .form-select {
+    border: var(--border-small);
+}
+
+.wms-window .form-control:focus,
+.wms-window .form-select:focus {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-rack-blue) 45%, transparent);
+}
+
+.wms-fieldset {
+    padding: 0;
+    border: 0;
+}
+
+/* A field with a problem: red dashed outline (the same sign as in the quiz) */
+/* שדה עם בעיה: מסגרת אדומה מקווקוות (אותו סימן כמו בטופס) */
+.wms-window .form-control[aria-invalid="true"],
+.wms-window .form-select[aria-invalid="true"] {
+    border-color: var(--color-stamp-red);
+    border-style: dashed;
+}
+
+.wms-fieldset[aria-invalid="true"] {
+    outline: 2px dashed var(--color-stamp-red);
+    outline-offset: 4px;
+    border-radius: var(--radius-small);
+}
+
+/* The guide of the first report: the field of the current step is highlighted with a pulsing burnt-orange frame */
+/* ההדרכה של הדיווח הראשון: השדה של השלב הנוכחי מודגש במסגרת כתומה שפועמת */
+.wms-window .is-guided {
+    outline: 3px solid var(--color-beam-orange);
+    outline-offset: 3px;
+    animation: guide-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes guide-pulse {
+    50% {
+        outline-offset: 7px;
+    }
+}
+
+/* The guide bubble (Bootstrap popover) in our colors: paper, a thick ink outline and a hard shadow */
+/* בועת ההדרכה (חלונית קופצת של בוטסטרפ) בצבעים שלנו: נייר, קו מתאר עבה בצבע דיו וצל קשה */
+.wms-guide-popover {
+    --bs-popover-bg: var(--color-paper);
+    --bs-popover-border-color: var(--color-ink);
+    --bs-popover-border-width: 3px;
+    --bs-popover-body-color: var(--color-ink);
+    --bs-popover-max-width: 18rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-small);
+}
+
+/* No game motion for users who asked for less motion (the carton just appears and disappears) */
+/* בלי תנועה במשחק למי שביקש פחות תנועה (הקרטון פשוט מופיע ונעלם) */
+@media (prefers-reduced-motion: reduce) {
+    .game-station.is-moving .game-belt-surface,
+    .game-carton.is-arriving,
+    .game-carton.is-shaking,
+    .game-carton.is-open .game-carton-inside,
+    .game-pile-box:not(.is-waiting),
+    .wms-window .is-guided {
+        animation: none;
+    }
+
+    .game-carton.is-landing,
+    .game-carton-box {
+        transition: none;
     }
 }

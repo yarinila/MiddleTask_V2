@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="tzometShipmentCheckSCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- מידע כללי על הקורס -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- מבנה הקורס -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>מרכז לוגיסטי צומת - הדרכה לעובדים חדשים במחסן</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>בודקים משלוח ומדווחים על אי־התאמה</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- משאבים -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <file href="index.html"/>
+      <file href="css/style.css"/>
+      <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/main.js"/>
+      <file href="js/quizData.js"/>
+      <file href="js/quiz.js"/>
+      <file href="js/gameData.js"/>
+      <file href="js/game.js"/>
+      <file href="js/gameReport.js"/>
+      <file href="assets/images/logo.png"/>
+      <file href="assets/images/tzachi/welcome.png"/>
+      <file href="assets/images/tzachi/natural.png"/>
+      <file href="assets/images/tzachi/happy.png"/>
+      <file href="assets/images/tzachi/confused.png"/>
+      <file href="assets/videos/tsomet_video_v4.mp4"/>
+      <file href="assets/fonts/Reisinger-Michal-Regular.otf"/>
+      <file href="assets/fonts/NotoSansHebrew-Regular.ttf"/>
+      <file href="assets/fonts/NotoSansHebrew-SemiBold.ttf"/>
+      <file href="assets/fonts/CascadiaCode-Regular.ttf"/>
+      <file href="assets/fonts/CascadiaCode-Bold.ttf"/>
+    </resource>
+  </resources>
+
+</manifest>

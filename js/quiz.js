@@ -136,14 +136,18 @@ function buildPart(part) {
 
 function buildQuestion(question) {
 
-    // Question 1 type: checkboxes (multiple answers)
-    // סוג שאלה 1: תיבות סימון (רב-ברירה)
+    // Question 1 type: checkboxes (multiple answers).
+    // The answers are short, so they are shown side by side in a grid (quiz-options-grid) and not one under the other
+    // סוג שאלה 1: תיבות סימון (רב-ברירה).
+    // התשובות קצרות, ולכן הן מוצגות אחת ליד השנייה ברשת ולא אחת מתחת לשנייה
     if (question.type === "checkbox") {
         return `
             <fieldset class="quiz-question" id="${question.id}">
                 <legend>${question.title}</legend>
                 <p>${question.instructions}</p>
-                ${buildOptions(question.id, "checkbox", question.options)}
+                <div class="quiz-options-grid">
+                    ${buildOptions(question.id, "checkbox", question.options)}
+                </div>
                 ${buildFeedback(question.id)}
             </fieldset>`;
     }
