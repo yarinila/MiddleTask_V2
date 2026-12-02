@@ -294,7 +294,16 @@ function checkCheckboxGroup(groupId, options, feedback) {
         status = "partial";
     }
 
-    showFeedback(groupId, status, feedback[status]);
+    // Choose the message. Partial with all the correct ones checked = there is also an extra one:
+    // the status stays "partial", only the text is different (partialExtra)
+    // בוחרים את ההודעה. חלקית כשכל הנכונות סומנו = סומנה גם תשובה מיותרת:
+    // הסטטוס נשאר חלקית, רק הטקסט שונה
+    let message = feedback[status];
+    if (status === "partial" && correctChecked === correctTotal) {
+        message = feedback.partialExtra;
+    }
+
+    showFeedback(groupId, status, message);
     rememberProblem(status, document.querySelector(`input[name="${groupId}"]`));
 }
 
