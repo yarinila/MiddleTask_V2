@@ -648,9 +648,11 @@
                     <!-- מסביר למה כפתור ההגשה נעול (קורא המסך מקריא אותו יחד עם הכפתור) -->
                     <p class="small mt-2" id="quiz-final-hint">כפתור ההגשה ייפתח אחרי בדיקה שבה כל השדות מולאו.</p>
 
-                    <!-- The message after submitting – empty until the submit, then gets a Bootstrap alert color -->
-                    <!-- ההודעה אחרי ההגשה – ריקה עד ההגשה, ואז מקבלת צבע של הודעת בוטסטרפ -->
-                    <div id="quiz-final-message" role="status"></div>
+                    <!-- The message after submitting – empty until the submit, then gets a Bootstrap alert color.
+                         tabindex="-1" = the code can move the focus to it (it is not added to the Tab order) -->
+                    <!-- ההודעה אחרי ההגשה – ריקה עד ההגשה, ואז מקבלת צבע של הודעת בוטסטרפ.
+                         אפשר להעביר אליה את הפוקוס מהקוד (היא לא נוספת לסדר המעבר במקלדת) -->
+                    <div id="quiz-final-message" role="status" tabindex="-1"></div>
                 </form>
             </div>
         </section>

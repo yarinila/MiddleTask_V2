@@ -1,6 +1,8 @@
-// Connection to the LMS (SCORM 1.2) – milestone 1: connecting, the learner name, and working outside the LMS.
+// Connection to the LMS (SCORM 1.2): connecting, the learner name, working outside the LMS,
+// and the helper functions that the submit (quizSubmit.js) uses to write data and close the connection.
 // Uses the helper library in SCORM_API_wrapper.js (pipwerks), which must be loaded before this file.
-// חיבור למערכת הלמידה – אבן דרך 1: פתיחת קשר, שם הלומד, ועבודה מחוץ למערכת.
+// חיבור למערכת הלמידה: פתיחת קשר, שם הלומד, עבודה מחוץ למערכת,
+// ופונקציות העזר שההגשה משתמשת בהן כדי לכתוב נתונים ולסגור את החיבור.
 // משתמש בספריית העזר שבקובץ העזר של סקורם, שחייבת להיטען לפני הקובץ הזה.
 
 
@@ -21,6 +23,14 @@ let isLmsConnected = false;
 // אמת במצב צפייה או תצוגה מקדימה – ואז לא שולחים כלום למערכת
 let isReviewOrBrowseMode = false;
 
+// true when the learner already passed in this attempt – then the status is never lowered to failed
+// אמת כשהלומד כבר עבר בניסיון הזה – ואז לא מורידים את הסטטוס לנכשל
+let wasAlreadyPassed = false;
+
+// When the connection was opened (milliseconds) – used to calculate the session time
+// מתי נפתח החיבור (באלפיות שנייה) – משמש לחישוב זמן הסשן
+let sessionStartTime = 0;
+
 
 // =========================================================
 // 2. Opening and closing the connection
@@ -33,19 +43,40 @@ let isReviewOrBrowseMode = false;
 // בכניסה הראשונה הספרייה קובעת לבד שהסטטוס הוא "לא הושלם".
 function startLmsConnection() {
     scorm.version = "1.2";
+    sessionStartTime = Date.now();
     isLmsConnected = scorm.init();
 }
 
-// Close the connection when leaving the page. The library sets exit to suspend by itself.
+// Close the connection (quit). Used after the submit, and when leaving the page.
 // The flag is turned off, so quit is never called twice.
-// סגירת החיבור ביציאה מהעמוד. הספרייה קובעת לבד יציאה במצב השהיה.
+// סגירת החיבור. משמש אחרי ההגשה, וביציאה מהעמוד.
 // מכבים את הדגל, כדי שהסגירה לא תיקרא פעמיים.
+function closeLmsConnection() {
+    if (!isLmsConnected) {
+        return;
+    }
+    if (!scorm.quit()) {
+        console.warn("SCORM quit failed (error code " + scorm.debug.getCode() + ")");
+    }
+    isLmsConnected = false;
+}
+
+// Leaving the page without submitting: save the session time, then close.
+// The status stays incomplete, and the library sets exit to suspend by itself.
+// In review or browse mode nothing is written – only close.
+// After a submit the connection is already closed, so nothing happens here.
+// יציאה מהעמוד בלי הגשה: שומרים את זמן הסשן, ואז סוגרים.
+// הסטטוס נשאר "לא הושלם", והספרייה קובעת לבד יציאה במצב השהיה.
+// במצב צפייה או תצוגה מקדימה לא כותבים כלום – רק סוגרים.
+// אחרי הגשה החיבור כבר סגור, ולכן לא קורה כאן כלום.
 function endLmsConnection() {
     if (!isLmsConnected) {
         return;
     }
-    scorm.quit();
-    isLmsConnected = false;
+    if (!isReviewOrBrowseMode) {
+        saveSessionTime();
+    }
+    closeLmsConnection();
 }
 
 
@@ -62,6 +93,15 @@ function readLessonMode() {
     }
     const lessonMode = scorm.get("cmi.core.lesson_mode");
     isReviewOrBrowseMode = (lessonMode === "review" || lessonMode === "browse");
+}
+
+// Read the status once on load, and remember if the learner already passed (a return to the same attempt)
+// קוראים את הסטטוס פעם אחת בטעינה, וזוכרים אם הלומד כבר עבר (חזרה לאותו ניסיון)
+function readLessonStatus() {
+    if (!isLmsConnected) {
+        return;
+    }
+    wasAlreadyPassed = (scorm.get("cmi.core.lesson_status") === "passed");
 }
 
 
@@ -173,6 +213,36 @@ function saveLmsData() {
     return success;
 }
 
+// The time since the connection was opened, in the SCORM 1.2 format HH:MM:SS
+// הזמן מאז שהחיבור נפתח, בפורמט של סקורם: שעות:דקות:שניות
+function getSessionTime() {
+    const totalSeconds = Math.floor((Date.now() - sessionStartTime) / 1000);
+    const parts = [
+        Math.floor(totalSeconds / 3600),
+        Math.floor((totalSeconds % 3600) / 60),
+        totalSeconds % 60
+    ];
+
+    return parts.map(function (number) {
+        return String(number).padStart(2, "0");
+    }).join(":");
+}
+
+// Write the session time. Returns true when the write succeeded
+// כתיבת זמן הסשן. מחזירה אמת כשהכתיבה הצליחה
+function saveSessionTime() {
+    return setLmsValue("cmi.core.session_time", getSessionTime());
+}
+
+// Exit after a submit: a normal exit ("") and not suspend, also when the status is failed.
+// The library would write suspend for failed by itself on quit, so its automatic exit is turned off first.
+// יציאה אחרי הגשה: יציאה רגילה ולא השהיה, גם כשהסטטוס נכשל.
+// הספרייה הייתה כותבת השהיה לנכשל בעצמה בסגירה, ולכן קודם מכבים את הטיפול האוטומטי שלה.
+function setSubmittedExit() {
+    scorm.handleExitMode = false;
+    return setLmsValue("cmi.core.exit", "");
+}
+
 
 // =========================================================
 // 7. Start – runs when the page loads
@@ -181,6 +251,7 @@ function saveLmsData() {
 
 startLmsConnection();
 readLessonMode();
+readLessonStatus();
 showLearnerName();
 showConnectionNotice();
 

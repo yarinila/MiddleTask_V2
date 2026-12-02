@@ -1,7 +1,9 @@
-// The "Submit" button of the summary quiz – milestone 2: sending the answers to the LMS as interactions.
+// The "Submit" button of the summary quiz: sending the answers to the LMS as interactions,
+// then the score, the status and the session time, and closing the connection.
 // Loaded after quiz.js: it does not check answers by itself, it only reads the result of the last check.
 // Uses the helper functions in scorm.js (isLmsConnected, setLmsValue, saveLmsData...).
-// כפתור "הגשה" של הטופס המסכם – אבן דרך 2: שליחת התשובות למערכת הלמידה כאינטראקציות.
+// כפתור "הגשה" של הטופס המסכם: שליחת התשובות למערכת הלמידה כאינטראקציות,
+// ואחריהן הציון, הסטטוס וזמן הסשן, וסגירת החיבור.
 // נטען אחרי קובץ הבוחן: הוא לא בודק תשובות בעצמו, רק קורא את התוצאה של הבדיקה האחרונה.
 // משתמש בפונקציות העזר שבקובץ הסקורם.
 
@@ -39,13 +41,29 @@ const interactionResults = {
     wrong:   "wrong"
 };
 
-// The messages after submitting (Bootstrap alert color + text)
-// ההודעות אחרי ההגשה (צבע ההודעה של בוטסטרפ + טקסט)
+// Points for the score: correct = 1, partial = half a point, wrong = 0
+// נקודות לציון: נכונה = 1, חלקית = חצי נקודה, שגויה = 0
+const scorePoints = {
+    correct: 1,
+    partial: 0.5,
+    wrong:   0
+};
+
+// The lowest score that passes
+// הציון הנמוך ביותר שעובר
+const passingScore = 60;
+
+// The messages after submitting (Bootstrap alert color + text).
+// {score} and {passingScore} are replaced with the numbers when the message is shown
+// ההודעות אחרי ההגשה (צבע ההודעה של בוטסטרפ + טקסט).
+// הסימונים של הציון ושל ציון המעבר מוחלפים במספרים כשההודעה מוצגת
 const submitMessages = {
-    saved:   { color: "success", text: "ההגשה נשמרה במערכת הקורס." },
-    failed:  { color: "danger",  text: "ההגשה לא נשמרה בגלל תקלה בחיבור למערכת הקורס. רעננו את העמוד ונסו להגיש שוב." },
-    offline: { color: "warning", text: "ההגשה התקבלה, אבל התשובות לא נשמרו כי היחידה פועלת מחוץ למערכת הקורס." },
-    review:  { color: "warning", text: "ההגשה התקבלה, אבל במצב צפייה התשובות לא נשמרות." }
+    savedPassed:     { color: "success", text: "ההגשה נשמרה במערכת הקורס. הציון שלכם: {score}. עברתם!" },
+    savedFailed:     { color: "success", text: "ההגשה נשמרה במערכת הקורס. הציון שלכם: {score}. ציון המעבר הוא {passingScore}. אפשר לנסות שוב בניסיון חדש." },
+    savedKeptPassed: { color: "success", text: "ההגשה נשמרה במערכת הקורס. הציון שלכם: {score}." },
+    failed:          { color: "danger",  text: "ההגשה לא נשמרה בגלל תקלה בחיבור למערכת הקורס. רעננו את העמוד ונסו להגיש שוב." },
+    offline:         { color: "warning", text: "הציון שלכם: {score}. הציון והתשובות לא נשמרו כי היחידה פועלת מחוץ למערכת הקורס." },
+    review:          { color: "warning", text: "הציון שלכם: {score}. במצב צפייה התשובות והציון לא נשמרים." }
 };
 
 
@@ -148,6 +166,7 @@ function saveCheckResults() {
         }
 
         results.push({
+            status:   status,
             id:       interactionIds[item.id],
             type:     interactionTypes[item.type],
             pattern:  getCorrectPattern(item),
@@ -177,11 +196,73 @@ function cancelCheckResults() {
 // 4. ההגשה
 // =========================================================
 
-// Show a message under the buttons (role="status" in the HTML = read by screen readers)
-// הצגת הודעה מתחת לכפתורים (קורא המסך מקריא אותה)
-function showSubmitMessage(message) {
+// Show a message under the buttons with the score, and move the focus to it
+// (the submit button is locked, so the focus would be lost; role="status" in the HTML = read by screen readers)
+// הצגת הודעה מתחת לכפתורים עם הציון, והעברת הפוקוס אליה
+// (כפתור ההגשה ננעל, ולכן הפוקוס היה הולך לאיבוד; קורא המסך מקריא אותה)
+function showSubmitMessage(message, score) {
     quizFinalMessage.className = "alert alert-" + message.color + " mt-3";
-    quizFinalMessage.textContent = message.text;
+    quizFinalMessage.textContent = message.text
+        .replace("{score}", score)
+        .replace("{passingScore}", passingScore);
+    quizFinalMessage.focus();
+}
+
+// The score 0-100: the sum of the points ÷ 6 × 100, rounded
+// הציון 0 עד 100: סכום הנקודות ÷ 6 × 100, מעוגל
+function calculateScore(results) {
+    let points = 0;
+    results.forEach(function (result) {
+        points = points + scorePoints[result.status];
+    });
+    return Math.round(points / results.length * 100);
+}
+
+// Lock the whole form after the submit: every field and both buttons (the feedback stays on screen)
+// נעילת כל הטופס אחרי ההגשה: כל השדות ושני הכפתורים (המשוב נשאר על המסך)
+function lockQuizForm() {
+    Array.from(quizForm.elements).forEach(function (element) {
+        element.disabled = true;
+    });
+}
+
+// Write the score (raw, min, max). Returns true only if all were written
+// כתיבת הציון (הציון, המינימום והמקסימום). מחזירה אמת רק אם הכול נכתב
+function sendScore(score) {
+    const rawSent = setLmsValue("cmi.core.score.raw", String(score));
+    const minSent = setLmsValue("cmi.core.score.min", "0");
+    const maxSent = setLmsValue("cmi.core.score.max", "100");
+    return rawSent && minSent && maxSent;
+}
+
+// Write the status: passed or failed by the score.
+// If the learner already passed in this attempt – nothing is written, so the status is not lowered
+// כתיבת הסטטוס: עבר או נכשל לפי הציון.
+// אם הלומד כבר עבר בניסיון הזה – לא כותבים כלום, כדי שהסטטוס לא יירד
+function sendLessonStatus(score) {
+    if (wasAlreadyPassed) {
+        return true;
+    }
+    let status = "failed";
+    if (score >= passingScore) {
+        status = "passed";
+    }
+    return setLmsValue("cmi.core.lesson_status", status);
+}
+
+// Choose the message after a submit that reached the LMS
+// בחירת ההודעה אחרי הגשה שהגיעה למערכת
+function getSavedMessage(allSaved, score) {
+    if (!allSaved) {
+        return submitMessages.failed;
+    }
+    if (wasAlreadyPassed) {
+        return submitMessages.savedKeptPassed;
+    }
+    if (score >= passingScore) {
+        return submitMessages.savedPassed;
+    }
+    return submitMessages.savedFailed;
 }
 
 // The current time in the LMS format HH:MM:SS
@@ -217,23 +298,27 @@ function sendInteraction(n, interaction, time) {
     return allWritten;
 }
 
-// Click on "Submit": lock the button first (so a double click sends once), then send or explain why not
-// לחיצה על "הגשה": קודם נועלים את הכפתור (כדי שלחיצה כפולה תשלח פעם אחת), ואז שולחים או מסבירים למה לא
+// Click on "Submit": lock the form first (so a double click sends once), then send or explain why not.
+// Order: interactions, score, status, session time, exit, save – and then quit once
+// לחיצה על "הגשה": קודם נועלים את הטופס (כדי שלחיצה כפולה תשלח פעם אחת), ואז שולחים או מסבירים למה לא.
+// הסדר: אינטראקציות, ציון, סטטוס, זמן סשן, יציאה, שמירה – ואז סגירה אחת
 function submitQuiz() {
     if (lastCheckResults === null || hasSubmitted) {
         return;
     }
     hasSubmitted = true;
-    quizFinalSubmitButton.disabled = true;
+    lockQuizForm();
 
-    // Outside the LMS, or in review / browse mode – nothing is sent
-    // מחוץ למערכת, או במצב צפייה / תצוגה מקדימה – לא שולחים כלום
+    const score = calculateScore(lastCheckResults);
+
+    // Outside the LMS, or in review / browse mode – nothing is sent, only the score is shown
+    // מחוץ למערכת, או במצב צפייה / תצוגה מקדימה – לא שולחים כלום, רק מציגים את הציון
     if (!isLmsConnected) {
-        showSubmitMessage(submitMessages.offline);
+        showSubmitMessage(submitMessages.offline, score);
         return;
     }
     if (isReviewOrBrowseMode) {
-        showSubmitMessage(submitMessages.review);
+        showSubmitMessage(submitMessages.review, score);
         return;
     }
 
@@ -249,15 +334,20 @@ function submitQuiz() {
         }
     });
 
-    // Save once, after all the interactions
-    // שומרים פעם אחת, אחרי כל האינטראקציות
-    const saved = saveLmsData();
+    // Score, status, session time and a normal exit (each one is written even if an earlier one failed)
+    // ציון, סטטוס, זמן סשן ויציאה רגילה (כל אחד נכתב גם אם הקודם נכשל)
+    const scoreSent = sendScore(score);
+    const statusSent = sendLessonStatus(score);
+    const timeSent = saveSessionTime();
+    const exitSent = setSubmittedExit();
 
-    if (allSent && saved) {
-        showSubmitMessage(submitMessages.saved);
-    } else {
-        showSubmitMessage(submitMessages.failed);
-    }
+    // Save once, after everything, then close the connection (after it, leaving the page does not call quit again)
+    // שומרים פעם אחת, אחרי הכול, ואז סוגרים את החיבור (אחרי זה, יציאה מהעמוד לא סוגרת שוב)
+    const saved = saveLmsData();
+    closeLmsConnection();
+
+    const allSaved = allSent && scoreSent && statusSent && timeSent && exitSent && saved;
+    showSubmitMessage(getSavedMessage(allSaved, score), score);
 }
 
 
