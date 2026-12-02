@@ -93,13 +93,15 @@ function buildDeliveryNote(note) {
 
 function buildPart(part) {
 
-    // Number or text field: a label connected to the field, and the feedback connected to the field (aria-describedby)
-    // שדה מספר או טקסט: תווית שמחוברת לשדה, והמשוב מחובר לשדה (כדי שקורא המסך יקריא אותו עם השדה)
+    // Number or text field: a label connected to the field, and the feedback connected to the field (aria-describedby).
+    // maxlength 255 = the most the LMS keeps in an answer, so a long answer is never cut silently (works on text fields only)
+    // שדה מספר או טקסט: תווית שמחוברת לשדה, והמשוב מחובר לשדה (כדי שקורא המסך יקריא אותו עם השדה).
+    // מגבלת 255 תווים = המקסימום שהמערכת שומרת בתשובה, כדי שתשובה ארוכה לא תיחתך בשקט (פועל רק על שדות טקסט)
     if (part.type === "number" || part.type === "text") {
         return `
             <div class="quiz-part">
                 <label class="form-label" for="${part.id}">${part.label}</label>
-                <input class="form-control" type="${part.type}" id="${part.id}" name="${part.id}" aria-describedby="${part.id}-feedback">
+                <input class="form-control" type="${part.type}" id="${part.id}" name="${part.id}" maxlength="255" aria-describedby="${part.id}-feedback">
                 ${buildFeedback(part.id)}
             </div>`;
     }

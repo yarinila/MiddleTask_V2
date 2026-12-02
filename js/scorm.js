@@ -126,8 +126,57 @@ function showConnectionNotice() {
 
 
 // =========================================================
-// 6. Start – runs when the page loads
-// 6. התחלה – רץ כשהעמוד נטען
+// 6. Reading and writing data – used by the submit (quizSubmit.js).
+//    Every function checks the connection first, so nothing breaks outside the LMS.
+// 6. קריאה וכתיבה של נתונים – משמש את ההגשה (קובץ ההגשה).
+//    כל פונקציה בודקת קודם את החיבור, כדי ששום דבר לא יישבר מחוץ למערכת.
+// =========================================================
+
+// How many interactions the LMS already has (new ones are added after them). Empty or not a number = 0
+// כמה אינטראקציות כבר יש במערכת (החדשות נוספות אחריהן). ריק או לא מספר = 0
+function getInteractionCount() {
+    if (!isLmsConnected) {
+        return 0;
+    }
+    const count = parseInt(scorm.get("cmi.interactions._count"), 10);
+    if (isNaN(count)) {
+        return 0;
+    }
+    return count;
+}
+
+// Write one field. If it fails – write the field name and the error code in the console.
+// Returns true when the write succeeded
+// כתיבת שדה אחד. אם הכתיבה נכשלת – רושמים בקונסול את שם השדה ואת קוד השגיאה.
+// מחזירה אמת כשהכתיבה הצליחה
+function setLmsValue(field, value) {
+    if (!isLmsConnected) {
+        return false;
+    }
+    const success = scorm.set(field, value);
+    if (!success) {
+        console.warn("SCORM set failed: " + field + " (error code " + scorm.debug.getCode() + ")");
+    }
+    return success;
+}
+
+// Ask the LMS to save everything that was written (commit). Returns true when it succeeded
+// מבקשים מהמערכת לשמור את כל מה שנכתב. מחזירה אמת כשהשמירה הצליחה
+function saveLmsData() {
+    if (!isLmsConnected) {
+        return false;
+    }
+    const success = scorm.save();
+    if (!success) {
+        console.warn("SCORM save failed (error code " + scorm.debug.getCode() + ")");
+    }
+    return success;
+}
+
+
+// =========================================================
+// 7. Start – runs when the page loads
+// 7. התחלה – רץ כשהעמוד נטען
 // =========================================================
 
 startLmsConnection();

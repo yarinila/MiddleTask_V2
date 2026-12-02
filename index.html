@@ -631,9 +631,26 @@
                     <!-- מקום ריק – הקוד ממלא אותו בשאלות -->
                     <div id="quiz-questions"></div>
 
-                    <!-- Check answers button (the text comes from the data file) -->
-                    <!-- כפתור בדיקת התשובות (הטקסט מגיע מקובץ הנתונים) -->
-                    <button type="submit" class="btn btn-lg btn-beam" id="quiz-submit">בדיקת תשובות</button>
+                    <!-- The buttons side by side (Bootstrap flex), they wrap on a narrow screen -->
+                    <!-- הכפתורים זה לצד זה (פריסה גמישה של בוטסטרפ), ויורדים שורה במסך צר -->
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <!-- Check answers button (the text comes from the data file) -->
+                        <!-- כפתור בדיקת התשובות (הטקסט מגיע מקובץ הנתונים) -->
+                        <button type="submit" class="btn btn-lg btn-beam" id="quiz-submit">בדיקת תשובות</button>
+
+                        <!-- Submit button: type="button" so it does not run the check. Locked until a check where all the fields were filled (js/quizSubmit.js) -->
+                        <!-- כפתור ההגשה: מסוג כפתור רגיל כדי שלא יפעיל את הבדיקה. נעול עד בדיקה שבה כל השדות מולאו (קובץ ההגשה) -->
+                        <button type="button" class="btn btn-lg btn-beam" id="quiz-final-submit" aria-describedby="quiz-final-hint" disabled>הגשה</button>
+                    </div>
+
+                    <!-- Explains why the submit button is locked (also read by screen readers with the button) -->
+                    <!-- מסביר למה כפתור ההגשה נעול (קורא המסך מקריא אותו יחד עם הכפתור) -->
+                    <p class="small mt-2" id="quiz-final-hint">כפתור ההגשה ייפתח אחרי בדיקה שבה כל השדות מולאו.</p>
+
+                    <!-- The message after submitting – empty until the submit, then gets a Bootstrap alert color -->
+                    <!-- ההודעה אחרי ההגשה – ריקה עד ההגשה, ואז מקבלת צבע של הודעת בוטסטרפ -->
+                    <div id="quiz-final-message" role="status"></div>
                 </form>
             </div>
         </section>
@@ -657,6 +674,10 @@
     <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
     <script src="js/quizData.js"></script>
     <script src="js/quiz.js"></script>
+
+    <!-- The submit button and sending the answers to the LMS (after quiz.js, because it reads the result of its check) -->
+    <!-- כפתור ההגשה ושליחת התשובות למערכת הלמידה (אחרי קובץ הבוחן, כי הוא קורא את תוצאת הבדיקה שלו) -->
+    <script src="js/quizSubmit.js"></script>
 
     <!-- The game: first the data (the packages), then the code. It comes after quiz.js because it uses its document builder -->
     <!-- המשחק: קודם הנתונים (החבילות), ואחר כך הקוד. הוא בא אחרי קובץ הבוחן כי הוא משתמש בפונקציה שבונה ממנו מסמך -->
