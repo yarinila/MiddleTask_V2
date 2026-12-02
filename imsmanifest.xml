@@ -30,8 +30,11 @@
               adlcp:scormType="sco"
               href="index.html">
       <file href="index.html"/>
+      <file href="css/bootstrap.rtl.min.css"/>
       <file href="css/style.css"/>
+      <file href="js/bootstrap.bundle.min.js"/>
       <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/scorm.js"/>
       <file href="js/main.js"/>
       <file href="js/quizData.js"/>
       <file href="js/quiz.js"/>
