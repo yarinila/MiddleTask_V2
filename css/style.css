@@ -468,11 +468,12 @@ h3 {
         box-shadow var(--duration-fast) var(--ease-out);
 }
 
-/* Hover: lifts a little and gets lighter */
-/* מעבר עכבר: מתרומם מעט ונהיה בהיר יותר */
+/* Hover: lifts higher, grows a little, gets a thicker shadow and changes to the tape color – a clear change (ink text keeps a good contrast) */
+/* מעבר עכבר: מתרומם יותר, גדל מעט, מקבל צל עבה יותר ומשתנה לצבע סרט הדבקה – שינוי ברור (הטקסט בצבע דיו נשאר בניגודיות טובה) */
 .shipping-label .field-number:hover {
-    transform: translateY(-2px);
-    background-color: var(--color-beam-orange-hover);
+    transform: translateY(-3px) scale(1.1);
+    background-color: var(--color-tape);
+    box-shadow: var(--shadow-card);
 }
 
 /* Press: moves into the shadow */
@@ -500,8 +501,8 @@ h3 {
     padding: 0;
 }
 
-/* One explanation: dark ink box with light text. Grid: number circle in one column, title and text under each other in the other */
-/* הסבר אחד: קופסה כהה בצבע דיו עם טקסט בהיר. טבלה: עיגול המספר בעמודה אחת, הכותרת והטקסט אחד מתחת לשני בעמודה השנייה */
+/* One explanation: a paper box with an ink outline, a hard shadow and ink text (like the guide bubble). Grid: number circle in one column, title and text under each other in the other */
+/* הסבר אחד: קופסת נייר עם קו מתאר בצבע דיו, צל קשה וטקסט בצבע דיו (כמו בועת המדריך). טבלה: עיגול המספר בעמודה אחת, הכותרת והטקסט אחד מתחת לשני בעמודה השנייה */
 .label-explanations li {
     position: relative;
     display: grid;
@@ -509,9 +510,11 @@ h3 {
     align-items: start;
     column-gap: 0.75rem;
     padding: 0.9rem 1rem;
+    border: var(--border-small);
     border-radius: var(--radius-card);
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-small);
 }
 
 /* Number circle of the explanation, taken from the value attribute of the li (works even when other boxes are hidden) */
@@ -521,12 +524,12 @@ h3 {
     grid-row: 1 / span 2;
 }
 
-/* Explanation title: data font in tape color, on its own line */
-/* כותרת ההסבר: פונט נתונים בצבע סרט הדבקה, בשורה נפרדת */
+/* Explanation title: data font in rack blue (readable on paper), on its own line */
+/* כותרת ההסבר: פונט נתונים בכחול מדף (קריא על נייר), בשורה נפרדת */
 .label-explanations strong {
     font-family: var(--font-data);
     font-weight: 400;
-    color: var(--color-tape);
+    color: var(--color-rack-blue);
 }
 
 /* No hover/press motion for users who asked for less motion */

@@ -115,7 +115,7 @@ function showReport() {
 
     if (isGuideOn) {
         guideStepIndex = 0;
-        showGuideStep();
+        showGameGuideStep();
     }
 }
 
@@ -143,7 +143,7 @@ let guidePopover = null;
 
 // Remove the bubble and the highlight of the last step
 // הסרת הבועה וההדגשה של השלב הקודם
-function hideGuideStep() {
+function hideGameGuideStep() {
     if (guidePopover !== null) {
         guidePopover.dispose();
         guidePopover = null;
@@ -157,8 +157,8 @@ function hideGuideStep() {
 // (so screen readers hear it too)
 // הצגת השלב הנוכחי: מדגישים את השדה שלו, מציגים עליו בועה (חלונית קופצת של בוטסטרפ), וצחי אומר את אותו טקסט
 // (כדי שגם קורא המסך ישמע אותו)
-function showGuideStep() {
-    hideGuideStep();
+function showGameGuideStep() {
+    hideGameGuideStep();
     const step = reportMessages.guideSteps[guideStepIndex];
     if (step === undefined) {
         return;
@@ -184,7 +184,7 @@ reportForm.addEventListener("change", function (event) {
     const step = reportMessages.guideSteps[guideStepIndex];
     if (step !== undefined && document.getElementById(step.field).contains(event.target)) {
         guideStepIndex = guideStepIndex + 1;
-        showGuideStep();
+        showGameGuideStep();
     }
 });
 
@@ -325,7 +325,7 @@ function reportAccepted() {
 
     if (isGuideOn) {
         isGuideOn = false;
-        hideGuideStep();
+        hideGameGuideStep();
         reportHintButton.hidden = false;
     }
 
