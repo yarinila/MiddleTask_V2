@@ -1,6 +1,6 @@
-/* This file has 9 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz  9. Section 4 – the game
+/* This file has 10 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz  9. Section 4 – the game  10. The quiz summary for printing
    Bootstrap gives the layout and components; this file only adds what Bootstrap does not provide */
-/* בקובץ הזה 9 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם  9. מקטע 4 – המשחק
+/* בקובץ הזה 10 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם  9. מקטע 4 – המשחק  10. סיכום הטופס להדפסה
    בוטסטרפ נותן את הפריסה והרכיבים; הקובץ הזה מוסיף רק מה שבוטסטרפ לא מספק */
 
 
@@ -243,9 +243,12 @@ h3 {
     font-size: var(--font-size-md);
 }
 
-/* Visible dashed focus outline on every interactive element (keyboard users) */
-/* מסגרת פוקוס מקווקוות וברורה על כל רכיב אינטראקטיבי (למשתמשי מקלדת) */
-:focus-visible {
+/* Visible dashed focus outline on every interactive element (keyboard users).
+   .btn:focus-visible is listed too, because Bootstrap removes the outline of buttons on focus (outline: 0) */
+/* מסגרת פוקוס מקווקוות וברורה על כל רכיב אינטראקטיבי (למשתמשי מקלדת).
+   גם כפתורי בוטסטרפ ברשימה, כי בוטסטרפ מוחק את המסגרת של כפתורים בפוקוס */
+:focus-visible,
+.btn:focus-visible {
     outline: 3px dashed var(--color-rack-blue);
     outline-offset: 3px;
 }
@@ -2371,5 +2374,142 @@ h3 {
     .game-carton.is-landing,
     .game-carton-box {
         transition: none;
+    }
+}
+
+
+/* =========================================================
+   10. The quiz summary for printing (js/quizSummary.js)
+   10. סיכום הטופס להדפסה
+   ========================================================= */
+
+/* On screen the summary is never shown */
+/* במסך הסיכום אף פעם לא מוצג */
+.print-summary {
+    display: none;
+}
+
+@media print {
+
+    /* Small page margins, so the whole summary fits on one A4 page */
+    /* שוליים קטנים לעמוד, כדי שכל הסיכום ייכנס בעמוד A4 אחד */
+    @page {
+        size: A4;
+        margin: 1cm;
+    }
+
+    /* Printing the summary: everything in the body is hidden except the summary, and there is no room for the fixed menu */
+    /* הדפסת הסיכום: כל מה שבעמוד מוסתר חוץ מהסיכום, ואין מקום לתפריט הקבוע */
+    body.is-printing-summary {
+        padding-top: 0;
+    }
+
+    body.is-printing-summary > * {
+        display: none;
+    }
+
+    /* The summary: the site colors and font, 10pt text (not smaller). print-color-adjust = the colors are printed (and saved to PDF) too */
+    /* הסיכום: הצבעים והפונט של האתר, טקסט בגודל 10 נקודות (לא קטן יותר). התאמת צבעי ההדפסה = הצבעים מודפסים (ונשמרים לקובץ) גם הם */
+    body.is-printing-summary > .print-summary {
+        display: block;
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: 10pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Low title bar in the main color of the site, with ink text */
+    /* פס כותרת נמוך בצבע הראשי של האתר, עם טקסט בצבע דיו */
+    .print-summary h1 {
+        margin: 0 0 0.4rem;
+        padding: 0.3rem 0.75rem;
+        border-radius: var(--radius-small);
+        background-color: var(--color-beam-orange);
+        font-size: 14pt;
+    }
+
+    /* The info box and each question card: thin outline, rounded corners, small padding, never split between two pages */
+    /* תיבת הפרטים וכרטיס של כל שאלה: קו מתאר דק, פינות מעוגלות, ריפוד קטן, אף פעם לא נחתכים בין שני עמודים */
+    .print-summary-info,
+    .print-summary-item {
+        margin-bottom: 0.3rem;
+        padding: 0.3rem 0.6rem;
+        border: 1px solid var(--color-kraft);
+        border-radius: var(--radius-small);
+        break-inside: avoid;
+    }
+
+    /* The info box: name, date and score side by side in one row (wraps if there is no room) */
+    /* תיבת הפרטים: שם, תאריך וציון זה לצד זה בשורה אחת (יורדים שורה אם אין מקום) */
+    .print-summary-info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 1.5rem;
+    }
+
+    /* A question card: "your answer" and the result tag in the same row; the question and the feedback take a full row */
+    /* כרטיס שאלה: "התשובה שלך" ותגית התוצאה באותה שורה; השאלה והמשוב תופסים שורה שלמה */
+    .print-summary-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 0.75rem;
+    }
+
+    .print-summary-item h2,
+    .print-summary-feedback {
+        grid-column: 1 / -1;
+    }
+
+    /* Question title: body font, bold */
+    /* כותרת השאלה: פונט הטקסט, מודגשת */
+    .print-summary h2 {
+        margin: 0 0 0.15rem;
+        font-family: var(--font-body);
+        font-size: 10.5pt;
+        font-weight: 600;
+    }
+
+    .print-summary p {
+        margin: 0;
+    }
+
+    /* The score: bold, a little bigger, and a strong green when passed or a strong red when not (the stamp colors mixed with ink) */
+    /* הציון: מודגש, קצת גדול יותר, ובירוק חזק כשעבר או באדום חזק כשלא (צבעי החותמת מעורבבים עם דיו) */
+    .print-summary-passed,
+    .print-summary-failed {
+        font-size: 12pt;
+        font-weight: 700;
+    }
+
+    .print-summary-passed {
+        color: color-mix(in srgb, var(--color-stamp-green) 70%, var(--color-ink));
+    }
+
+    .print-summary-failed {
+        color: color-mix(in srgb, var(--color-stamp-red) 70%, var(--color-ink));
+    }
+
+    /* The result tag. Its colors come from the feedback classes on screen (.quiz-feedback-correct / partial / wrong, part 8),
+       here it only gets an outline width and style (not the color, so the color of part 8 stays) */
+    /* תגית התוצאה. הצבעים שלה מגיעים ממחלקות המשוב שבמסך (חלק 8),
+       כאן היא מקבלת רק עובי וסוג של קו מתאר (לא צבע, כדי שהצבע מחלק 8 יישאר) */
+    .print-summary-result {
+        padding: 0 0.6rem;
+        border-width: 2px;
+        border-style: solid;
+        border-radius: var(--radius-small);
+        font-family: var(--font-data);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* The feedback: gray */
+    /* המשוב: אפור */
+    .print-summary-feedback {
+        color: var(--color-text-secondary);
     }
 }

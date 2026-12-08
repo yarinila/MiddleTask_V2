@@ -654,10 +654,25 @@
                          אפשר להעביר אליה את הפוקוס מהקוד (היא לא נוספת לסדר המעבר במקלדת) -->
                     <div id="quiz-final-message" role="status" tabindex="-1"></div>
                 </form>
+
+                <!-- Download summary: hidden until the submit (js/quizSummary.js). Outside the form, so locking the form does not lock it.
+                     The button opens the print window, and there the learner saves as PDF -->
+                <!-- הורדת סיכום: מוסתר עד ההגשה. מחוץ לטופס, כדי שנעילת הטופס לא תנעל אותו.
+                     הכפתור פותח את חלון ההדפסה, ושם הלומד שומר את הסיכום כקובץ -->
+                <div class="mt-3" id="quiz-summary-actions" hidden>
+                    <button type="button" class="btn btn-lg btn-beam" id="quiz-summary-download" aria-describedby="quiz-summary-hint">הורדת סיכום (PDF)</button>
+                    <p class="small mt-2" id="quiz-summary-hint">ייפתח חלון ההדפסה. בחרו בו "שמירה כ-PDF".</p>
+                </div>
             </div>
         </section>
 
     </main>
+
+    <!-- The summary for printing: empty and never shown on screen. js/quizSummary.js fills it before printing.
+         Outside main, because when printing the summary everything else in the body is hidden (css/style.css, part 10) -->
+    <!-- הסיכום להדפסה: ריק ולא מוצג אף פעם במסך. הקוד ממלא אותו לפני ההדפסה.
+         מחוץ לתוכן הראשי, כי בהדפסת הסיכום כל השאר בעמוד מוסתר (קובץ העיצוב, חלק 10) -->
+    <div class="print-summary" id="quiz-print-summary"></div>
 
     <!-- Bootstrap JS (needed for the collapsing menu, the scroll tracking and opening the label explanations) -->
     <!-- הקוד של בוטסטרפ (נדרש לתפריט המתקפל, למעקב הגלילה ולפתיחת ההסברים של המדבקה) -->
@@ -684,6 +699,10 @@
     <!-- Keeping the answers after a refresh (after quizSubmit.js, because it uses its list of questions) -->
     <!-- שמירת התשובות אחרי רענון (אחרי קובץ ההגשה, כי הוא משתמש ברשימת השאלות שלו) -->
     <script src="js/quizStorage.js"></script>
+
+    <!-- The summary for download (PDF through the print window). Last of the quiz files, because it uses all of them -->
+    <!-- הסיכום להורדה (דרך חלון ההדפסה). אחרון מקבצי הבוחן, כי הוא משתמש בכולם -->
+    <script src="js/quizSummary.js"></script>
 
     <!-- The game: first the data (the packages), then the code. It comes after quiz.js because it uses its document builder -->
     <!-- המשחק: קודם הנתונים (החבילות), ואחר כך הקוד. הוא בא אחרי קובץ הבוחן כי הוא משתמש בפונקציה שבונה ממנו מסמך -->

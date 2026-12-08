@@ -40,6 +40,7 @@
       <file href="js/quiz.js"/>
       <file href="js/quizSubmit.js"/>
       <file href="js/quizStorage.js"/>
+      <file href="js/quizSummary.js"/>
       <file href="js/gameData.js"/>
       <file href="js/game.js"/>
       <file href="js/gameReport.js"/>
