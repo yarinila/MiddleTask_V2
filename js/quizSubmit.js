@@ -309,6 +309,10 @@ function submitQuiz() {
     hasSubmitted = true;
     lockQuizForm();
 
+    // Delete the saved answers (quizStorage.js), so a new attempt starts empty
+    // מחיקת התשובות השמורות, כדי שניסיון חדש יתחיל ריק
+    clearSavedAnswers();
+
     const score = calculateScore(lastCheckResults);
 
     // Outside the LMS, or in review / browse mode – nothing is sent, only the score is shown
