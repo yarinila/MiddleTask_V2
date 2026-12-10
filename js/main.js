@@ -1,11 +1,13 @@
-// This file has 3 parts:
+// This file has 4 parts:
 // 1. Close the mobile menu after a link is clicked
 // 2. The label explanations: all open on small screens, closed on large screens
 // 3. The guided walkthrough in the sample warehouse system (section 3)
-// בקובץ הזה 3 חלקים:
+// 4. The shipping label video window (section 1)
+// בקובץ הזה 4 חלקים:
 // 1. סגירת התפריט במובייל אחרי לחיצה על קישור
 // 2. ההסברים של המדבקה: כולם פתוחים במסך קטן, וסגורים במסך גדול
 // 3. הסיור המודרך במערכת המחסן לדוגמה (מקטע 3)
+// 4. חלונית סרטון מדבקת המשלוח (מקטע 1)
 
 
 // =========================================================
@@ -286,3 +288,15 @@ goToGameButton.addEventListener("click", function () {
 // Show the first step when the page loads
 // מציגים את השלב הראשון כשהעמוד נטען
 showGuideStep();
+
+
+// =========================================================
+// 4. The shipping label video window (section 1)
+// 4. חלונית סרטון מדבקת המשלוח (מקטע 1)
+// =========================================================
+
+// When the window closes (Bootstrap event), stop the video, so it does not keep playing in the background
+// כשהחלונית נסגרת (אירוע של בוטסטרפ), עוצרים את הסרטון, כדי שלא ימשיך להתנגן ברקע
+document.getElementById("label-video-modal").addEventListener("hidden.bs.modal", function () {
+    document.getElementById("label-video").pause();
+});

@@ -2172,9 +2172,10 @@ h3 {
     clip-path: var(--tear-shape);
 }
 
-/* The enlarged label window: paper, ink outline, and the label at its full width */
-/* חלונית המדבקה המוגדלת: נייר, קו מתאר בצבע דיו, והמדבקה ברוחב מלא */
-.game-label-modal {
+/* The enlarged label window (and the shipping label video window of section 1): paper, ink outline, and the label at its full width */
+/* חלונית המדבקה המוגדלת (וגם חלונית סרטון מדבקת המשלוח של מקטע 1): נייר, קו מתאר בצבע דיו, והמדבקה ברוחב מלא */
+.game-label-modal,
+.video-modal {
     border: var(--border-main);
     border-radius: var(--radius-card);
     background-color: var(--color-paper);

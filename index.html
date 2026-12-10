@@ -139,6 +139,12 @@
             <!-- הוראה ללחיצה על המספרים, ממש מעל המדבקה -->
             <p class="d-none d-md-block mb-lg-1">תלחצו על המספרים במדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
 
+            <!-- Another way: a button that looks like a link (Bootstrap btn-link) and opens the shipping label video in a window (Bootstrap modal, below).
+                 From a tablet up only, like the instruction above (on a phone the section already shows a video) -->
+            <!-- דרך נוספת: כפתור שנראה כמו קישור (של בוטסטרפ) ופותח את סרטון מדבקת המשלוח בחלונית (חלונית של בוטסטרפ, למטה).
+                 רק מטאבלט ומעלה, כמו ההוראה שמעל (בטלפון המקטע כבר מציג סרטון) -->
+            <p class="d-none d-md-block mb-lg-1">לא בא לכם לחפש? <button type="button" class="btn btn-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#label-video-modal">צפו בסרטון</button> במקום.</p>
+
             <!-- Label diagram: the label + one list of explanations. On large screens the CSS places each explanation next to its field; on small screens the list is under the label -->
             <!-- תרשים המדבקה: המדבקה ורשימת הסברים אחת. במסך גדול העיצוב מציב כל הסבר ליד השדה שלו; במסך קטן הרשימה מופיעה מתחת למדבקה -->
             <!-- From a tablet up only (on a phone the video below comes instead) -->
@@ -222,6 +228,29 @@
                 <source src="assets/videos/shippingLabel_mobile.mp4" type="video/mp4">
                 הדפדפן שלך לא תומך בהצגת סרטונים.
             </video>
+
+            <!-- The shipping label video window (Bootstrap modal, large, centered): opened by "צפו בסרטון" above.
+                 Bootstrap closes it with X, Esc or a click outside, and returns the focus to the button. The video loads only when played (preload="none"),
+                 and the JS stops it when the window closes -->
+            <!-- חלונית סרטון מדבקת המשלוח (חלונית גדולה וממורכזת של בוטסטרפ): נפתחת מ"צפו בסרטון" שמעל.
+                 בוטסטרפ סוגר אותה באיקס, ב-Esc או בלחיצה בחוץ, ומחזיר את הפוקוס לכפתור. הסרטון נטען רק כשמפעילים אותו,
+                 והקוד עוצר אותו כשהחלונית נסגרת -->
+            <div class="modal fade" id="label-video-modal" tabindex="-1" aria-labelledby="label-video-modal-title" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content video-modal">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="label-video-modal-title">סרטון: מדבקת המשלוח</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
+                        </div>
+                        <div class="modal-body">
+                            <video class="guide-video" id="label-video" controls preload="none" poster="assets/images/cover/shipunglable_cover_regular.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                                <source src="assets/videos/shippingLabel_optional.mp4" type="video/mp4">
+                                הדפדפן שלך לא תומך בהצגת סרטונים.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
             </div>
         </section>
 

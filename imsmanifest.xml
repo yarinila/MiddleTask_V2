@@ -49,6 +49,7 @@
       <file href="assets/images/cover/check_cover_mobile.png"/>
       <file href="assets/images/cover/check_cover_regular.png"/>
       <file href="assets/images/cover/shipunglable_cover_mobile.png"/>
+      <file href="assets/images/cover/shipunglable_cover_regular.png"/>
       <file href="assets/images/tzachi/welcome.png"/>
       <file href="assets/images/tzachi/natural.png"/>
       <file href="assets/images/tzachi/happy.png"/>
@@ -56,6 +57,7 @@
       <file href="assets/videos/check_regular.mp4"/>
       <file href="assets/videos/check_mobile.mp4"/>
       <file href="assets/videos/shippingLabel_mobile.mp4"/>
+      <file href="assets/videos/shippingLabel_optional.mp4"/>
       <file href="assets/fonts/Reisinger-Michal-Regular.otf"/>
       <file href="assets/fonts/NotoSansHebrew-Regular.ttf"/>      <file href="assets/fonts/NotoSansHebrew-SemiBold.ttf"/>
       <file href="assets/fonts/CascadiaCode-Regular.ttf"/>
