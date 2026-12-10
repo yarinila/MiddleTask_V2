@@ -133,13 +133,13 @@ let isGuideCompleted = false;
 // הטקסט "שלב 1 מתוך 5"
 const guideStepCounter = document.getElementById("guide-step-counter");
 
-// The frame of the progress bar (tells the screen reader which step we are on)
-// המסגרת של פס ההתקדמות (מודיעה לקורא המסך באיזה שלב אנחנו)
-const guideProgress = document.querySelector(".wms-guide .progress");
+// The progress (the 5 circles together – tells the screen reader which step we are on)
+// ההתקדמות (5 העיגולים יחד – מודיעה לקורא המסך באיזה שלב אנחנו)
+const guideProgress = document.getElementById("guide-progress");
 
-// The filled part of the progress bar (its width grows: 20%, 40%...)
-// החלק הממולא בפס ההתקדמות (הרוחב שלו גדל: 20, 40 אחוז...)
-const guideProgressBar = document.getElementById("guide-progress-bar");
+// The 5 circles, one for each step
+// 5 העיגולים, אחד לכל שלב
+const guideDots = document.querySelectorAll(".guide-dot");
 
 // The title of the explanation bubble
 // הכותרת של בועת ההסבר
@@ -173,8 +173,8 @@ const guidePrevButton = document.getElementById("guide-prev");
 // כפתור "הבא"
 const guideNextButton = document.getElementById("guide-next");
 
-// The "let's go to the game" button (unlocked only after finishing)
-// כפתור "יאללה, למשחק!" (נפתח רק אחרי הסיום)
+// The "let's go to the game" button (shown only after finishing)
+// כפתור "יאללה, למשחק!" (מוצג רק אחרי הסיום)
 const goToGameButton = document.getElementById("go-to-game");
 
 // The message "you passed the theory..." (shown only after finishing)
@@ -191,15 +191,20 @@ function showGuideStep() {
     // הנתונים של השלב הנוכחי (הרשימה מתחילה מ-0, ולכן שלב 1 נמצא במקום 0)
     const stepData = guideSteps[currentStep - 1];
 
-    // Step counter and progress bar (for example: step 2 of 5 = 40%)
-    // מונה השלבים ופס ההתקדמות (לדוגמה: שלב 2 מתוך 5 = 40 אחוז)
+    // Step counter and circles: every circle up to the current step is filled (for example: step 2 = 2 filled circles),
+    // and the current one is also marked
+    // מונה השלבים והעיגולים: כל עיגול עד השלב הנוכחי ממולא (לדוגמה: שלב 2 = 2 עיגולים ממולאים),
+    // והעיגול הנוכחי גם מסומן
     guideStepCounter.textContent = "שלב " + currentStep + " מתוך " + guideSteps.length;
-    guideProgressBar.style.width = (currentStep / guideSteps.length * 100) + "%";
+    guideDots.forEach(function (dot, dotIndex) {
+        dot.classList.toggle("is-done", dotIndex < currentStep);
+        dot.classList.toggle("is-current", dotIndex === currentStep - 1);
+    });
     guideProgress.setAttribute("aria-valuenow", currentStep);
 
-    // Explanation bubble: title and text of the step
-    // בועת ההסבר: הכותרת והטקסט של השלב
-    guideBubbleTitle.textContent = stepData.title;
+    // Explanation bubble: the step number and title (for example "שלב 1: איתור ההזמנה"), and the text of the step
+    // בועת ההסבר: מספר השלב והכותרת שלו, והטקסט של השלב
+    guideBubbleTitle.textContent = "שלב " + currentStep + ": " + stepData.title;
     guideBubbleText.textContent = stepData.text;
 
     // Highlight only the area of the current step (the CSS decides how the highlight looks)
@@ -234,27 +239,24 @@ function showGuideStep() {
     // הסיכום והודעת האישור מופיעים רק בשלב 5
     wmsConfirmation.hidden = currentStep < guideSteps.length;
 
-    // Lock "previous" on the first step and "next" on the last step
-    // נועלים את "הקודם" בשלב הראשון ואת "הבא" בשלב האחרון
+    // Lock "previous" on the first step
+    // נועלים את "הקודם" בשלב הראשון
     guidePrevButton.disabled = currentStep === 1;
-    guideNextButton.disabled = currentStep === guideSteps.length;
 
-    // Reaching the last step completes the guide (it stays completed even when going back)
-    // הגעה לשלב האחרון משלימה את המדריך (הוא נשאר מושלם גם כשחוזרים אחורה)
-    if (currentStep === guideSteps.length) {
-        isGuideCompleted = true;
-    }
-
-    // Only when the guide is completed: really unlock the game button and show the message
-    // רק כשהמדריך הושלם: פותחים באמת את הכפתור למשחק ומציגים את ההודעה
-    if (isGuideCompleted) {
-        goToGameButton.disabled = false;
-        guideFinishMessage.hidden = false;
-    }
+    // On the last step the game button and the finish message come instead of "next", in the same row (no scrolling).
+    // Going back to an earlier step brings "next" back
+    // בשלב האחרון הכפתור למשחק והודעת הסיום באים במקום "הבא", באותה שורה (בלי גלילה).
+    // חזרה לשלב קודם מחזירה את "הבא"
+    const isLastStep = currentStep === guideSteps.length;
+    guideNextButton.hidden = isLastStep;
+    goToGameButton.hidden = !isLastStep;
+    guideFinishMessage.hidden = !isLastStep;
 }
 
-// "Next": move one step forward. On the last step, move the keyboard focus to the game button (because "next" gets locked)
-// "הבא": מתקדמים שלב אחד. בשלב האחרון מעבירים את הפוקוס של המקלדת לכפתור המשחק (כי "הבא" ננעל)
+// "Next": move one step forward. On the last step, move the keyboard focus to the game button (because "next" is hidden).
+// The game button is in the same place, already on screen, so nothing scrolls
+// "הבא": מתקדמים שלב אחד. בשלב האחרון מעבירים את הפוקוס של המקלדת לכפתור המשחק (כי "הבא" מוסתר).
+// הכפתור למשחק באותו מקום, כבר במסך, ולכן שום דבר לא נגלל
 guideNextButton.addEventListener("click", function () {
     currentStep = currentStep + 1;
     showGuideStep();

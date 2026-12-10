@@ -137,17 +137,18 @@ const gameMessages = {
     { name: "bottom",    title: "תחתית" }
   ],
 
-  // The text for a damaged side (heard by screen readers), and the button that enlarges the label
-  // הטקסט לצד פגום (נשמע בקורא מסך), והכפתור שמגדיל את המדבקה
+  // The text for a damaged side (heard by screen readers)
+  // הטקסט לצד פגום (נשמע בקורא מסך)
   damageText: "קרע בקרטון",
-  zoomButton: "הגדלת המדבקה",
 
-  // The problem types (value = the code used in "problems"). Kept for the report stage, where the learner chooses the problem type
-  // סוגי הבעיות (הערך = הקוד שמשמש ברשימת הבעיות). נשמרים לשלב הדיווח, שבו הלומדת בוחרת את סוג הבעיה
+  // The problem types (value = the code used in "problems"), with the names of the checklist in section 2.
+  // Used in the report stage, where the learner marks the exception type
+  // סוגי הבעיות (הערך = הקוד שמשמש ברשימת הבעיות), עם השמות של הצ'קליסט במקטע 2.
+  // משמשים בשלב הדיווח, שבו הלומדת מסמנת את סוג החריגה
   problemOptions: [
-    { value: "quantity", text: "כמות לא תואמת להזמנה" },
-    { value: "sku",      text: "מק\"ט שגוי" },
-    { value: "damage",   text: "פגם או נזק באריזה" }
+    { value: "damage",   text: "אריזה" },
+    { value: "quantity", text: "כמות" },
+    { value: "sku",      text: "סוג ודגם" }
   ],
 
   // Feedback texts that are the same for all packages
@@ -156,13 +157,16 @@ const gameMessages = {
   actuallyOk:       "רגע, החבילה הזו בעצם תקינה.",
   allPackagesDone:  "סיימתם לבדוק את כל החבילות!",
 
-  // Tzachi's welcome line (also after "play again")
-  // משפט הפתיחה של צחי (גם אחרי "משחק חוזר")
-  welcome: "ברוכים הבאים למשמרת! הקרטונים לא יבדקו את עצמם.",
+  // Tzachi's welcome lines (also after "play again"). "\n" = a new line in the bubble
+  // משפטי הפתיחה של צחי (גם אחרי "משחק חוזר"). הסימן של שורה חדשה = מעבר שורה בבועה
+  welcome: "ברוכים הבאים למשמרת! הקרטונים לא יבדקו את עצמם.\nהשוו להזמנת הרכש, בדקו את הקרטון ובחרו את הערמה המתאימה.",
 
-  // Opening the carton: the text of the side name after opening ("{contents}" = the contents of the package)
-  // פתיחת הקרטון: הטקסט של שם הצד אחרי הפתיחה (במקום "{contents}" תופיע התכולה של החבילה)
-  openedSide: "מכסה – פתוח. בפנים: {contents}",
+  // Opening the carton: the side name after opening, short on the screen (the contents are on the slip inside the box),
+  // and what screen readers also hear after it ("{contents}" = the contents of the package)
+  // פתיחת הקרטון: שם הצד אחרי הפתיחה, קצר על המסך (התכולה כתובה על הפתק שבתוך הקופסה),
+  // ומה שקורא המסך שומע גם אחריו (במקום הסימן של התכולה תופיע התכולה של החבילה)
+  openedSide: "מכסה – פתוח",
+  openedContents: ". בפנים: {contents}",
 
   // The text of the sound button, when the sound is on and when it is off
   // הטקסט של כפתור הצליל, כשהצליל פועל וכשהוא כבוי
@@ -196,24 +200,38 @@ const reportMessages = {
   // האפשרות "אין חריגה", מוצגת לפני סוגי הבעיות
   noProblemOption: { value: "none", text: "אין חריגה" },
 
-  // The guide of the first report: one bubble for each field, in this order (field = the id of the field in the HTML)
-  // ההדרכה של הדיווח הראשון: בועה אחת לכל שדה, לפי הסדר הזה (השדה = המזהה של השדה בקובץ העמוד)
+  // The guide of the first report: 5 steps like the sample in section 3. Each step has its fields (the ids in the HTML):
+  // the bubble is on the first one, all of them are highlighted, and the guide moves on when all of them are filled
+  // ההדרכה של הדיווח הראשון: 5 שלבים כמו בדוגמה במקטע 3. לכל שלב יש את השדות שלו (המזהים בקובץ העמוד):
+  // הבועה על הראשון, כולם מודגשים, וההדרכה ממשיכה כשכולם מלאים
   guideSteps: [
-    { field: "report-order",    text: "שלב 1: מצאו את מספר ההזמנה במדבקת המשלוח, ובחרו אותו כאן." },
-    { field: "report-sku",      text: "שלב 2: בחרו את המק\"ט שמופיע במדבקה – מה שהגיע בפועל." },
-    { field: "report-quantity", text: "שלב 3: הקלידו את הכמות שהגיעה, כמו שכתוב במדבקה." },
-    { field: "report-problems", text: "שלב 4: השוו את המדבקה להזמנה שבטבלה וסמנו את סוג החריגה. אם הכול תואם – \"אין חריגה\"." },
-    { field: "report-submit",   text: "שלב 5: הכול מוכן? לחצו על \"אישור דיווח\"." }
+    { fields: ["report-order"],
+      text: "שלב 1: הקלידו את מספר ההזמנה מהמדבקה ולחצו על \"חיפוש\"." },
+    { fields: ["report-sku", "report-item-description"],
+      text: "שלב 2: הקלידו את המק\"ט והתיאור של מה שהגיע בפועל, כמו שכתוב במדבקה." },
+    { fields: ["report-quantity"],
+      text: "שלב 3: כמה הגיעו? הקלידו את הכמות מהמדבקה ב\"התקבל\"." },
+    { fields: ["report-problems", "report-exception-description"],
+      text: "שלב 4: השוו להזמנה וסמנו את סוג החריגה, ובתיאור כתבו מה קרה. הכול תואם? \"אין חריגה\"." },
+    { fields: ["report-submit"],
+      text: "שלב 5: הכול מוכן? לחצו על \"אישור דיווח\"." }
   ],
 
   // The field names, for the "missing" message
   // שמות השדות, בשביל הודעת "חסר"
   fieldNames: {
-    "report-order":    "מספר הזמנה",
-    "report-sku":      "מק\"ט",
-    "report-quantity": "כמות",
-    "report-problems": "סוג חריגה"
+    "report-order":                 "מספר הזמנה",
+    "report-sku":                   "מק\"ט",
+    "report-item-description":      "תיאור",
+    "report-quantity":              "כמות שהתקבלה",
+    "report-problems":              "סוג חריגה",
+    "report-exception-description": "תיאור החריגה"
   },
+
+  // The search button: no order number was typed, or there is no open order with this number
+  // כפתור החיפוש: לא הוקלד מספר הזמנה, או שאין הזמנה פתוחה עם המספר הזה
+  searchEmpty:      "הקלידו מספר הזמנה ואז לחצו על \"חיפוש\".",
+  orderNotFound:    "אין הזמנה פתוחה עם המספר הזה. בדקו את \"מס' הזמנה\" במדבקה.",
 
   // Feedback texts of the report ("{fields}" = the names of the missing fields)
   // טקסטי המשוב של הדיווח (במקום "{fields}" יופיעו שמות השדות החסרים)
@@ -221,10 +239,10 @@ const reportMessages = {
   invalidQuantity:  "הכמות צריכה להיות מספר שלם, 0 או יותר.",
   noneWithProblem:  "אי אפשר לסמן \"אין חריגה\" יחד עם חריגה. בחרו אחד מהשניים.",
   wrongOrder:       "מספר ההזמנה לא שייך למשלוח הזה. חפשו את \"מס' הזמנה\" במדבקת המשלוח.",
-  wrongSku:         "המק\"ט שבחרתם לא תואם למה שהגיע. העתיקו אותו מהמדבקה, תו אחרי תו.",
+  wrongSku:         "המק\"ט שהקלדתם לא תואם למה שהגיע. העתיקו אותו מהמדבקה, תו אחרי תו.",
   wrongQuantity:    "הכמות לא תואמת למה שהגיע בפועל. כמה כתוב במדבקה?",
   partialProblems:  "כיוון נכון, אבל סוג החריגה לא מלא. השוו שוב את המדבקה להזמנה.",
-  wrongProblems:    "סוג החריגה לא מדויק. השוו את המדבקה להזמנה שבטבלה: כמות, מק\"ט ואריזה.",
+  wrongProblems:    "סוג החריגה לא מדויק. השוו את המדבקה להזמנה: אריזה, כמות, סוג ודגם.",
   reportDone:       "הדיווח נקלט במערכת. יפה!",
   allReportsDone:   "כל הדיווחים נקלטו. המשמרת כמעט נגמרה..."
 };

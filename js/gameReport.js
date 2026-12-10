@@ -1,67 +1,75 @@
 // The game (section 4), stage 2 – reporting the sorted packages in the warehouse system (a WMS simulation), and the end screen.
 // It uses the results that game.js saved (gameSortedPackages, gameMistakes, gameFirstTryProblems) and Tzachi (tzachiSays),
 // the texts from gameData.js (reportMessages), and buildOptions from quiz.js.
-// Part 1: building the lists and the orders table. Part 2: showing the current report. Part 3: the guide of the first report
+// Part 1: the fields, the search button and the orders table. Part 2: showing the current report. Part 3: the guide of the first report
 // and the hint button. Part 4: checking the report. Part 5: the end screen and "play again".
 // המשחק (מקטע 4), שלב 2 – דיווח על החבילות שמוינו במערכת המחסן (הדמיה), ומסך הסיום.
 // הוא משתמש בתוצאות שקובץ המשחק שמר ובצחי, בטקסטים מקובץ נתוני המשחק, ובבונה האפשרויות מקובץ הבוחן.
-// חלק 1: בניית הרשימות וטבלת ההזמנות. חלק 2: הצגת הדיווח הנוכחי. חלק 3: ההדרכה של הדיווח הראשון
+// חלק 1: השדות, כפתור החיפוש וטבלת ההזמנות. חלק 2: הצגת הדיווח הנוכחי. חלק 3: ההדרכה של הדיווח הראשון
 // וכפתור הרמז. חלק 4: בדיקת הדיווח. חלק 5: מסך הסיום ו"משחק חוזר".
 
 
 // =========================================================
-// 1. Building the lists and the orders table
-// 1. בניית הרשימות וטבלת ההזמנות
+// 1. The fields, the search button and the orders table
+// 1. השדות, כפתור החיפוש וטבלת ההזמנות
 // =========================================================
 
 // The places in the HTML that this file uses
 // המקומות בקובץ העמוד שהקובץ הזה משתמש בהם
 const reportStage = document.getElementById("game-report-stage");
 const reportForm = document.getElementById("report-form");
-const reportOrderSelect = document.getElementById("report-order");
-const reportSkuSelect = document.getElementById("report-sku");
+const reportOrderInput = document.getElementById("report-order");
+const reportOrderedCell = document.getElementById("report-ordered");
+const reportSkuInput = document.getElementById("report-sku");
+const reportItemDescriptionInput = document.getElementById("report-item-description");
 const reportQuantityInput = document.getElementById("report-quantity");
-const reportProblemsFieldset = document.getElementById("report-problems");
-const reportSubmitButton = document.getElementById("report-submit");
+const reportProblemsGroup = document.getElementById("report-problems");
+const reportExceptionDescriptionInput = document.getElementById("report-exception-description");
 const reportHintButton = document.getElementById("report-hint");
 const reportOrdersTable = document.getElementById("report-orders");
 
-// The 4 report fields, in the order of the form
-// 4 שדות הדיווח, לפי הסדר בטופס
-const reportFields = [reportOrderSelect, reportSkuSelect, reportQuantityInput, reportProblemsFieldset];
+// The 6 report fields, in the order of the screen
+// 6 שדות הדיווח, לפי הסדר במסך
+const reportFields = [reportOrderInput, reportSkuInput, reportItemDescriptionInput, reportQuantityInput,
+    reportProblemsGroup, reportExceptionDescriptionInput];
 
-// The options of a list: an empty first option ("choose…"), and then one option for each value
-// האפשרויות של רשימה: אפשרות ראשונה ריקה ("בחרו…"), ואחריה אפשרות לכל ערך
-function buildSelectOptions(placeholder, values) {
-    let options = `<option value="">${placeholder}</option>`;
-    values.forEach(function (value) {
-        options += `<option value="${value}" lang="en">${value}</option>`;
-    });
-    return options;
-}
-
-// The order numbers of all the packages, and all the item codes (from the orders and from the labels – without repeats), sorted
-// מספרי ההזמנה של כל החבילות, וכל המק"טים (מההזמנות ומהמדבקות – בלי כפילויות), ממוינים
-const reportOrderNumbers = gamePackages.map(function (gamePackage) {
-    return gamePackage.order.number;
-}).sort();
-
-const reportSkus = [];
-gamePackages.forEach(function (gamePackage) {
-    [gamePackage.order.sku, gamePackage.label.sku].forEach(function (sku) {
-        if (!reportSkus.includes(sku)) {
-            reportSkus.push(sku);
-        }
-    });
-});
-reportSkus.sort();
-
-// Build the two lists and the problem check boxes once ("no problem" first, then the problem types)
-// בונים פעם אחת את שתי הרשימות ואת תיבות הסימון של החריגות ("אין חריגה" קודם, ואז סוגי הבעיות)
-reportOrderSelect.innerHTML = buildSelectOptions("בחרו הזמנה…", reportOrderNumbers);
-reportSkuSelect.innerHTML = buildSelectOptions("בחרו מק\"ט…", reportSkus);
+// Build the problem check boxes once ("no problem" first, then the problem types)
+// בונים פעם אחת את תיבות הסימון של החריגות ("אין חריגה" קודם, ואז סוגי הבעיות)
 document.getElementById("report-problem-options").innerHTML = buildOptions(
     "report-problem", "checkbox", [reportMessages.noProblemOption].concat(gameMessages.problemOptions));
+
+// A typed code (order number or item code) without spaces at the sides and in capital letters, so "po-2026-2001 " = "PO-2026-2001"
+// קוד שהוקלד (מספר הזמנה או מק"ט) בלי רווחים בצדדים ובאותיות גדולות, כך שאותיות קטנות ורווחים לא משנים
+function normalizeCode(text) {
+    return text.trim().toUpperCase();
+}
+
+// "Search": find the open order with the typed number, and show its ordered quantity in the table (or explain why not)
+// "חיפוש": מוצאים את ההזמנה הפתוחה עם המספר שהוקלד, ומציגים בטבלה את הכמות שהוזמנה (או מסבירים למה לא)
+function searchOrder() {
+    const orderNumber = normalizeCode(reportOrderInput.value);
+    const foundPackage = gamePackages.find(function (gamePackage) {
+        return gamePackage.order.number === orderNumber;
+    });
+
+    reportOrderedCell.textContent = foundPackage === undefined ? "—" : foundPackage.order.quantity;
+    if (orderNumber === "") {
+        tzachiSays("missing", reportMessages.searchEmpty);
+    } else if (foundPackage === undefined) {
+        tzachiSays("invalid", reportMessages.orderNotFound);
+    }
+}
+
+document.getElementById("report-search").addEventListener("click", searchOrder);
+
+// Enter in the order number field searches (and does not send the whole report)
+// אנטר בשדה מספר ההזמנה מחפש (ולא שולח את כל הדיווח)
+reportOrderInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        searchOrder();
+    }
+});
 
 // The order numbers that were already reported
 // מספרי ההזמנה שכבר דווחו
@@ -105,11 +113,13 @@ function showReport() {
     document.getElementById("game-counter").textContent = reportMessages.counter
         .replace("{current}", currentReportIndex + 1)
         .replace("{total}", gameSortedPackages.length);
+    showGameProgress(currentReportIndex + 1, gameSortedPackages.length);
     document.getElementById("report-sorted-tag").textContent = reportMessages.sortedTo
         .replace("{pile}", reportMessages.pileNames[pileName]);
     document.getElementById("report-package").innerHTML = buildPackageLabel(gamePackage.label);
 
     reportForm.reset();
+    reportOrderedCell.textContent = "—";
     clearInvalidFields();
     buildOrdersTable();
 
@@ -153,9 +163,9 @@ function hideGameGuideStep() {
     });
 }
 
-// Show the current step: highlight its field, show a bubble on it (Bootstrap popover), and Tzachi says the same text
+// Show the current step: highlight its fields, show a bubble on the first one (Bootstrap popover), and Tzachi says the same text
 // (so screen readers hear it too)
-// הצגת השלב הנוכחי: מדגישים את השדה שלו, מציגים עליו בועה (חלונית קופצת של בוטסטרפ), וצחי אומר את אותו טקסט
+// הצגת השלב הנוכחי: מדגישים את השדות שלו, מציגים בועה על הראשון (חלונית קופצת של בוטסטרפ), וצחי אומר את אותו טקסט
 // (כדי שגם קורא המסך ישמע אותו)
 function showGameGuideStep() {
     hideGameGuideStep();
@@ -163,9 +173,10 @@ function showGameGuideStep() {
     if (step === undefined) {
         return;
     }
-    const field = document.getElementById(step.field);
-    field.classList.add("is-guided");
-    guidePopover = new bootstrap.Popover(field, {
+    step.fields.forEach(function (fieldId) {
+        document.getElementById(fieldId).classList.add("is-guided");
+    });
+    guidePopover = new bootstrap.Popover(document.getElementById(step.fields[0]), {
         content: step.text,
         placement: "top",
         trigger: "manual",
@@ -175,14 +186,20 @@ function showGameGuideStep() {
     tzachiSays(null, step.text);
 }
 
-// When the field of the current step changes, the guide moves to the next step
-// כשהשדה של השלב הנוכחי משתנה, ההדרכה עוברת לשלב הבא
-reportForm.addEventListener("change", function (event) {
+// When a field changes and all the fields of the current step are filled, the guide moves to the next step
+// כששדה משתנה וכל השדות של השלב הנוכחי מלאים, ההדרכה עוברת לשלב הבא
+reportForm.addEventListener("change", function () {
     if (!isGuideOn) {
         return;
     }
     const step = reportMessages.guideSteps[guideStepIndex];
-    if (step !== undefined && document.getElementById(step.field).contains(event.target)) {
+    const missingIds = getMissingFields().map(function (field) {
+        return field.id;
+    });
+    const isStepFilled = step !== undefined && step.fields.every(function (fieldId) {
+        return !missingIds.includes(fieldId);
+    });
+    if (isStepFilled && !step.fields.includes("report-submit")) {
         guideStepIndex = guideStepIndex + 1;
         showGameGuideStep();
     }
@@ -194,7 +211,7 @@ reportHintButton.addEventListener("click", function () {
     const check = checkReportFields();
     const fieldId = check.fields.length > 0 ? check.fields[0].id : "report-submit";
     const step = reportMessages.guideSteps.find(function (guideStep) {
-        return guideStep.field === fieldId;
+        return guideStep.fields.includes(fieldId);
     });
     tzachiSays(null, step.text);
 });
@@ -215,6 +232,24 @@ function getCheckedProblems() {
     return checkedProblems;
 }
 
+// The fields that are still empty. The exception description is needed only when a problem is marked (not "no problem")
+// השדות שעדיין ריקים. תיאור החריגה נדרש רק כשמסומנת חריגה (לא "אין חריגה")
+function getMissingFields() {
+    const checkedProblems = getCheckedProblems();
+    const hasProblem = checkedProblems.some(function (code) {
+        return code !== "none";
+    });
+    return reportFields.filter(function (field) {
+        if (field === reportProblemsGroup) {
+            return checkedProblems.length === 0;
+        }
+        if (field === reportExceptionDescriptionInput) {
+            return hasProblem && field.value.trim() === "";
+        }
+        return field.value.trim() === "";
+    });
+}
+
 // Check the report without changing anything on the screen. Returns the result: status, the fields with a problem, and the message.
 // The order of the checks: missing fields, invalid values, and then wrong answers (field by field)
 // בדיקת הדיווח בלי לשנות כלום במסך. מחזירה את התוצאה: סטטוס, השדות עם הבעיה, וההודעה.
@@ -226,12 +261,7 @@ function checkReportFields() {
 
     // 1. Missing fields
     // 1. שדות חסרים
-    const missingFields = reportFields.filter(function (field) {
-        if (field === reportProblemsFieldset) {
-            return checkedProblems.length === 0;
-        }
-        return field.value === "";
-    });
+    const missingFields = getMissingFields();
     if (missingFields.length > 0) {
         const names = missingFields.map(function (field) {
             return reportMessages.fieldNames[field.id];
@@ -246,16 +276,16 @@ function checkReportFields() {
         return { status: "invalid", fields: [reportQuantityInput], message: reportMessages.invalidQuantity };
     }
     if (checkedProblems.includes("none") && checkedProblems.length > 1) {
-        return { status: "invalid", fields: [reportProblemsFieldset], message: reportMessages.noneWithProblem };
+        return { status: "invalid", fields: [reportProblemsGroup], message: reportMessages.noneWithProblem };
     }
 
-    // 3. Wrong answers: compared with the label of the package (what really arrived)
-    // 3. תשובות שגויות: משווים למדבקה של החבילה (מה שהגיע בפועל)
-    if (reportOrderSelect.value !== label.orderNumber) {
-        return { status: "wrong", fields: [reportOrderSelect], message: reportMessages.wrongOrder };
+    // 3. Wrong answers: compared with the label of the package (what really arrived). The descriptions are free text, so any text is OK
+    // 3. תשובות שגויות: משווים למדבקה של החבילה (מה שהגיע בפועל). התיאורים הם טקסט חופשי, ולכן כל טקסט מתקבל
+    if (normalizeCode(reportOrderInput.value) !== label.orderNumber) {
+        return { status: "wrong", fields: [reportOrderInput], message: reportMessages.wrongOrder };
     }
-    if (reportSkuSelect.value !== label.sku) {
-        return { status: "wrong", fields: [reportSkuSelect], message: reportMessages.wrongSku };
+    if (normalizeCode(reportSkuInput.value) !== label.sku) {
+        return { status: "wrong", fields: [reportSkuInput], message: reportMessages.wrongSku };
     }
     if (quantity !== parseInt(label.quantity)) {
         return { status: "wrong", fields: [reportQuantityInput], message: reportMessages.wrongQuantity };
@@ -274,9 +304,9 @@ function checkReportFields() {
         return { status: "correct", fields: [], message: reportMessages.reportDone };
     }
     if (rightChecked > 0 && rightChecked === checkedProblems.length) {
-        return { status: "partial", fields: [reportProblemsFieldset], message: reportMessages.partialProblems };
+        return { status: "partial", fields: [reportProblemsGroup], message: reportMessages.partialProblems };
     }
-    return { status: "wrong", fields: [reportProblemsFieldset], message: reportMessages.wrongProblems };
+    return { status: "wrong", fields: [reportProblemsGroup], message: reportMessages.wrongProblems };
 }
 
 // Remove the red marks from all the fields
@@ -312,7 +342,7 @@ reportForm.addEventListener("submit", function (event) {
     // A group of check boxes cannot get the focus – its first box gets it
     // קבוצה של תיבות סימון לא יכולה לקבל פוקוס – התיבה הראשונה שלה מקבלת אותו
     const firstField = check.fields[0];
-    const focusTarget = firstField === reportProblemsFieldset ? firstField.querySelector("input") : firstField;
+    const focusTarget = firstField === reportProblemsGroup ? firstField.querySelector("input") : firstField;
     focusTarget.focus();
 });
 
@@ -333,7 +363,7 @@ function reportAccepted() {
     if (currentReportIndex < gameSortedPackages.length) {
         tzachiSays("correct", reportMessages.reportDone);
         showReport();
-        reportOrderSelect.focus();
+        reportOrderInput.focus();
     } else {
         tzachiSays("correct", reportMessages.allReportsDone);
         showEndScreen();
@@ -353,6 +383,7 @@ const gameEndCard = document.getElementById("game-end");
 function showEndScreen() {
     reportStage.hidden = true;
     document.getElementById("game-counter").textContent = "";
+    showGameProgress(0, 0);
 
     document.getElementById("stat-packages").textContent = gamePackages.length;
     document.getElementById("stat-problems").textContent = gameFirstTryProblems;

@@ -71,20 +71,22 @@ function buildPurchaseOrder(order) {
 
 // The printed details on the sides of the carton (decorative, hidden from screen readers):
 // right side = packing tape and a barcode sticker; back = "this side up" arrows; left side = a hand hole and packing tape;
-// top = the box cutter and the slit it cuts, and the inside of the box (shown only when the carton is opened)
+// top = the box cutter and the slit it cuts, and the inside of the box with a contents slip – the real contents of the package
+// (shown only when the carton is opened; screen readers hear the contents in the side name)
 // הפרטים המודפסים על צדי הקרטון (קישוט, מוסתר מקורא המסך):
 // צד ימין = סרט הדבקה ומדבקת ברקוד; גב = חצים "הצד הזה למעלה"; צד שמאל = חור אחיזה וסרט הדבקה;
-// מכסה = סכין החיתוך והחריץ שהוא חותך, והפנים של הקופסה (מוצגים רק כשפותחים את הקרטון)
+// מכסה = סכין החיתוך והחריץ שהוא חותך, והפנים של הקופסה עם פתק תכולה – התכולה האמיתית של החבילה
+// (מוצגים רק כשפותחים את הקרטון; קורא המסך משמיע את התכולה בשם הצד)
 function buildCartonDecor(gamePackage, sideName) {
     if (sideName === "top") {
         return `
             <div class="game-carton-slit"></div>
             <div class="game-carton-cutter"></div>
             <div class="game-carton-inside">
-                <div class="game-carton-product"></div>
-                <div class="game-carton-product"></div>
-                <div class="game-carton-product"></div>
-                <div class="game-carton-product"></div>
+                <div class="game-carton-slip">
+                    <p class="game-carton-slip-title">תכולה</p>
+                    <p class="game-carton-slip-text">${gamePackage.contents}</p>
+                </div>
             </div>`;
     }
     if (sideName === "side") {
@@ -109,9 +111,9 @@ function buildCartonDecor(gamePackage, sideName) {
     return "";
 }
 
-// One side of the carton: the front has the small label and the zoom button; the other sides have printed details;
+// One side of the carton: the front has the small label; the other sides have printed details;
 // a damaged side also has a tear. data-side tells the CSS where to place this side on the 3D box
-// צד אחד של הקרטון: בחזית יש את המדבקה הקטנה ואת כפתור ההגדלה; בשאר הצדדים יש פרטים מודפסים;
+// צד אחד של הקרטון: בחזית יש את המדבקה הקטנה; בשאר הצדדים יש פרטים מודפסים;
 // בצד פגום יש גם קרע. המאפיין אומר לעיצוב איפה למקם את הצד הזה בקופסה התלת־ממדית
 function buildCartonSide(gamePackage, side) {
     let sideContent = "";
@@ -120,13 +122,7 @@ function buildCartonSide(gamePackage, side) {
         sideContent = `
             <div class="game-carton-label">
                 ${buildPackageLabel(gamePackage.label)}
-            </div>
-            <button type="button" class="btn guide-nav-button game-zoom-button" aria-label="${gameMessages.zoomButton}" title="${gameMessages.zoomButton}">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle cx="10" cy="10" r="6.5"></circle>
-                    <path d="M15 15 L21 21 M10 7 V13 M7 10 H13"></path>
-                </svg>
-            </button>`;
+            </div>`;
     } else {
         sideContent = `<div class="game-carton-decor" aria-hidden="true">${buildCartonDecor(gamePackage, side.name)}</div>`;
     }
@@ -169,6 +165,26 @@ const gameStation = document.getElementById("game-station");
 const gameCartonPlace = document.getElementById("game-carton");
 const gameOrderPlace = document.getElementById("game-order");
 const gameSideName = document.getElementById("game-side-name");
+const gameProgress = document.getElementById("game-progress");
+
+// The progress circles next to the counter (the same design as the guided walkthrough): one circle for each package or report.
+// The circles up to the current one are full, and the current one is bigger. total = 0 removes the circles (the end screen).
+// gameReport.js calls it too, for the reports
+// עיגולי ההתקדמות ליד המונה (אותו עיצוב כמו בסיור המודרך): עיגול לכל חבילה או דיווח.
+// העיגולים עד הנוכחי מלאים, והנוכחי גדול יותר. סך הכול 0 מוחק את העיגולים (מסך הסיום).
+// גם קובץ הדיווח קורא לה, בשביל הדיווחים
+function showGameProgress(current, total) {
+    let dots = "";
+    for (let dotNumber = 1; dotNumber <= total; dotNumber++) {
+        const doneClass = dotNumber <= current ? " is-done" : "";
+        const currentClass = dotNumber === current ? " is-current" : "";
+        dots = dots + `<span class="guide-dot${doneClass}${currentClass}"></span>`;
+    }
+    gameProgress.innerHTML = dots;
+    gameProgress.hidden = total === 0;
+    gameProgress.setAttribute("aria-valuenow", current);
+    gameProgress.setAttribute("aria-valuemax", total);
+}
 
 // How long a carton move takes (arriving, flying to a pile, shaking) – the same as --duration-slow in the CSS
 // כמה זמן לוקחת תנועה של קרטון (הגעה, תעופה לערמה, רעידה) – אותו זמן כמו משתנה המהירות האיטית בעיצוב
@@ -183,10 +199,8 @@ let isCartonBusy = false;
 let isCartonOpen = false;
 let hadMistakeOnPackage = false;
 
-// The "what is inside" note on the desk, and the open button
-// פתק "מה יש בפנים" על השולחן, וכפתור הפתיחה
-const gameContentsNote = document.getElementById("game-contents");
-const gameContentsText = document.getElementById("game-contents-text");
+// The open button
+// כפתור הפתיחה
 const gameOpenButton = document.getElementById("game-open-button");
 
 // The carton that is shown now, and its 3D box (they are built again for every package)
@@ -211,6 +225,7 @@ function showPackage() {
     gameCounter.textContent = gameMessages.counter
         .replace("{current}", currentPackageIndex + 1)
         .replace("{total}", gamePackages.length);
+    showGameProgress(currentPackageIndex + 1, gamePackages.length);
 
     gameCartonPlace.innerHTML = buildCarton(gamePackage);
     gameOrderPlace.innerHTML = buildPurchaseOrder(gamePackage.order);
@@ -219,7 +234,6 @@ function showPackage() {
     // קרטון חדש סגור, ועוד אין לו טעויות
     isCartonOpen = false;
     hadMistakeOnPackage = false;
-    gameContentsNote.hidden = true;
     gameOpenButton.disabled = false;
 
     turnX = 0;
@@ -291,13 +305,16 @@ function showFacingSideName() {
     let sideText = side.title;
 
     if (side.name === "top" && isCartonOpen) {
-        // An open top: tell what is inside
-        // מכסה פתוח: אומרים מה יש בפנים
-        sideText = gameMessages.openedSide.replace("{contents}", gamePackage.contents);
+        // An open top: a short name on the screen (the contents are on the slip inside the box),
+        // and what is inside only for screen readers (Bootstrap visually-hidden)
+        // מכסה פתוח: שם קצר על המסך (התכולה כתובה על הפתק שבתוך הקופסה),
+        // ומה יש בפנים רק בשביל קורא המסך (מחלקה של בוטסטרפ שמסתירה מהעין)
+        const contentsText = gameMessages.openedContents.replace("{contents}", gamePackage.contents);
+        sideText = gameMessages.openedSide + `<span class="visually-hidden">${contentsText}</span>`;
     } else if (gamePackage.damagedSide === side.name) {
         sideText = sideText + " – " + gameMessages.damageText;
     }
-    gameSideName.textContent = sideText;
+    gameSideName.innerHTML = sideText;
 }
 
 // After turning: the box settles on the nearest side (whole quarters of a turn), and its name is shown
@@ -337,13 +354,11 @@ let dragStartTurnX = 0;
 let dragStartTurnY = 0;
 let pressedOnLabel = false;
 
-// Grab: start dragging (the carton "catches" the pointer, so it keeps getting the moves even outside it).
-// A press on the zoom button is not a drag – the button works by itself
-// תפיסה: מתחילים לגרור (הקרטון "תופס" את המצביע, כדי לקבל את התנועות גם מחוץ לו).
-// לחיצה על כפתור ההגדלה היא לא גרירה – הכפתור עובד לבד
+// Grab: start dragging (the carton "catches" the pointer, so it keeps getting the moves even outside it)
+// תפיסה: מתחילים לגרור (הקרטון "תופס" את המצביע, כדי לקבל את התנועות גם מחוץ לו)
 gameCartonPlace.addEventListener("pointerdown", function (event) {
     const carton = event.target.closest(".game-carton");
-    if (carton === null || isCartonBusy || event.target.closest(".game-zoom-button") !== null) {
+    if (carton === null || isCartonBusy) {
         return;
     }
     isDragging = true;
@@ -418,13 +433,9 @@ function openLabelZoom() {
     gameLabelModal.show();
 }
 
-// The zoom button on the carton (keyboard, or a click on the button itself)
-// כפתור ההגדלה שעל הקרטון (מקלדת, או לחיצה על הכפתור עצמו)
-gameCartonPlace.addEventListener("click", function (event) {
-    if (event.target.closest(".game-zoom-button") !== null) {
-        openLabelZoom();
-    }
-});
+// The "enlarge label" button in the button bar under the station (also for keyboard users)
+// כפתור "הגדלת מדבקה" בפס הכפתורים שמתחת לעמדה (גם למשתמשי מקלדת)
+document.getElementById("game-zoom-label-button").addEventListener("click", openLabelZoom);
 
 
 // =========================================================
@@ -442,7 +453,6 @@ function openCarton() {
         return;
     }
     isCartonBusy = true;
-    const gamePackage = gamePackages[currentPackageIndex];
 
     // 1. Turn the box so its top faces the learner
     // 1. מסובבים את הקופסה כך שהמכסה מול הלומדת
@@ -457,16 +467,14 @@ function openCarton() {
         playSound("cut");
     }, TURN_TIME);
 
-    // 3. The flaps open: the inside is shown, and the contents are written on the desk and in the side name
-    // 3. הדשים נפתחים: רואים את הפנים, והתכולה נכתבת על השולחן ובשם הצד
+    // 3. The flaps open: the inside is shown with the contents slip, and the contents are written in the side name
+    // 3. הדשים נפתחים: רואים את הפנים עם פתק התכולה, והתכולה נכתבת בשם הצד
     setTimeout(function () {
         getCarton().classList.remove("is-cutting");
         getCarton().classList.add("is-open");
         playSound("open");
         isCartonOpen = true;
         gameOpenButton.disabled = true;
-        gameContentsText.textContent = gamePackage.contents;
-        gameContentsNote.hidden = false;
         showFacingSideName();
         isCartonBusy = false;
     }, TURN_TIME + CUT_TIME);

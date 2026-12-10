@@ -36,7 +36,7 @@
         <!-- Main navigation bar: items in one row, collapses to a hamburger on small screens -->
         <!-- סרגל ניווט ראשי: פריטים בשורה אחת, מתקפל לכפתור המבורגר במסכים קטנים -->
         <nav id="main-nav" class="navbar navbar-expand-lg fixed-top bg-body-secondary" aria-label="תפריט ראשי">
-            <div class="container">
+            <div class="container-fluid px-lg-5">
 
                 <!-- Logo – links to the top of the page (navbar-brand: Bootstrap class that aligns the logo in the navbar) -->
                 <!-- לוגו - מוביל לראש העמוד (מחלקה של בוטסטרפ שמיישרת את הלוגו בסרגל הניווט) -->
@@ -66,12 +66,16 @@
             </div>
         </nav>
 
-        <!-- Page intro (hero): fills the screen, content centered in height (Bootstrap flex).
-             Two columns (Bootstrap grid): the text, and Tzachi's picture to its left. On a small screen the picture comes under the text -->
-        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ).
-             שתי עמודות (רשת של בוטסטרפ): הטקסט, והתמונה של צחי משמאלו. במסך קטן התמונה באה מתחת לטקסט -->
-        <div class="hero d-flex align-items-center py-5">
-            <div class="container">
+        <!-- Page intro (hero): fills the screen, content centered in height (Bootstrap flex). Less spacing on phones (py-3, py-md-5 from tablet).
+             Large screens (Bootstrap grid): the text, Tzachi's picture to its left, and the button under the text.
+             Phones: the CSS arranges them in one grid – the second paragraph next to the picture, the button under both (css/style.css, part 4b).
+             The order in the HTML = the order on screen (text, picture, button), so screen readers read them in the order they are seen -->
+        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ). פחות ריווח בטלפון (ומטאבלט ומעלה ריווח רגיל).
+             מסך גדול (רשת של בוטסטרפ): הטקסט, התמונה של צחי משמאלו, והכפתור מתחת לטקסט.
+             טלפון: העיצוב מסדר אותם ברשת אחת – הפסקה השנייה ליד התמונה, והכפתור מתחת לשתיהן (קובץ העיצוב, חלק 4ב).
+             הסדר בקוד = הסדר במסך (טקסט, תמונה, כפתור), כך שקורא המסך מקריא אותם בסדר שבו רואים אותם -->
+        <div class="hero d-flex align-items-center py-3 py-md-5">
+            <div class="container-fluid px-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
                         <!-- LMS notices (Bootstrap alert), hidden by default. js/scorm.js shows the one that fits -->
@@ -79,9 +83,11 @@
                         <div id="lms-offline-notice" class="alert alert-warning d-none" role="status">היחידה פועלת מחוץ למערכת הקורס: אפשר לתרגל, אבל התשובות והציון לא יישמרו.</div>
                         <div id="lms-review-notice" class="alert alert-warning d-none" role="status">מצב צפייה בלבד: אפשר לתרגל, אבל התשובות והציון לא יישמרו.</div>
 
-                        <!-- Page title. The learner name from the LMS replaces the default text -->
-                        <!-- כותרת העמוד. שם הלומד ממערכת הלמידה מחליף את טקסט ברירת המחדל -->
-                        <h1><span id="learner-name">עובד/ת יקר/ה</span>, יש חבילה בשבילך!</h1>
+                        <!-- Page title. The learner name from the LMS replaces the default text.
+                             <br> = "יש חבילה בשבילך!" always starts a new line, together -->
+                        <!-- כותרת העמוד. שם הלומד ממערכת הלמידה מחליף את טקסט ברירת המחדל.
+                             ירידת השורה = "יש חבילה בשבילך!" תמיד מתחיל בשורה חדשה, ביחד -->
+                        <h1><span id="learner-name">עובד/ת יקר/ה</span>,<br>יש חבילה בשבילך!</h1>
 
                         <!-- Subtitle in the decorative font -->
                         <!-- תת-כותרת בפונט הדקורטיבי -->
@@ -91,16 +97,18 @@
                         <!-- טקסט הפתיחה, מעט גדול יותר (מחלקה של בוטסטרפ לטקסט פתיחה) -->
                         <p class="lead">כל משלוח מגיע עם סיפור. לפעמים הוא בדיוק מה שהזמנו, ולפעמים... קצת פחות.</p>
                         <p class="lead">כאן תלמדו מה לבדוק, איך לזהות חריגות ואיך לדווח עליהן. בלי ניחושים ובלי הפתעות במחסן.</p>
-
-                        <!-- Link as a button (our orange pill) – scrolls to the first section -->
-                        <!-- קישור בעיצוב של כפתור (הגלולה הכתומה שלנו) – מוביל למקטע הראשון -->
-                        <a href="#package-intro" class="btn btn-lg btn-beam mt-3">יאללה נתחיל?</a>
                     </div>
 
                     <!-- Tzachi waving next to a pile of cartons -->
                     <!-- צחי מנופף לשלום ליד ערמת קרטונים -->
                     <div class="col-lg-5 text-center">
                         <img src="assets/images/tzachi/welcome.png" alt="צחי, עובד המחסן, מנופף לשלום ליד ערמת קרטונים" class="hero-image" width="577" height="638">
+                    </div>
+
+                    <!-- Link as a button (our orange pill) – scrolls to the first section. On a large screen it is under the text column -->
+                    <!-- קישור בעיצוב של כפתור (הגלולה הכתומה שלנו) – מוביל למקטע הראשון. במסך גדול הוא מתחת לעמודת הטקסט -->
+                    <div class="col-12 col-lg-7">
+                        <a href="#package-intro" class="btn btn-lg btn-beam">יאללה נתחיל?</a>
                     </div>
                 </div>
             </div>
@@ -113,20 +121,29 @@
 
         <!-- Section 1: Package intro -->
         <!-- מקטע 1: הכרת חבילה-->
-        <section id="package-intro" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="package-intro-title">
-            <!-- Bootstrap container – limits the width and lines the content up with the logo -->
-            <!-- מכולה של בוטסטרפ – מגבילה את הרוחב ומיישרת את התוכן לקו של הלוגו -->
-            <div class="container">
+        <section id="package-intro" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="package-intro-title">
+            <!-- Bootstrap fluid container (like the menu and all the sections) – the full width of the screen, with wider side margins on a large screen (px-lg-5),
+                 so all the titles are on one line with the logo -->
+            <!-- מכל רחב של בוטסטרפ (כמו התפריט וכל המקטעים) – כל רוחב המסך, עם שוליים רחבים יותר בצדדים במסך גדול,
+                 כך שכל הכותרות בקו אחד עם הלוגו -->
+            <div class="container-fluid px-lg-5">
+            <!-- The title, the opening sentence and the spoiler tape. On a large screen smaller margins (Bootstrap margin classes), so the label fits a laptop screen with them.
+                 On a phone the section shows only the title, the opening sentence, the spoiler and a video (d-none d-md-block = hidden on a phone, shown from a tablet up) -->
+            <!-- הכותרת, משפט הפתיחה וסרט הספוילר. במסך גדול רווחים קטנים יותר (מחלקות ריווח של בוטסטרפ), כדי שהמדבקה תיכנס איתם במסך של מחשב נייד.
+                 בטלפון המקטע מציג רק את הכותרת, משפט הפתיחה, הספוילר וסרטון (מחלקות של בוטסטרפ: מוסתר בטלפון, מוצג מטאבלט ומעלה) -->
             <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
-            <p>על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו - שם המוצר, כמות, מק"ט ועוד כמה פרטים שכדאי להכיר.</p>
-            <p class="text-data">ספוילר: זה לא סתם אוסף של מספרים.</p>
+            <p class="mb-lg-1">על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו.</p>
+            <p class="text-data mb-lg-1">ספוילר: זה לא סתם אוסף של מספרים.</p>
 
             <!-- Instruction for the hotspots, right above the label -->
             <!-- הוראה ללחיצה על המספרים, ממש מעל המדבקה -->
-            <p>תלחצו על המספרים במדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
+            <p class="d-none d-md-block mb-lg-1">תלחצו על המספרים במדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
 
             <!-- Label diagram: the label + one list of explanations. On large screens the CSS places each explanation next to its field; on small screens the list is under the label -->
             <!-- תרשים המדבקה: המדבקה ורשימת הסברים אחת. במסך גדול העיצוב מציב כל הסבר ליד השדה שלו; במסך קטן הרשימה מופיעה מתחת למדבקה -->
+            <!-- From a tablet up only (on a phone the video below comes instead) -->
+            <!-- רק מטאבלט ומעלה (בטלפון בא במקומו הסרטון שלמטה) -->
+            <div class="d-none d-md-block">
             <div class="label-diagram">
 
                 <!-- Sample shipping label (field name in dt, value in dd). The number circles are hotspot buttons: a click opens or closes the matching explanation (Bootstrap collapse) -->
@@ -198,34 +215,63 @@
 
             </div>
             </div>
+
+            <!-- Phone only (d-md-none): a video about the shipping label, instead of the interactive label. Browser controls, no autoplay, and a cover picture until played -->
+            <!-- רק בטלפון: סרטון על מדבקת המשלוח, במקום המדבקה האינטראקטיבית. פקדי הדפדפן, בלי הפעלה אוטומטית, ותמונת שער עד שמפעילים -->
+            <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/shipunglable_cover_mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                <source src="assets/videos/shippingLabel_mobile.mp4" type="video/mp4">
+                הדפדפן שלך לא תומך בהצגת סרטונים.
+            </video>
+            </div>
         </section>
 
         <!-- Section 2: What to check – explanation video and a checklist of the 3 checks -->
         <!-- מקטע 2: מה בודקים – סרטון הסבר וצ'קליסט של 3 הבדיקות -->
-        <section id="what-to-check" class="py-5 border-top border-3" aria-labelledby="what-to-check-title">
-            <div class="container">
+        <section id="what-to-check" class="py-5 pt-lg-4 border-top border-3" aria-labelledby="what-to-check-title">
+            <div class="container-fluid px-lg-5">
                 <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
                 <p>לפני שמדווחים על קבלת הסחורה, צריך לוודא שלא פספסנו משהו בדרך. אז מה בדיוק בודקים?</p>
 
-                <!-- Centered column for the video and the checklist (Bootstrap grid: full width on small screens, narrower on large screens) -->
-                <!-- עמודה ממורכזת לסרטון ולצ'קליסט (הטבלה של בוטסטרפ: רוחב מלא במסך קטן, צרה יותר במסך גדול) -->
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
+                <!-- Column for the video and the checklist, on the right in line with the title (Bootstrap grid: full width on small screens, narrower on large screens,
+                     so the whole video fits a laptop screen) -->
+                <!-- עמודה לסרטון ולצ'קליסט, בצד ימין בקו של הכותרת (הטבלה של בוטסטרפ: רוחב מלא במסך קטן, צרה יותר במסך גדול,
+                     כדי שכל הסרטון ייכנס במסך של מחשב נייד) -->
+                <div class="row">
+                    <div class="col-lg-7">
 
-                        <!-- Explanation video: browser controls, no autoplay, loads only basic info until played. The captions are burned into the video -->
-                        <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון -->
-                        <video class="guide-video" controls preload="metadata" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
-                            <source src="assets/videos/tsomet_video_v4.mp4" type="video/mp4">
+                        <!-- Explanation video: browser controls, no autoplay, loads only basic info until played. The captions are burned into the video.
+                             Two players, each with its own video and cover picture (poster, shown until played): the phone version only on a phone (d-md-none),
+                             the regular version from a tablet up (d-none d-md-block). The hidden one is not shown and not read by screen readers -->
+                        <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון.
+                             שני נגנים, לכל אחד סרטון ותמונת שער משלו (מוצגת עד שמפעילים): גרסת הטלפון רק בטלפון,
+                             והגרסה הרגילה מטאבלט ומעלה. הנגן המוסתר לא מוצג ולא מוקרא לקורא מסך -->
+                        <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/check_cover_mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                            <source src="assets/videos/check_mobile.mp4" type="video/mp4">
+                            הדפדפן שלך לא תומך בהצגת סרטונים.
+                        </video>
+                        <video class="guide-video d-none d-md-block" controls preload="metadata" poster="assets/images/cover/check_cover_regular.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                            <source src="assets/videos/check_regular.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
                         </video>
 
-                        <!-- The checklist: 3 checks, each with a check square drawn in the CSS (not clickable) -->
-                        <!-- הצ'קליסט: 3 בדיקות, לכל אחת ריבוע עם וי שמצויר בעיצוב (לא לחיץ) -->
+                        <!-- The checklist: 3 checks, each a real checkbox with its label (a click on the square or on the text marks it; also with the keyboard).
+                             Only a helper for the learner: starts unmarked, not saved and not sent to the LMS -->
+                        <!-- הצ'קליסט: 3 בדיקות, כל אחת תיבת סימון אמיתית עם התווית שלה (לחיצה על הריבוע או על הטקסט מסמנת; גם במקלדת).
+                             רק כלי עזר ללומד: מתחיל לא מסומן, לא נשמר ולא נשלח למערכת הלמידה -->
                         <h3 class="mt-5">הצ'קליסט שיציל את המשלוח</h3>
                         <ul class="checklist">
-                            <li><strong>אריזה</strong> האם הקרטון שלם וללא פגמים?</li>
-                            <li><strong>כמות</strong> האם הכמות שספרתם תואמת למה שהוזמן ולמה שכתוב על התעודה?</li>
-                            <li><strong>סוג ודגם</strong> האם הפריט שבקרטון תואם למה שהוזמן ולמה שכתוב על התעודה?</li>
+                            <li>
+                                <input class="form-check-input" type="checkbox" id="checklist-packaging">
+                                <label class="form-check-label" for="checklist-packaging"><strong>אריזה</strong> האם הקרטון שלם וללא פגמים?</label>
+                            </li>
+                            <li>
+                                <input class="form-check-input" type="checkbox" id="checklist-quantity">
+                                <label class="form-check-label" for="checklist-quantity"><strong>כמות</strong> האם הכמות שספרתם תואמת למה שהוזמן ולמה שכתוב על התעודה?</label>
+                            </li>
+                            <li>
+                                <input class="form-check-input" type="checkbox" id="checklist-type">
+                                <label class="form-check-label" for="checklist-type"><strong>סוג ודגם</strong> האם הפריט שבקרטון תואם למה שהוזמן ולמה שכתוב על התעודה?</label>
+                            </li>
                         </ul>
 
                     </div>
@@ -235,28 +281,64 @@
 
         <!-- Section 3: How to report – a guided walkthrough inside a sample warehouse system (the learner only watches and moves between steps) -->
         <!-- מקטע 3: איך מדווחים – סיור מודרך בתוך מערכת מחסן לדוגמה (הלומד רק צופה ומתקדם בין השלבים) -->
-        <section id="how-to-report" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
-            <div class="container">
-                <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
+        <section id="how-to-report" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
+            <div class="container-fluid px-lg-5">
 
-                <!-- Note: this is an illustration only, not an official procedure -->
-                <!-- הבהרה: זו המחשה בלבד, לא נוהל רשמי -->
-                <p class="small text-body-secondary">ההדגמה מציגה מערכת לדוגמה בלבד, לצורכי למידה.</p>
+                <!-- Top row (Bootstrap flex): the title and its texts on the right, the progress on the left (on a narrow screen the progress goes under them) -->
+                <!-- השורה העליונה (פריסה גמישה של בוטסטרפ): הכותרת והטקסטים שלה מימין, וההתקדמות משמאל (במסך צר ההתקדמות יורדת מתחתם) -->
+                <div class="d-flex flex-wrap justify-content-between align-items-start column-gap-4 row-gap-2 mb-1">
+                    <div>
+                        <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
 
-                <!-- General instruction for the guide (always shown) -->
-                <!-- הנחיה כללית למדריך (מוצגת תמיד) -->
-                <p class="small mt-2">סיימו את 5 השלבים כדי להמשיך</p>
+                        <!-- Note: this is an illustration only, not an official procedure -->
+                        <!-- הבהרה: זו המחשה בלבד, לא נוהל רשמי -->
+                        <p class="small text-body-secondary mb-1">ההדגמה מציגה מערכת לדוגמה בלבד, לצורכי למידה.</p>
 
+                        <!-- General instruction for the guide (always shown) -->
+                        <!-- הנחיה כללית למדריך (מוצגת תמיד) -->
+                        <p class="mb-0">סיימו את 5 השלבים כדי להמשיך</p>
+                    </div>
 
-                <!-- The guide: progress, the sample system screen, the explanation bubble and the step buttons -->
-                <!-- המדריך: התקדמות, מסך המערכת לדוגמה, בועת ההסבר וכפתורי השלבים -->
+                    <!-- Progress: step number + 5 small circles (the JS fills the circles up to the current step).
+                         For screen readers the circles are one progress bar (role="progressbar") with its value -->
+                    <!-- התקדמות: מספר השלב ו-5 עיגולים קטנים (הקוד ממלא את העיגולים עד השלב הנוכחי).
+                         עבור קורא מסך העיגולים הם פס התקדמות אחד עם הערך שלו -->
+                    <div class="d-flex align-items-center gap-3">
+                        <p id="guide-step-counter" class="guide-step-counter mb-0">שלב 1 מתוך 5</p>
+                        <div class="guide-dots" id="guide-progress" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5">
+                            <span class="guide-dot"></span>
+                            <span class="guide-dot"></span>
+                            <span class="guide-dot"></span>
+                            <span class="guide-dot"></span>
+                            <span class="guide-dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A narrower centered column for the guide (Bootstrap grid: full width up to a wide screen, 9 of 12 columns in the middle on a wide screen,
+                     8 of 12 on a very wide screen), so it is not too wide -->
+                <!-- עמודה צרה וממורכזת למדריך (הטבלה של בוטסטרפ: רוחב מלא עד מסך רחב, 9 מתוך 12 עמודות באמצע במסך רחב,
+                     8 מתוך 12 במסך רחב מאוד), כדי שלא יהיה רחב מדי -->
+                <div class="row justify-content-center">
+                <div class="col-xl-9 col-xxl-8">
+
+                <!-- The guide, top to bottom: the explanation card, the sample system screen, the step buttons and the end of the guide -->
+                <!-- המדריך, מלמעלה למטה: כרטיס ההסבר, מסך המערכת לדוגמה, כפתורי השלבים וסוף המדריך -->
                 <div class="wms-guide">
 
-                    <!-- Progress: step number + Bootstrap progress bar (the JS will update both) -->
-                    <!-- התקדמות: מספר השלב ופס ההתקדמות של בוטסטרפ (הקוד יעדכן את שניהם) -->
-                    <p id="guide-step-counter" class="mb-1">שלב 1 מתוך 5</p>
-                    <div class="progress mb-3" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5">
-                        <div class="progress-bar" id="guide-progress-bar"></div>
+                    <!-- Explanation card: Tzachi on the right (decorative, so alt is empty) and a speech bubble with the step title and text on the left.
+                         aria-live = the screen reader reads the bubble again on every step change -->
+                    <!-- כרטיס ההסבר: צחי מימין (קישוט, ולכן הטקסט החלופי ריק) ובועת דיבור עם כותרת השלב והטקסט שלו משמאל.
+                         קורא המסך מקריא את הבועה מחדש בכל מעבר שלב -->
+                    <div class="guide-card">
+                        <img src="assets/images/tzachi/natural.png" alt="" class="guide-host-image" width="1248" height="1668">
+                        <div class="guide-bubble" aria-live="polite">
+                            <h3 id="guide-bubble-title">שלב 1: איתור ההזמנה</h3>
+                            <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה. מקלידים את מספר ההזמנה מהמדבקה, והמערכת שולפת אותה.</p>
+                            <!-- Finish message: an extra bold line in the bubble, shown only on step 5 (the JS shows it) -->
+                            <!-- הודעת הסיום: שורה מודגשת נוספת בבועה, מוצגת רק בשלב 5 (הקוד מציג אותה) -->
+                            <p id="guide-finish-message" class="guide-finish-message" hidden>את התיאוריה עברתם, עכשיו נראה אתכם בפעולה!</p>
+                        </div>
                     </div>
 
                     <!-- The sample system screen. It is a picture for screen readers (role="img"), because its fields cannot be used – the explanation comes from the bubble.
@@ -286,7 +368,7 @@
                             <div class="wms-area" data-step="1">
                                 <span class="wms-label">מספר הזמנה</span>
                                 <span class="wms-field" lang="en">PO-2026-1045</span>
-                                <span class="wms-button">חיפוש</span>
+                                <span class="wms-button wms-button-search">חיפוש</span>
                             </div>
 
                             <!-- Steps 2 and 3: the order table (step 2 = item code + description cells, step 3 = ordered + received quantity cells) -->
@@ -330,59 +412,49 @@
                         </div>
                     </div>
 
-                    <!-- Explanation bubble: the step title and text. aria-live = the screen reader reads it again on every step change -->
-                    <!-- בועת ההסבר: כותרת השלב והטקסט שלו. קורא המסך מקריא אותה מחדש בכל מעבר שלב -->
-                    <div class="guide-bubble" aria-live="polite">
-                        <h3 id="guide-bubble-title">איתור ההזמנה</h3>
-                        <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה. מקלידים את מספר ההזמנה מהמדבקה, והמערכת שולפת אותה.</p>
-                    </div>
-
-                    <!-- Step buttons: previous (locked on step 1) and next (locked on step 5) – same design for both -->
-                    <!-- כפתורי השלבים: הקודם (נעול בשלב 1) והבא (נעול בשלב 5) – אותו עיצוב לשניהם -->
-                    <div class="d-flex justify-content-between gap-2 mt-3">
+                    <!-- Step buttons, in one row under the screen (Bootstrap flex): previous (secondary, locked on step 1) and next (the main orange button).
+                         On step 5 the game button comes instead of "next" – the JS shows and hides them -->
+                    <!-- כפתורי השלבים, בשורה אחת מתחת למסך (פריסה גמישה של בוטסטרפ): הקודם (משני, נעול בשלב 1) והבא (הכפתור הכתום הראשי).
+                         בשלב 5 הכפתור למשחק בא במקום "הבא" – הקוד מציג ומסתיר אותם -->
+                    <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
                         <button type="button" class="btn guide-nav-button" id="guide-prev" disabled>הקודם</button>
-                        <button type="button" class="btn guide-nav-button" id="guide-next">הבא</button>
+                        <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="guide-next">הבא</button>
+                        <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="go-to-game" hidden>יאללה, למשחק!</button>
                     </div>
 
-                    <!-- End of the guide: message (hidden until the end) and the button to the game – really locked (disabled) until all 5 steps are done -->
-                    <!-- סוף המדריך: הודעה (מוסתרת עד הסוף) וכפתור למשחק – נעול באמת עד שמסיימים את 5 השלבים -->
-                    <div class="text-center mt-4">
-                        <p id="guide-finish-message" class="guide-finish-message" hidden>את התיאוריה עברתם, עכשיו נראה אתכם בפעולה!</p>
-                        <button type="button" class="btn btn-lg btn-beam" id="go-to-game" disabled>יאללה, למשחק!</button>
-                    </div>
-
+                </div>
+                </div>
                 </div>
             </div>
         </section>
 
         <!-- Section 4: game – inspect the packages on the conveyor. The packages are shown by js/game.js from the data in js/gameData.js -->
         <!-- מקטע 4: משחק – בודקים את החבילות על המסוע. החבילות מוצגות על ידי קובץ המשחק מתוך הנתונים שבקובץ נתוני המשחק -->
-        <section id="game" class="py-5 border-top border-3" aria-labelledby="game-title">
-            <!-- The game uses the full width of the screen (Bootstrap fluid container) -->
-            <!-- המשחק משתמש בכל רוחב המסך (מכל רחב של בוטסטרפ) -->
+        <section id="game" class="py-5 pt-lg-4 border-top border-3" aria-labelledby="game-title">
+            <!-- The full width of the screen, like the menu and all the sections (Bootstrap fluid container) -->
+            <!-- כל רוחב המסך, כמו התפריט וכל המקטעים (מכל רחב של בוטסטרפ) -->
             <div class="container-fluid px-lg-5">
-                <h2 id="game-title">משלוח חדש</h2>
-                <p class="decorative-line">בואו נראה מה דפקו הפעם.</p>
-
-                <!-- The game bar: the counter (which package / report of how many – the JS fills it) and the sound on/off button -->
-                <!-- סרגל המשחק: המונה (איזו חבילה / דיווח מתוך כמה – הקוד ממלא אותו) וכפתור הפעלה וכיבוי של הצליל -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <p class="game-counter mb-0" id="game-counter"></p>
-                    <button type="button" class="btn btn-sm guide-nav-button" id="game-sound-button">🔊 צליל פועל</button>
+                <!-- The game header: the title and the line under it -->
+                <!-- הכותרת של המשחק: הכותרת והשורה שמתחתיה -->
+                <div class="mb-3">
+                    <h2 id="game-title">משלוח חדש</h2>
+                    <p class="decorative-line mb-0">בואו נראה מה דפקו הפעם.</p>
                 </div>
 
-                <!-- Two columns (Bootstrap) on a wide screen: Tzachi | the current stage of the game.
-                     On a small screen Tzachi comes after the stage, so his answer is seen right after an action -->
-                <!-- שתי עמודות (בוטסטרפ) במסך רחב: צחי | השלב הנוכחי של המשחק.
-                     במסך קטן צחי בא אחרי השלב, כדי שרואים את התשובה שלו מיד אחרי פעולה -->
-                <div class="row g-4">
+                <!-- Above the current stage of the game (Bootstrap grid): Tzachi, and next to him the progress of the game.
+                     On a wide screen Tzachi is as wide as the station, and the progress is above the purchase order, so it is seen together with the game.
+                     On a small screen the progress comes first, and Tzachi comes after the stage, so his answer is seen right after an action -->
+                <!-- מעל השלב הנוכחי של המשחק (רשת של בוטסטרפ): צחי, ולידו ההתקדמות במשחק.
+                     במסך רחב צחי ברוחב של העמדה, וההתקדמות מעל הזמנת הרכש, כדי שרואים אותה יחד עם המשחק.
+                     במסך קטן ההתקדמות באה ראשונה, וצחי בא אחרי השלב, כדי שרואים את התשובה שלו מיד אחרי פעולה -->
+                <div class="row g-3">
 
                     <!-- Tzachi, the game host: his picture (the JS changes his face: natural / happy / confused) and his speech bubble.
                          His lines and the game feedback are shown inside the bubble, and screen readers read them when they change -->
                     <!-- צחי, המלווה של המשחק: התמונה שלו (הקוד מחליף את ההבעה: רגילה / שמחה / מבולבלת) ובועת הדיבור שלו.
                          המשפטים שלו והמשוב של המשחק מוצגים בתוך הבועה, וקורא המסך מקריא אותם כשהם משתנים -->
-                    <div class="col-lg-3 order-last order-lg-first">
-                        <div class="game-host game-side-panel">
+                    <div class="col-lg-7 order-last order-lg-first">
+                        <div class="game-host">
                             <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="1248" height="1668">
                             <div class="game-host-bubble">
                                 <p class="game-host-intro" id="game-host-intro" aria-live="polite"></p>
@@ -391,85 +463,109 @@
                         </div>
                     </div>
 
-                    <!-- The stages of the game: only one is shown at a time (the JS switches them) -->
-                    <!-- השלבים של המשחק: רק אחד מוצג בכל פעם (הקוד מחליף ביניהם) -->
-                    <div class="col-lg-9">
+                    <!-- The progress of the game (Bootstrap flex): the counter (which package / report of how many) and its progress circles next to Tzachi, and the sound button at the other end.
+                         The JS fills the counter and builds the circles (the same circles as in the guided walkthrough) -->
+                    <!-- ההתקדמות במשחק (פריסה גמישה של בוטסטרפ): המונה (איזו חבילה / דיווח מתוך כמה) ועיגולי ההתקדמות שלו ליד צחי, וכפתור הצליל בקצה השני.
+                         הקוד ממלא את המונה ובונה את העיגולים (אותם עיגולים כמו בסיור המודרך) -->
+                    <div class="col-lg-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 h-100">
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <p class="game-counter mb-0" id="game-counter"></p>
+                                <div class="guide-dots" id="game-progress" role="progressbar" aria-label="התקדמות במשחק" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6"></div>
+                            </div>
+                            <button type="button" class="btn guide-nav-button game-sound-button text-nowrap" id="game-sound-button">🔊 צליל פועל</button>
+                        </div>
+                    </div>
+
+                    <!-- The stages of the game: only one is shown at a time (the JS switches them).
+                         On a wide screen the area keeps the same height in every stage (Bootstrap flex column, css/style.css part 9), so the section does not change its size -->
+                    <!-- השלבים של המשחק: רק אחד מוצג בכל פעם (הקוד מחליף ביניהם).
+                         במסך רחב האזור שומר על אותו גובה בכל שלב (עמודה גמישה של בוטסטרפ, קובץ העיצוב חלק 9), כדי שהמקטע לא ישנה את הגודל שלו -->
+                    <div class="col-12 game-stages d-flex flex-column">
 
                         <!-- ===== Stage 1: checking and sorting the packages ===== -->
                         <!-- ===== שלב 1: בדיקה ומיון של החבילות ===== -->
                         <div id="game-sorting-stage">
-                            <div class="row g-4">
+                            <div class="row g-3">
 
-                                <!-- Inspection station: the carton on the conveyor, and the button that opens it -->
-                                <!-- עמדת הבדיקה: הקרטון על המסוע, והכפתור שפותח אותו -->
-                                <div class="col-md-8">
-                                    <p>גררו את הקרטון לכל כיוון כדי לבדוק אותו מכל הצדדים (או השתמשו בחצים), ופתחו אותו כדי לראות מה בפנים. כשהחלטתם – לחצו על הערמה המתאימה.</p>
+                                <!-- Inspection station: the carton on the conveyor, and under it a bar of buttons (open, enlarge the label, turn) -->
+                                <!-- עמדת הבדיקה: הקרטון על המסוע, ומתחתיו פס כפתורים (פתיחה, הגדלת המדבקה, סיבוב) -->
+                                <div class="col-md-8 col-lg-7">
+                                    <div class="game-station-frame">
+                                        <div class="game-station" id="game-station">
+                                            <!-- Background: a faint shelving rack with boxes (decorative drawing) -->
+                                            <!-- רקע: מדף חלש עם קופסאות (ציור לקישוט) -->
+                                            <svg class="game-rack" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+                                                <rect x="8" y="0" width="10" height="200"></rect>
+                                                <rect x="222" y="0" width="10" height="200"></rect>
+                                                <rect x="8" y="58" width="224" height="8"></rect>
+                                                <rect x="8" y="124" width="224" height="8"></rect>
+                                                <rect x="8" y="190" width="224" height="8"></rect>
+                                                <rect x="30" y="24" width="48" height="34"></rect>
+                                                <rect x="84" y="34" width="36" height="24"></rect>
+                                                <rect x="150" y="18" width="56" height="40"></rect>
+                                                <rect x="34" y="96" width="62" height="28"></rect>
+                                                <rect x="128" y="84" width="40" height="40"></rect>
+                                                <rect x="172" y="100" width="40" height="24"></rect>
+                                                <rect x="60" y="160" width="54" height="30"></rect>
+                                                <rect x="140" y="150" width="64" height="40"></rect>
+                                            </svg>
 
-                                    <div class="game-station" id="game-station">
-                                        <!-- Background: a faint shelving rack with boxes (decorative drawing) -->
-                                        <!-- רקע: מדף חלש עם קופסאות (ציור לקישוט) -->
-                                        <svg class="game-rack" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
-                                            <rect x="8" y="0" width="10" height="200"></rect>
-                                            <rect x="222" y="0" width="10" height="200"></rect>
-                                            <rect x="8" y="58" width="224" height="8"></rect>
-                                            <rect x="8" y="124" width="224" height="8"></rect>
-                                            <rect x="8" y="190" width="224" height="8"></rect>
-                                            <rect x="30" y="24" width="48" height="34"></rect>
-                                            <rect x="84" y="34" width="36" height="24"></rect>
-                                            <rect x="150" y="18" width="56" height="40"></rect>
-                                            <rect x="34" y="96" width="62" height="28"></rect>
-                                            <rect x="128" y="84" width="40" height="40"></rect>
-                                            <rect x="172" y="100" width="40" height="24"></rect>
-                                            <rect x="60" y="160" width="54" height="30"></rect>
-                                            <rect x="140" y="150" width="64" height="40"></rect>
-                                        </svg>
+                                            <!-- Empty place – the JS puts the current carton here -->
+                                            <!-- מקום ריק – הקוד מכניס לכאן את הקרטון הנוכחי -->
+                                            <div id="game-carton"></div>
 
-                                        <!-- Turning the carton: four arrow buttons (data-turn-x / data-turn-y = how many degrees to turn) and the name of the side that faces the learner (read by screen readers when it changes) -->
-                                        <!-- סיבוב הקרטון: ארבעה כפתורי חצים (המאפיינים אומרים בכמה מעלות לסובב) ושם הצד שמול הלומדת (קורא המסך מקריא אותו כשהוא משתנה) -->
-                                        <div class="game-turn-controls">
-                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="0" data-turn-y="90" aria-label="סיבוב הקרטון ימינה">→</button>
-                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="90" data-turn-y="0" aria-label="סיבוב הקרטון למעלה">↑</button>
-                                            <p class="game-side-name" id="game-side-name" aria-live="polite"></p>
-                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="-90" data-turn-y="0" aria-label="סיבוב הקרטון למטה">↓</button>
-                                            <button type="button" class="btn guide-nav-button game-turn-button" data-turn-x="0" data-turn-y="-90" aria-label="סיבוב הקרטון שמאלה">←</button>
+                                            <!-- The conveyor (decorative): the belt surface, the steel rail with rollers, and two legs -->
+                                            <!-- המסוע (קישוט): משטח הרצועה, המסילה עם הגלגלות, ושתי רגליים -->
+                                            <div class="game-belt" aria-hidden="true">
+                                                <div class="game-belt-surface"></div>
+                                                <div class="game-belt-rail"></div>
+                                                <div class="game-belt-leg"></div>
+                                                <div class="game-belt-leg"></div>
+                                            </div>
                                         </div>
 
-                                        <!-- Empty place – the JS puts the current carton here -->
-                                        <!-- מקום ריק – הקוד מכניס לכאן את הקרטון הנוכחי -->
-                                        <div id="game-carton"></div>
-
-                                        <!-- The conveyor (decorative): the belt surface, the steel rail with rollers, and two legs -->
-                                        <!-- המסוע (קישוט): משטח הרצועה, המסילה עם הגלגלות, ושתי רגליים -->
-                                        <div class="game-belt" aria-hidden="true">
-                                            <div class="game-belt-surface"></div>
-                                            <div class="game-belt-rail"></div>
-                                            <div class="game-belt-leg"></div>
-                                            <div class="game-belt-leg"></div>
+                                        <!-- The button bar (Bootstrap flex): opening the carton (a box cutter cuts the tape and the flaps open) and enlarging the label on one side,
+                                             turning the carton on the other: four arrow buttons (data-turn-x / data-turn-y = how many degrees to turn)
+                                             and the name of the side that faces the learner (read by screen readers when it changes) -->
+                                        <!-- פס הכפתורים (פריסה גמישה של בוטסטרפ): פתיחת הקרטון (סכין חיתוך חותך את סרט ההדבקה והדשים נפתחים) והגדלת המדבקה בצד אחד,
+                                             וסיבוב הקרטון בצד השני: ארבעה כפתורי חצים (המאפיינים אומרים בכמה מעלות לסובב)
+                                             ושם הצד שמול הלומדת (קורא המסך מקריא אותו כשהוא משתנה) -->
+                                        <div class="game-controls d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="game-open-button">✂ פתיחת הקרטון</button>
+                                                <button type="button" class="btn guide-nav-button" id="game-zoom-label-button">הגדלת מדבקה</button>
+                                            </div>
+                                            <div class="game-turn-controls">
+                                                <button type="button" class="btn guide-nav-button game-turn-button d-inline-flex align-items-center justify-content-center" data-turn-x="0" data-turn-y="90" aria-label="סיבוב הקרטון ימינה">→</button>
+                                                <button type="button" class="btn guide-nav-button game-turn-button d-inline-flex align-items-center justify-content-center" data-turn-x="90" data-turn-y="0" aria-label="סיבוב הקרטון למעלה">↑</button>
+                                                <p class="game-side-name" id="game-side-name" aria-live="polite"></p>
+                                                <button type="button" class="btn guide-nav-button game-turn-button d-inline-flex align-items-center justify-content-center" data-turn-x="-90" data-turn-y="0" aria-label="סיבוב הקרטון למטה">↓</button>
+                                                <button type="button" class="btn guide-nav-button game-turn-button d-inline-flex align-items-center justify-content-center" data-turn-x="0" data-turn-y="-90" aria-label="סיבוב הקרטון שמאלה">←</button>
+                                            </div>
                                         </div>
-                                    </div>
-
-                                    <!-- Opening the carton: a box cutter cuts the tape and the flaps open -->
-                                    <!-- פתיחת הקרטון: סכין חיתוך חותך את סרט ההדבקה והדשים נפתחים -->
-                                    <div class="text-center mt-3">
-                                        <button type="button" class="btn guide-nav-button" id="game-open-button">✂ פתיחת הקרטון</button>
                                     </div>
                                 </div>
 
-                                <!-- Inspection desk: the purchase order (always shown, to compare), what is inside the carton (after opening it), and the two piles -->
-                                <!-- שולחן הבדיקה: הזמנת הרכש (תמיד מוצגת, כדי להשוות), מה יש בתוך הקרטון (אחרי שפותחים אותו), ושתי הערמות -->
-                                <div class="col-md-4">
-                                    <div class="game-desk game-side-panel">
-                                        <h3 class="game-desk-title">שולחן הבדיקה</h3>
+                                <!-- Inspection desk: the purchase order at the top (always shown, to compare), and the two piles at the bottom
+                                     (Bootstrap flex column: next to the station, the order starts at its top and the piles end at its bottom, with space between them).
+                                     The desk title is for screen readers only (Bootstrap visually-hidden), so the headings keep their order -->
+                                <!-- שולחן הבדיקה: הזמנת הרכש למעלה (תמיד מוצגת, כדי להשוות), ושתי הערמות למטה
+                                     (עמודה גמישה של בוטסטרפ: ליד העמדה, ההזמנה מתחילה בקו העליון שלה והערמות נגמרות בקו התחתון שלה, עם רווח ביניהן).
+                                     הכותרת של השולחן רק לקורא מסך, כדי שהכותרות יישארו בסדר הנכון -->
+                                <div class="col-md-4 col-lg-5 d-flex flex-column">
+                                    <div class="game-desk">
+                                        <h3 class="visually-hidden">שולחן הבדיקה</h3>
                                         <div id="game-order"></div>
+                                    </div>
 
-                                        <div class="game-contents-note" id="game-contents" hidden>
-                                            <h4 class="game-desk-title mb-1">בתוך הקרטון</h4>
-                                            <p class="mb-0" id="game-contents-text"></p>
-                                        </div>
-
-                                        <!-- The two piles (Bootstrap grid): a sign button above a pallet; the sorted cartons pile up on the pallet -->
-                                        <!-- שתי הערמות (רשת של בוטסטרפ): כפתור שלט מעל משטח; הקרטונים שמוינו נערמים על המשטח -->
-                                        <div class="row g-2 mt-3">
+                                    <!-- The two piles under the purchase order (Bootstrap grid), under a question: a sign button above a pallet; the sorted cartons pile up on the pallet.
+                                         mt-auto pushes them to the bottom of the column -->
+                                    <!-- שתי הערמות מתחת להזמנת הרכש (רשת של בוטסטרפ), מתחת לשאלה: כפתור שלט מעל משטח; הקרטונים שמוינו נערמים על המשטח.
+                                         המחלקה של הרווח האוטומטי דוחפת אותן לתחתית העמודה -->
+                                    <div class="mt-auto">
+                                        <h3 class="game-pile-question">לאיזו ערמה הקרטון שייך?</h3>
+                                        <div class="row g-3">
                                             <div class="col-6">
                                                 <div class="game-pile" data-pile="ok">
                                                     <button type="button" class="btn guide-nav-button game-pile-button" data-pile="ok" aria-label="שליחה לערמת תקין">✓ תקין</button>
@@ -495,30 +591,100 @@
                         <div class="game-message-card" id="game-transition" tabindex="-1" hidden>
                             <h3 class="game-message-title">המסוע נעצר. הניירת מתחילה.</h3>
                             <p>מיינתם את כל החבילות, אבל המערכת עוד לא שמעה עליהן. הגיע הזמן לדווח!</p>
-                            <button type="button" class="btn btn-lg btn-beam" id="game-to-report">קדימה, לדיווח!</button>
+                            <button type="button" class="btn btn-lg btn-beam align-self-center" id="game-to-report">קדימה, לדיווח!</button>
                         </div>
 
-                        <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). Built by js/gameReport.js ===== -->
-                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). נבנה על ידי קובץ הדיווח ===== -->
-                        <div class="wms-window" id="game-report-stage" hidden>
+                        <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). The same screen as the sample of section 3 (the same wms classes),
+                             but with real fields. Built and checked by js/gameReport.js ===== -->
+                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). אותו מסך כמו הדוגמה של מקטע 3 (אותן מחלקות),
+                             אבל עם שדות אמיתיים. הקובץ של הדיווח בונה ובודק אותו ===== -->
+                        <div class="game-report" id="game-report-stage" hidden>
+                            <div class="row g-3">
 
-                            <!-- The window title bar of the system -->
-                            <!-- שורת הכותרת של חלון המערכת -->
-                            <div class="wms-titlebar">
-                                <h3 class="wms-window-title" id="report-title" tabindex="-1">WMS · קליטת סחורה</h3>
-                                <span class="wms-note">הדמיה לצורכי למידה</span>
-                            </div>
-
-                            <div class="row g-0">
-
-                                <!-- The package to report (its shipping label and its pile) and the open orders table -->
-                                <!-- המשלוח לדיווח (מדבקת המשלוח שלו והערמה שלו) וטבלת ההזמנות הפתוחות -->
-                                <div class="col-md-6 wms-panel">
-                                    <h4 class="wms-heading">המשלוח לדיווח</h4>
+                                <!-- The shipping label of the package to report, and the pile it was sorted to.
+                                     First in the page (read first); on a wide screen the system screen comes before it (Bootstrap order), so the label is on the left -->
+                                <!-- מדבקת המשלוח של החבילה לדיווח, והערמה שאליה היא מוינה.
+                                     ראשונה בעמוד (נקראת קודם); במסך רחב מסך המערכת בא לפניה (סדר של בוטסטרפ), כך שהמדבקה בצד שמאל -->
+                                <div class="col-lg-4">
                                     <p class="wms-sorted-tag" id="report-sorted-tag"></p>
                                     <div id="report-package"></div>
+                                </div>
 
-                                    <h4 class="wms-heading mt-4">הזמנות פתוחות</h4>
+                                <!-- The system screen: side menu + main area, like the sample screen. novalidate = our own feedback instead of the browser's -->
+                                <!-- מסך המערכת: תפריט צד ואזור ראשי, כמו המסך לדוגמה. ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
+                                <div class="col-lg-8 order-lg-first">
+                                    <form class="wms-screen" id="report-form" novalidate aria-labelledby="report-title">
+
+                                        <!-- Side menu (decoration only, hidden from screen readers) -->
+                                        <!-- תפריט הצד (קישוט בלבד, מוסתר מקורא מסך) -->
+                                        <div class="wms-sidebar" aria-hidden="true">
+                                            <ul>
+                                                <li>לוח בקרה</li>
+                                                <li class="wms-sidebar-active">קבלת סחורה</li>
+                                                <li>מלאי</li>
+                                                <li>דוחות</li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- Main area -->
+                                        <!-- האזור הראשי -->
+                                        <div class="wms-main">
+                                            <h3 class="wms-title" id="report-title" tabindex="-1">קבלת סחורה</h3>
+
+                                            <!-- Step 1: the order number and a search button (shows the ordered quantity in the table) -->
+                                            <!-- שלב 1: מספר ההזמנה וכפתור חיפוש (מציג בטבלה את הכמות שהוזמנה) -->
+                                            <div class="wms-row">
+                                                <label for="report-order" class="wms-label">מספר הזמנה</label>
+                                                <input type="text" class="wms-field" id="report-order" lang="en" dir="ltr" autocomplete="off" spellcheck="false">
+                                                <button type="button" class="wms-button wms-button-search" id="report-search">חיפוש</button>
+                                            </div>
+
+                                            <!-- Steps 2 and 3: the table (item code, description and received quantity are typed; "ordered" comes from the search) -->
+                                            <!-- שלבים 2 ו-3: הטבלה (המק"ט, התיאור והכמות שהתקבלה מוקלדים; "הוזמן" מגיע מהחיפוש) -->
+                                            <table class="table wms-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">מק"ט</th>
+                                                        <th scope="col">תיאור</th>
+                                                        <th scope="col">הוזמן</th>
+                                                        <th scope="col">התקבל</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><input type="text" class="wms-field" id="report-sku" aria-label="מק&quot;ט" lang="en" dir="ltr" autocomplete="off" spellcheck="false"></td>
+                                                        <td><input type="text" class="wms-field" id="report-item-description" aria-label="תיאור" autocomplete="off"></td>
+                                                        <td id="report-ordered" aria-live="polite">—</td>
+                                                        <td><input type="number" class="wms-field" id="report-quantity" aria-label="התקבל" min="0" step="1" inputmode="numeric"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <!-- Step 4: the exception type (check boxes, built by the JS) and the exception description (free text) -->
+                                            <!-- שלב 4: סוג החריגה (תיבות סימון, הקוד בונה אותן) ותיאור החריגה (טקסט חופשי) -->
+                                            <div class="wms-row" id="report-problems" role="group" aria-labelledby="report-problems-label">
+                                                <span class="wms-label" id="report-problems-label">סוג חריגה</span>
+                                                <div class="d-flex flex-wrap column-gap-3 small" id="report-problem-options"></div>
+                                            </div>
+                                            <div class="wms-row">
+                                                <label for="report-exception-description" class="wms-label">תיאור החריגה</label>
+                                                <input type="text" class="wms-field flex-grow-1" id="report-exception-description" autocomplete="off">
+                                            </div>
+
+                                            <!-- Step 5: confirm, and the hint button (from the second report) -->
+                                            <!-- שלב 5: אישור, וכפתור הרמז (מהדיווח השני) -->
+                                            <div class="wms-row">
+                                                <button type="submit" class="wms-button wms-button-primary" id="report-submit">אישור דיווח</button>
+                                                <button type="button" class="wms-button" id="report-hint" hidden>צריכים רמז?</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- The open orders table, under the screen -->
+                                <!-- טבלת ההזמנות הפתוחות, מתחת למסך -->
+                                <div class="col-12">
+                                    <h4 class="wms-heading">הזמנות פתוחות</h4>
                                     <div class="table-responsive">
                                         <table class="table table-sm wms-orders-table">
                                             <thead>
@@ -533,34 +699,6 @@
                                             <tbody id="report-orders"></tbody>
                                         </table>
                                     </div>
-                                </div>
-
-                                <!-- The report form: 2 lists, a number field and check boxes. novalidate = our own feedback instead of the browser's -->
-                                <!-- טופס הדיווח: 2 רשימות, שדה מספר ותיבות סימון. ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
-                                <div class="col-md-6 wms-panel">
-                                    <h4 class="wms-heading">דיווח קבלה</h4>
-                                    <form id="report-form" novalidate>
-                                        <div class="mb-3">
-                                            <label for="report-order" class="form-label">מספר הזמנת רכש</label>
-                                            <select class="form-select" id="report-order"></select>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label for="report-sku" class="form-label">מק"ט הפריט שהתקבל</label>
-                                            <select class="form-select" id="report-sku"></select>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label for="report-quantity" class="form-label">כמות שהתקבלה</label>
-                                            <input type="number" class="form-control" id="report-quantity" min="0" step="1" inputmode="numeric">
-                                        </div>
-                                        <fieldset class="mb-3 wms-fieldset" id="report-problems">
-                                            <legend class="form-label fs-6">סוג חריגה (אפשר לסמן יותר מאחד)</legend>
-                                            <div id="report-problem-options"></div>
-                                        </fieldset>
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <button type="submit" class="btn btn-beam" id="report-submit">אישור דיווח</button>
-                                            <button type="button" class="btn guide-nav-button" id="report-hint" hidden>צריכים רמז?</button>
-                                        </div>
-                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -588,7 +726,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="btn btn-lg btn-beam" id="game-replay">משחק חוזר</button>
+                            <button type="button" class="btn btn-lg btn-beam align-self-center" id="game-replay">משחק חוזר</button>
                         </div>
                     </div>
                 </div>
@@ -619,8 +757,8 @@
 
         <!-- Section 5: summary quiz – the questions are built by js/quiz.js from the data in js/quizData.js -->
         <!-- מקטע 5: טופס מסכם – השאלות נבנות על ידי קובץ הבוחן מתוך הנתונים שבקובץ נתוני הבוחן -->
-        <section id="summary-quiz" class="py-5 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
-            <div class="container">
+        <section id="summary-quiz" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
+            <div class="container-fluid px-lg-5">
                 <h2 id="summary-quiz-title">טופס מסכם</h2>
 
                 <!-- The form. novalidate = the browser does not show its own messages, we show ours -->
@@ -674,6 +812,10 @@
          מחוץ לתוכן הראשי, כי בהדפסת הסיכום כל השאר בעמוד מוסתר (קובץ העיצוב, חלק 10) -->
     <div class="print-summary" id="quiz-print-summary"></div>
 
+
+
+
+    
     <!-- Bootstrap JS (needed for the collapsing menu, the scroll tracking and opening the label explanations) -->
     <!-- הקוד של בוטסטרפ (נדרש לתפריט המתקפל, למעקב הגלילה ולפתיחת ההסברים של המדבקה) -->
     <script src="js/bootstrap.bundle.min.js"></script>
