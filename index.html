@@ -143,7 +143,7 @@
                  From a tablet up only, like the instruction above (on a phone the section already shows a video) -->
             <!-- דרך נוספת: כפתור שנראה כמו קישור (של בוטסטרפ) ופותח את סרטון מדבקת המשלוח בחלונית (חלונית של בוטסטרפ, למטה).
                  רק מטאבלט ומעלה, כמו ההוראה שמעל (בטלפון המקטע כבר מציג סרטון) -->
-            <p class="d-none d-md-block mb-lg-1">לא בא לכם לחפש? <button type="button" class="btn btn-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#label-video-modal">צפו בסרטון</button> במקום.</p>
+            <p class="d-none d-md-block mb-lg-1">כבד עליכם ללחוץ? <button type="button" class="btn btn-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#label-video-modal">צפו בסרטון</button> במקום.</p>
 
             <!-- Label diagram: the label + one list of explanations. On large screens the CSS places each explanation next to its field; on small screens the list is under the label -->
             <!-- תרשים המדבקה: המדבקה ורשימת הסברים אחת. במסך גדול העיצוב מציב כל הסבר ליד השדה שלו; במסך קטן הרשימה מופיעה מתחת למדבקה -->
@@ -308,38 +308,30 @@
             </div>
         </section>
 
-        <!-- Section 3: How to report – a guided walkthrough inside a sample warehouse system (the learner only watches and moves between steps) -->
-        <!-- מקטע 3: איך מדווחים – סיור מודרך בתוך מערכת מחסן לדוגמה (הלומד רק צופה ומתקדם בין השלבים) -->
+        <!-- Section 3: How to report – a guided walkthrough inside a sample warehouse system (a demo, not practice: the learner presses a few buttons, but types nothing and nothing is sent) -->
+        <!-- מקטע 3: איך מדווחים – סיור מודרך בתוך מערכת מחסן לדוגמה (הדגמה ולא תרגול: הלומד לוחץ על כמה כפתורים, אבל לא מקליד ושום דבר לא נשלח) -->
         <section id="how-to-report" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
             <div class="container-fluid px-lg-5">
 
-                <!-- Top row (Bootstrap flex): the title and its texts on the right, the progress on the left (on a narrow screen the progress goes under them) -->
-                <!-- השורה העליונה (פריסה גמישה של בוטסטרפ): הכותרת והטקסטים שלה מימין, וההתקדמות משמאל (במסך צר ההתקדמות יורדת מתחתם) -->
-                <div class="d-flex flex-wrap justify-content-between align-items-start column-gap-4 row-gap-2 mb-1">
-                    <div>
-                        <h2 id="how-to-report-title">לא דיווחת? לא קרה!</h2>
+                <!-- Top row (Bootstrap flex): the title on the right and the progress on the left, in one row also on a phone
+                     (only on a very narrow screen the progress goes under the title). On a large screen a bigger space under it (mb-lg-4) -->
+                <!-- השורה העליונה (פריסה גמישה של בוטסטרפ): הכותרת מימין וההתקדמות משמאל, בשורה אחת גם בטלפון
+                     (רק במסך צר מאוד ההתקדמות יורדת מתחת לכותרת). במסך גדול רווח גדול יותר מתחתיה -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center column-gap-2 column-gap-md-4 row-gap-2 mb-2 mb-lg-4">
+                    <h2 id="how-to-report-title" class="mb-0">לא דיווחת? לא קרה!</h2>
 
-                        <!-- Note: this is an illustration only, not an official procedure -->
-                        <!-- הבהרה: זו המחשה בלבד, לא נוהל רשמי -->
-                        <p class="small text-body-secondary mb-1">ההדגמה מציגה מערכת לדוגמה בלבד, לצורכי למידה.</p>
-
-                        <!-- General instruction for the guide (always shown) -->
-                        <!-- הנחיה כללית למדריך (מוצגת תמיד) -->
-                        <p class="mb-0">סיימו את 5 השלבים כדי להמשיך</p>
-                    </div>
-
-                    <!-- Progress: step number + 5 small circles (the JS fills the circles up to the current step).
-                         For screen readers the circles are one progress bar (role="progressbar") with its value -->
-                    <!-- התקדמות: מספר השלב ו-5 עיגולים קטנים (הקוד ממלא את העיגולים עד השלב הנוכחי).
-                         עבור קורא מסך העיגולים הם פס התקדמות אחד עם הערך שלו -->
-                    <div class="d-flex align-items-center gap-3">
-                        <p id="guide-step-counter" class="guide-step-counter mb-0">שלב 1 מתוך 5</p>
-                        <div class="guide-dots" id="guide-progress" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5">
-                            <span class="guide-dot"></span>
-                            <span class="guide-dot"></span>
-                            <span class="guide-dot"></span>
-                            <span class="guide-dot"></span>
-                            <span class="guide-dot"></span>
+                    <!-- Progress: 4 numbered circles on a light strip (the JS fills the circles up to the current step).
+                         For screen readers the circles are one progress bar (role="progressbar") that says "step 1 of 4" (aria-valuetext, the JS updates it);
+                         the numbers inside the circles are only for the eye (aria-hidden) -->
+                    <!-- התקדמות: 4 עיגולים ממוספרים על פס בהיר (הקוד ממלא את העיגולים עד השלב הנוכחי).
+                         עבור קורא מסך העיגולים הם פס התקדמות אחד שאומר "שלב 1 מתוך 4" (הקוד מעדכן אותו);
+                         המספרים שבתוך העיגולים רק לעין -->
+                    <div class="progress-strip">
+                        <div class="guide-dots guide-dots-numbered" id="guide-progress" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="4" aria-valuetext="שלב 1 מתוך 4">
+                            <span class="guide-dot" aria-hidden="true">1</span>
+                            <span class="guide-dot" aria-hidden="true">2</span>
+                            <span class="guide-dot" aria-hidden="true">3</span>
+                            <span class="guide-dot" aria-hidden="true">4</span>
                         </div>
                     </div>
                 </div>
@@ -363,88 +355,129 @@
                         <img src="assets/images/tzachi/natural.png" alt="" class="guide-host-image" width="1248" height="1668">
                         <div class="guide-bubble" aria-live="polite">
                             <h3 id="guide-bubble-title">שלב 1: איתור ההזמנה</h3>
-                            <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה. מקלידים את מספר ההזמנה מהמדבקה, והמערכת שולפת אותה.</p>
-                            <!-- Finish message: an extra bold line in the bubble, shown only on step 5 (the JS shows it) -->
-                            <!-- הודעת הסיום: שורה מודגשת נוספת בבועה, מוצגת רק בשלב 5 (הקוד מציג אותה) -->
+                            <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה: מקלידים את מספר ההזמנה מהמדבקה שעל הקרטון ולוחצים "חיפוש". כאן המספר כבר מופיע לדוגמה, אז רק לחצו על "חיפוש".</p>
+                            <!-- Finish message: an extra bold line in the bubble, shown only after "confirm report" on step 4 (the JS shows it) -->
+                            <!-- הודעת הסיום: שורה מודגשת נוספת בבועה, מוצגת רק אחרי "אישור דיווח" בשלב 4 (הקוד מציג אותה) -->
                             <p id="guide-finish-message" class="guide-finish-message" hidden>את התיאוריה עברתם, עכשיו נראה אתכם בפעולה!</p>
                         </div>
                     </div>
 
-                    <!-- The sample system screen. It is a picture for screen readers (role="img"), because its fields cannot be used – the explanation comes from the bubble.
-                         Each area that can be highlighted has data-step with its step number -->
-                    <!-- מסך המערכת לדוגמה. עבור קורא מסך הוא תמונה, כי אי אפשר להשתמש בשדות שלו – ההסבר מגיע מהבועה.
-                         לכל אזור שאפשר להדגיש יש סימון עם מספר השלב שלו -->
-                    <div class="wms-screen" role="img" aria-label="הדמיה של מסך קבלת סחורה במערכת ניהול מחסן">
-
-                        <!-- Side menu of the sample system -->
-                        <!-- תפריט הצד של המערכת לדוגמה -->
-                        <div class="wms-sidebar">
-                            <ul>
-                                <li>לוח בקרה</li>
-                                <li class="wms-sidebar-active">קבלת סחורה</li>
-                                <li>מלאי</li>
-                                <li>דוחות</li>
-                            </ul>
-                        </div>
+                    <!-- The sample system screen (without a side menu, to save room), with real buttons and fields (with labels), but nothing is sent:
+                         the learner only presses "search", the exception types and "confirm report". The fields are read only (they show an example
+                         in the placeholder) and are not in the Tab order (tabindex="-1"), because there is nothing to do in them; screen readers still read them.
+                         Each control works only in its step (the JS locks the others). Each area that can be highlighted has data-step with its step number -->
+                    <!-- מסך המערכת לדוגמה (בלי תפריט צד, כדי לחסוך מקום), עם כפתורים ושדות אמיתיים (עם תוויות), אבל שום דבר לא נשלח:
+                         הלומד רק לוחץ על "חיפוש", על סוגי החריגה ועל "אישור דיווח". השדות לקריאה בלבד (הם מראים דוגמה
+                         בטקסט המקדים) ולא נמצאים בסדר המעבר במקלדת, כי אין מה לעשות בהם; קורא מסך עדיין מקריא אותם.
+                         כל פקד פועל רק בשלב שלו (הקוד נועל את השאר). לכל אזור שאפשר להדגיש יש סימון עם מספר השלב שלו -->
+                    <div class="wms-screen">
 
                         <!-- Main area of the sample system -->
                         <!-- האזור הראשי של המערכת לדוגמה -->
                         <div class="wms-main">
                             <p class="wms-title">קבלת סחורה</p>
 
-                            <!-- Step 1: order search -->
-                            <!-- שלב 1: חיפוש ההזמנה -->
+                            <!-- Step 1: the order number (already written, read only) and the search button.
+                                 The field and the button stay together in one row (Bootstrap flex); on a phone the label goes above them -->
+                            <!-- שלב 1: מספר ההזמנה (כבר כתוב, לקריאה בלבד) וכפתור החיפוש.
+                                 השדה והכפתור נשארים יחד בשורה אחת (פריסה גמישה של בוטסטרפ); בטלפון התווית עולה מעליהם -->
                             <div class="wms-area" data-step="1">
-                                <span class="wms-label">מספר הזמנה</span>
-                                <span class="wms-field" lang="en">PO-2026-1045</span>
-                                <span class="wms-button wms-button-search">חיפוש</span>
+                                <label for="wms-order-number" class="wms-label">מספר הזמנה</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="text" class="wms-field" id="wms-order-number" value="PO-2026-1045" size="12" lang="en" dir="ltr" readonly tabindex="-1">
+                                    <button type="button" class="wms-button wms-button-search text-nowrap" id="wms-search">חיפוש</button>
+                                </div>
                             </div>
 
-                            <!-- Steps 2 and 3: the order table (step 2 = item code + description cells, step 3 = ordered + received quantity cells) -->
-                            <!-- שלבים 2 ו-3: טבלת ההזמנה (שלב 2 = תאי המק"ט והתיאור, שלב 3 = תאי הכמות שהוזמנה והכמות שהתקבלה) -->
+                            <!-- Step 2: the order details (item code, product type, ordered quantity). The JS writes them from js/guideData.js when the page loads,
+                                 but they are invisible (Bootstrap invisible) until the search – so the table keeps its height and nothing jumps -->
+                            <!-- שלב 2: פרטי ההזמנה (מק"ט, סוג המוצר, הכמות שהוזמנה). הקוד כותב אותם מקובץ נתוני המדריך כשהעמוד נטען,
+                                 אבל הם בלתי נראים עד החיפוש – כך שהטבלה שומרת על הגובה שלה ושום דבר לא קופץ -->
                             <table class="table wms-table">
                                 <thead>
                                     <tr>
-                                        <th>מק"ט</th>
-                                        <th>תיאור</th>
-                                        <th>הוזמן</th>
-                                        <th>התקבל</th>
+                                        <th scope="col">מק"ט</th>
+                                        <th scope="col">סוג המוצר</th>
+                                        <th scope="col">הוזמן</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="wms-area" data-step="2" lang="en">PEN-BL-025</td>
-                                        <td class="wms-area" data-step="2">עטים כדוריים כחולים 0.7 מ"מ</td>
-                                        <td class="wms-area" data-step="3">100</td>
-                                        <td class="wms-area" data-step="3"><span class="wms-field" id="wms-received">—</span></td>
+                                        <td class="wms-area" data-step="2"><span class="wms-order-value invisible" id="wms-order-sku" lang="en"></span></td>
+                                        <td class="wms-area" data-step="2"><span class="wms-order-value invisible" id="wms-order-product"></span></td>
+                                        <td class="wms-area" data-step="2"><span class="wms-order-value invisible" id="wms-order-quantity"></span></td>
                                     </tr>
                                 </tbody>
                             </table>
 
-                            <!-- Step 4: exception report (type + description) -->
-                            <!-- שלב 4: דיווח על חריגה (סוג החריגה ותיאור החריגה) -->
-                            <div class="wms-area" data-step="4">
-                                <span class="wms-label">סוג חריגה</span>
-                                <span class="wms-field" id="wms-exception-type">—</span>
-                                <span class="wms-label">תיאור החריגה</span>
-                                <span class="wms-field" id="wms-exception-description">—</span>
+                            <!-- Step 3: the exception type (4 radio buttons in a group with a name) and under them the fields of the chosen type.
+                                 The 4 field groups are in one grid cell, one on top of the other (CSS), so the area is always as high as the highest one and does not jump.
+                                 A group that is not chosen is invisible (Bootstrap invisible – also hidden from screen readers and the keyboard) -->
+                            <!-- שלב 3: סוג החריגה (4 כפתורי בחירה בקבוצה עם שם) ומתחתיהם השדות של הסוג שנבחר.
+                                 קבוצות השדות נמצאות באותו תא, אחת על השנייה (עיצוב), כך שהאזור תמיד בגובה של הגבוהה מהן ולא קופץ.
+                                 קבוצה שלא נבחרה בלתי נראית (מחלקה של בוטסטרפ – מוסתרת גם מקורא מסך ומהמקלדת) -->
+                            <div class="wms-area d-flex flex-column align-items-stretch align-self-stretch" data-step="3">
+                                <div class="d-flex flex-wrap align-items-center column-gap-3" role="radiogroup" aria-labelledby="wms-exception-label">
+                                    <span class="wms-label" id="wms-exception-label">סוג חריגה:</span>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-none" value="none">
+                                        <label class="form-check-label" for="wms-exception-none">אין חריגה</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-quantity" value="quantity">
+                                        <label class="form-check-label" for="wms-exception-quantity">כמות</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-model" value="model">
+                                        <label class="form-check-label" for="wms-exception-model">סוג ודגם</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-packaging" value="packaging">
+                                        <label class="form-check-label" for="wms-exception-packaging">אריזה</label>
+                                    </div>
+                                </div>
+
+                                <!-- The fields of each type (data-exception = the value of its radio button; "no exception" has no fields).
+                                     Each label stays in one row with its field (on a phone too); the two fields of "type and model" are two pairs (Bootstrap flex) -->
+                                <!-- השדות של כל סוג (הסימון = הערך של כפתור הבחירה שלו; ל"אין חריגה" אין שדות).
+                                     כל תווית נשארת בשורה אחת עם השדה שלה (גם בטלפון); שני השדות של "סוג ודגם" הם שני זוגות (פריסה גמישה של בוטסטרפ) -->
+                                <div class="wms-exception-details">
+                                    <div class="wms-row invisible" data-exception="quantity">
+                                        <label for="wms-received-quantity" class="wms-label">הכמות שהתקבלה</label>
+                                        <input type="text" class="wms-field" id="wms-received-quantity" placeholder="למשל: 98" readonly tabindex="-1">
+                                    </div>
+                                    <div class="wms-row invisible" data-exception="model">
+                                        <div class="wms-field-pair d-flex align-items-center gap-2">
+                                            <label for="wms-received-sku" class="wms-label">המק"ט שהתקבל</label>
+                                            <input type="text" class="wms-field" id="wms-received-sku" size="16" placeholder="למשל: PEN-RD-025" readonly tabindex="-1">
+                                        </div>
+                                        <div class="wms-field-pair d-flex align-items-center gap-2 flex-grow-1">
+                                            <label for="wms-received-product" class="wms-label">סוג המוצר שהתקבל</label>
+                                            <input type="text" class="wms-field flex-grow-1" id="wms-received-product" placeholder="למשל: עט אדום" readonly tabindex="-1">
+                                        </div>
+                                    </div>
+                                    <div class="wms-row invisible" data-exception="packaging">
+                                        <label for="wms-damage-description" class="wms-label">תיאור הפגם</label>
+                                        <textarea class="wms-field flex-grow-1" id="wms-damage-description" rows="1" placeholder="למשל: קרע בתחתית האריזה" readonly tabindex="-1"></textarea>
+                                    </div>
+                                </div>
                             </div>
 
-                            <!-- Step 5: confirm button + summary and confirmation message (hidden until step 5) -->
-                            <!-- שלב 5: כפתור אישור, וסיכום והודעת אישור (מוסתרים עד שלב 5) -->
-                            <div class="wms-area" data-step="5">
-                                <span class="wms-button wms-button-primary">אישור דיווח</span>
-                                <p class="wms-confirmation" id="wms-confirmation" hidden>
-                                    הזמנה <span lang="en">PO-2026-1045</span> · התקבלו 50 · חסרות 50 · הדיווח נשמר בהצלחה ✓
-                                </p>
+                            <!-- Step 4: the confirm button, and the confirmation message (hidden until the button is pressed) -->
+                            <!-- שלב 4: כפתור האישור, והודעת האישור (מוסתרת עד שלוחצים על הכפתור) -->
+                            <div class="wms-area" data-step="4">
+                                <button type="button" class="wms-button wms-button-primary" id="wms-confirm">אישור דיווח</button>
+                                <p class="wms-confirmation" id="wms-confirmation" hidden>הדיווח נשלח בהצלחה ✓</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Step buttons, in one row under the screen (Bootstrap flex): previous (secondary, locked on step 1) and next (the main orange button).
-                         On step 5 the game button comes instead of "next" – the JS shows and hides them -->
+                         "Next" is locked on step 1 until "search" and on step 3 until all 4 exception types were checked.
+                         On step 4 "next" is hidden, and after "confirm report" the game button comes in its place – the JS shows and hides them -->
                     <!-- כפתורי השלבים, בשורה אחת מתחת למסך (פריסה גמישה של בוטסטרפ): הקודם (משני, נעול בשלב 1) והבא (הכפתור הכתום הראשי).
-                         בשלב 5 הכפתור למשחק בא במקום "הבא" – הקוד מציג ומסתיר אותם -->
+                         "הבא" נעול בשלב 1 עד "חיפוש", ובשלב 3 עד שבודקים את כל 4 סוגי החריגה.
+                         בשלב 4 "הבא" מוסתר, ואחרי "אישור דיווח" הכפתור למשחק בא במקומו – הקוד מציג ומסתיר אותם -->
                     <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
                         <button type="button" class="btn guide-nav-button" id="guide-prev" disabled>הקודם</button>
                         <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="guide-next">הבא</button>
@@ -471,18 +504,20 @@
                 </div>
 
                 <!-- Above the current stage of the game (Bootstrap grid): Tzachi, and next to him the progress of the game.
-                     On a wide screen Tzachi is as wide as the station, and the progress is above the purchase order, so it is seen together with the game.
-                     On a small screen the progress comes first, and Tzachi comes after the stage, so his answer is seen right after an action -->
+                     On a wide screen Tzachi is as wide as the station, and the progress is in the middle above the purchase order, so it is seen together with the game.
+                     In the report stage the JS changes the widths: Tzachi as wide as the system screen, and the progress in the middle above the label.
+                     On a small screen Tzachi comes first, then the progress and the stage, so his bubble is always above the game -->
                 <!-- מעל השלב הנוכחי של המשחק (רשת של בוטסטרפ): צחי, ולידו ההתקדמות במשחק.
-                     במסך רחב צחי ברוחב של העמדה, וההתקדמות מעל הזמנת הרכש, כדי שרואים אותה יחד עם המשחק.
-                     במסך קטן ההתקדמות באה ראשונה, וצחי בא אחרי השלב, כדי שרואים את התשובה שלו מיד אחרי פעולה -->
+                     במסך רחב צחי ברוחב של העמדה, וההתקדמות באמצע מעל הזמנת הרכש, כדי שרואים אותה יחד עם המשחק.
+                     בשלב הדיווח הקוד משנה את הרוחב: צחי ברוחב של מסך המערכת, וההתקדמות באמצע מעל המדבקה.
+                     במסך קטן צחי בא ראשון, ואחריו ההתקדמות והשלב, כדי שהבועה שלו תמיד תהיה מעל המשחק -->
                 <div class="row g-3">
 
                     <!-- Tzachi, the game host: his picture (the JS changes his face: natural / happy / confused) and his speech bubble.
                          His lines and the game feedback are shown inside the bubble, and screen readers read them when they change -->
                     <!-- צחי, המלווה של המשחק: התמונה שלו (הקוד מחליף את ההבעה: רגילה / שמחה / מבולבלת) ובועת הדיבור שלו.
                          המשפטים שלו והמשוב של המשחק מוצגים בתוך הבועה, וקורא המסך מקריא אותם כשהם משתנים -->
-                    <div class="col-lg-7 order-last order-lg-first">
+                    <div class="col-lg-7" id="game-host-column">
                         <div class="game-host">
                             <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="1248" height="1668">
                             <div class="game-host-bubble">
@@ -492,17 +527,19 @@
                         </div>
                     </div>
 
-                    <!-- The progress of the game (Bootstrap flex): the counter (which package / report of how many) and its progress circles next to Tzachi, and the sound button at the other end.
-                         The JS fills the counter and builds the circles (the same circles as in the guided walkthrough) -->
-                    <!-- ההתקדמות במשחק (פריסה גמישה של בוטסטרפ): המונה (איזו חבילה / דיווח מתוך כמה) ועיגולי ההתקדמות שלו ליד צחי, וכפתור הצליל בקצה השני.
-                         הקוד ממלא את המונה ובונה את העיגולים (אותם עיגולים כמו בסיור המודרך) -->
-                    <div class="col-lg-5">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 h-100">
-                            <div class="d-flex flex-wrap align-items-center gap-3">
-                                <p class="game-counter mb-0" id="game-counter"></p>
-                                <div class="guide-dots" id="game-progress" role="progressbar" aria-label="התקדמות במשחק" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6"></div>
-                            </div>
-                            <button type="button" class="btn guide-nav-button game-sound-button text-nowrap" id="game-sound-button">🔊 צליל פועל</button>
+                    <!-- The progress of the game, next to Tzachi, on one light strip (Bootstrap flex):
+                         the numbered progress circles (one for each package / report – the JS builds them, the same circles as in the guided walkthrough),
+                         and at the end of the strip: in the sorting stage the sound button (an icon only), in the report stage the pile the package was sorted to.
+                         For screen readers the circles are one progress bar that says "package 2 of 6" (the JS updates it) -->
+                    <!-- ההתקדמות במשחק, ליד צחי, על פס בהיר אחד (פריסה גמישה של בוטסטרפ):
+                         עיגולי ההתקדמות הממוספרים (עיגול לכל חבילה / דיווח – הקוד בונה אותם, אותם עיגולים כמו בסיור המודרך),
+                         ובסוף הפס: בשלב המיון כפתור הצליל (אייקון בלבד), בשלב הדיווח הערמה שאליה החבילה מוינה.
+                         עבור קורא מסך העיגולים הם פס התקדמות אחד שאומר "חבילה 2 מתוך 6" (הקוד מעדכן אותו) -->
+                    <div class="col-lg-5 d-flex justify-content-center align-items-center" id="game-progress-column">
+                        <div class="progress-strip d-flex align-items-center gap-2">
+                            <div class="guide-dots guide-dots-numbered" id="game-progress" role="progressbar" aria-label="התקדמות במשחק" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6"></div>
+                            <p class="wms-sorted-tag mb-0" id="report-sorted-tag" hidden></p>
+                            <button type="button" class="btn guide-nav-button game-sound-button" id="game-sound-button" aria-label="צליל" aria-pressed="true">🔊</button>
                         </div>
                     </div>
 
@@ -514,12 +551,28 @@
 
                         <!-- ===== Stage 1: checking and sorting the packages ===== -->
                         <!-- ===== שלב 1: בדיקה ומיון של החבילות ===== -->
-                        <div id="game-sorting-stage">
+                        <div id="game-sorting-stage" data-tab="carton">
+
+                            <!-- Phone only (Bootstrap d-md-none): three buttons that choose what is checked now – the carton (turning), the data
+                                 (the purchase order and the shipping label) or the contents (opening the carton) – and a short line under them.
+                                 The JS sets data-tab on the stage, and the CSS shows only the parts of the chosen check. On a wider screen everything is shown together -->
+                            <!-- רק בטלפון (מחלקה של בוטסטרפ): שלושה כפתורים שבוחרים מה בודקים עכשיו – הקרטון (סיבוב), הנתונים
+                                 (הזמנת הרכש ומדבקת המשלוח) או התכולה (פתיחת הקרטון) – ושורה קצרה מתחתיהם.
+                                 הקוד מסמן על השלב מה נבחר, והעיצוב מציג רק את החלקים של הבדיקה שנבחרה. במסך רחב יותר הכול מוצג יחד -->
+                            <div class="d-md-none mb-3">
+                                <div class="btn-group w-100" role="group" aria-label="מה בודקים">
+                                    <button type="button" class="btn guide-nav-button game-tab" data-tab="carton" aria-pressed="true">קרטון</button>
+                                    <button type="button" class="btn guide-nav-button game-tab" data-tab="data" aria-pressed="false">נתונים</button>
+                                    <button type="button" class="btn guide-nav-button game-tab" data-tab="contents" aria-pressed="false">תכולה</button>
+                                </div>
+                                <p class="game-tab-hint" id="game-tab-hint" aria-live="polite"></p>
+                            </div>
+
                             <div class="row g-3">
 
                                 <!-- Inspection station: the carton on the conveyor, and under it a bar of buttons (open, enlarge the label, turn) -->
                                 <!-- עמדת הבדיקה: הקרטון על המסוע, ומתחתיו פס כפתורים (פתיחה, הגדלת המדבקה, סיבוב) -->
-                                <div class="col-md-8 col-lg-7">
+                                <div class="col-md-8 col-lg-7 game-station-column">
                                     <div class="game-station-frame">
                                         <div class="game-station" id="game-station">
                                             <!-- Background: a faint shelving rack with boxes (decorative drawing) -->
@@ -561,9 +614,9 @@
                                              וסיבוב הקרטון בצד השני: ארבעה כפתורי חצים (המאפיינים אומרים בכמה מעלות לסובב)
                                              ושם הצד שמול הלומדת (קורא המסך מקריא אותו כשהוא משתנה) -->
                                         <div class="game-controls d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                            <div class="d-flex flex-wrap gap-2">
+                                            <div class="game-carton-actions d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="game-open-button">✂ פתיחת הקרטון</button>
-                                                <button type="button" class="btn guide-nav-button" id="game-zoom-label-button">הגדלת מדבקה</button>
+                                                <button type="button" class="btn guide-nav-button game-zoom-button" id="game-zoom-label-button">הגדלת מדבקה</button>
                                             </div>
                                             <div class="game-turn-controls">
                                                 <button type="button" class="btn guide-nav-button game-turn-button d-inline-flex align-items-center justify-content-center" data-turn-x="0" data-turn-y="90" aria-label="סיבוב הקרטון ימינה">→</button>
@@ -587,6 +640,10 @@
                                         <h3 class="visually-hidden">שולחן הבדיקה</h3>
                                         <div id="game-order"></div>
                                     </div>
+
+                                    <!-- Phone only: the shipping label of the carton under the purchase order, to compare them (the JS fills it) -->
+                                    <!-- רק בטלפון: מדבקת המשלוח של הקרטון מתחת להזמנת הרכש, כדי להשוות ביניהן (הקוד ממלא אותה) -->
+                                    <div class="game-mobile-label d-md-none" id="game-mobile-label"></div>
 
                                     <!-- The two piles under the purchase order (Bootstrap grid), under a question: a sign button above a pallet; the sorted cartons pile up on the pallet.
                                          mt-auto pushes them to the bottom of the column -->
@@ -623,111 +680,126 @@
                             <button type="button" class="btn btn-lg btn-beam align-self-center" id="game-to-report">קדימה, לדיווח!</button>
                         </div>
 
-                        <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). The same screen as the sample of section 3 (the same wms classes),
-                             but with real fields. Built and checked by js/gameReport.js ===== -->
-                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). אותו מסך כמו הדוגמה של מקטע 3 (אותן מחלקות),
-                             אבל עם שדות אמיתיים. הקובץ של הדיווח בונה ובודק אותו ===== -->
+                        <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). The same screen and the same steps as the sample of section 3
+                             (the same wms classes), but with real fields. Built and checked by js/gameReport.js ===== -->
+                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). אותו מסך ואותם שלבים כמו הדוגמה של מקטע 3
+                             (אותן מחלקות), אבל עם שדות אמיתיים. הקובץ של הדיווח בונה ובודק אותו ===== -->
                         <div class="game-report" id="game-report-stage" hidden>
-                            <div class="row g-3">
+                            <!-- On a wide screen the system screen is in the middle of the label's height (Bootstrap align).
+                                 The label column is a little wider until 1200 pixels, so the progress strip above it (with the pile tag) fits in one row -->
+                            <!-- במסך רחב מסך המערכת באמצע הגובה של המדבקה (יישור של בוטסטרפ).
+                                 העמודה של המדבקה קצת רחבה יותר עד 1200 פיקסלים, כדי שפס ההתקדמות שמעליה (עם תגית הערמה) ייכנס בשורה אחת -->
+                            <div class="row g-3 align-items-lg-center">
 
-                                <!-- The shipping label of the package to report, and the pile it was sorted to.
+                                <!-- The shipping label of the package to report (the pile it was sorted to is in the progress strip above),
+                                     and under it a button that opens the carton of the package again, to check what was wrong with it (for example a torn side).
                                      First in the page (read first); on a wide screen the system screen comes before it (Bootstrap order), so the label is on the left -->
-                                <!-- מדבקת המשלוח של החבילה לדיווח, והערמה שאליה היא מוינה.
+                                <!-- מדבקת המשלוח של החבילה לדיווח (הערמה שאליה היא מוינה נמצאת בפס ההתקדמות למעלה),
+                                     ומתחתיה כפתור שפותח שוב את הקרטון של החבילה, כדי לבדוק מה לא היה בסדר בו (למשל צד קרוע).
                                      ראשונה בעמוד (נקראת קודם); במסך רחב מסך המערכת בא לפניה (סדר של בוטסטרפ), כך שהמדבקה בצד שמאל -->
-                                <div class="col-lg-4">
-                                    <p class="wms-sorted-tag" id="report-sorted-tag"></p>
-                                    <div id="report-package"></div>
+                                <div class="col-lg-5 col-xl-4 text-center">
+                                    <div id="report-package" class="text-start"></div>
+                                    <button type="button" class="btn guide-nav-button mt-2" id="report-carton-button">צפייה בקרטון</button>
                                 </div>
 
-                                <!-- The system screen: side menu + main area, like the sample screen. novalidate = our own feedback instead of the browser's -->
-                                <!-- מסך המערכת: תפריט צד ואזור ראשי, כמו המסך לדוגמה. ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
-                                <div class="col-lg-8 order-lg-first">
+                                <!-- The system screen, like the sample screen (no side menu). novalidate = our own feedback instead of the browser's -->
+                                <!-- מסך המערכת, כמו המסך לדוגמה (בלי תפריט צד). ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
+                                <div class="col-lg-7 col-xl-8 order-lg-first">
                                     <form class="wms-screen" id="report-form" novalidate aria-labelledby="report-title">
-
-                                        <!-- Side menu (decoration only, hidden from screen readers) -->
-                                        <!-- תפריט הצד (קישוט בלבד, מוסתר מקורא מסך) -->
-                                        <div class="wms-sidebar" aria-hidden="true">
-                                            <ul>
-                                                <li>לוח בקרה</li>
-                                                <li class="wms-sidebar-active">קבלת סחורה</li>
-                                                <li>מלאי</li>
-                                                <li>דוחות</li>
-                                            </ul>
-                                        </div>
-
-                                        <!-- Main area -->
-                                        <!-- האזור הראשי -->
                                         <div class="wms-main">
                                             <h3 class="wms-title" id="report-title" tabindex="-1">קבלת סחורה</h3>
 
-                                            <!-- Step 1: the order number and a search button (shows the ordered quantity in the table) -->
-                                            <!-- שלב 1: מספר ההזמנה וכפתור חיפוש (מציג בטבלה את הכמות שהוזמנה) -->
-                                            <div class="wms-row">
+                                            <!-- The steps are areas (wms-area) like in the sample of section 3, so the guide of the first report highlights them the same way -->
+                                            <!-- השלבים הם אזורים כמו בדוגמה של מקטע 3, כדי שההדרכה של הדיווח הראשון תדגיש אותם באותה צורה -->
+
+                                            <!-- Step 1: the order number (typed from the label) and the search button. The field and the button stay together in one row (Bootstrap flex) -->
+                                            <!-- שלב 1: מספר ההזמנה (מוקלד מהמדבקה) וכפתור החיפוש. השדה והכפתור נשארים יחד בשורה אחת (פריסה גמישה של בוטסטרפ) -->
+                                            <div class="wms-area">
                                                 <label for="report-order" class="wms-label">מספר הזמנה</label>
-                                                <input type="text" class="wms-field" id="report-order" lang="en" dir="ltr" autocomplete="off" spellcheck="false">
-                                                <button type="button" class="wms-button wms-button-search" id="report-search">חיפוש</button>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <input type="text" class="wms-field" id="report-order" size="14" lang="en" dir="ltr" autocomplete="off" spellcheck="false">
+                                                    <button type="button" class="wms-button wms-button-search text-nowrap" id="report-search">חיפוש</button>
+                                                </div>
                                             </div>
 
-                                            <!-- Steps 2 and 3: the table (item code, description and received quantity are typed; "ordered" comes from the search) -->
-                                            <!-- שלבים 2 ו-3: הטבלה (המק"ט, התיאור והכמות שהתקבלה מוקלדים; "הוזמן" מגיע מהחיפוש) -->
+                                            <!-- Step 2: the details of the order that the search found (read only – the JS fills them; "—" until a search) -->
+                                            <!-- שלב 2: הפרטים של ההזמנה שהחיפוש מצא (לקריאה בלבד – הקוד ממלא אותם; קו עד שמחפשים) -->
                                             <table class="table wms-table">
                                                 <thead>
                                                     <tr>
                                                         <th scope="col">מק"ט</th>
-                                                        <th scope="col">תיאור</th>
+                                                        <th scope="col">סוג המוצר</th>
                                                         <th scope="col">הוזמן</th>
-                                                        <th scope="col">התקבל</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody>
+                                                <tbody aria-live="polite">
                                                     <tr>
-                                                        <td><input type="text" class="wms-field" id="report-sku" aria-label="מק&quot;ט" lang="en" dir="ltr" autocomplete="off" spellcheck="false"></td>
-                                                        <td><input type="text" class="wms-field" id="report-item-description" aria-label="תיאור" autocomplete="off"></td>
-                                                        <td id="report-ordered" aria-live="polite">—</td>
-                                                        <td><input type="number" class="wms-field" id="report-quantity" aria-label="התקבל" min="0" step="1" inputmode="numeric"></td>
+                                                        <td id="report-order-sku" lang="en">—</td>
+                                                        <td id="report-order-product">—</td>
+                                                        <td id="report-order-quantity">—</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
 
-                                            <!-- Step 4: the exception type (check boxes, built by the JS) and the exception description (free text) -->
-                                            <!-- שלב 4: סוג החריגה (תיבות סימון, הקוד בונה אותן) ותיאור החריגה (טקסט חופשי) -->
-                                            <div class="wms-row" id="report-problems" role="group" aria-labelledby="report-problems-label">
-                                                <span class="wms-label" id="report-problems-label">סוג חריגה</span>
-                                                <div class="d-flex flex-wrap column-gap-3 small" id="report-problem-options"></div>
-                                            </div>
-                                            <div class="wms-row">
-                                                <label for="report-exception-description" class="wms-label">תיאור החריגה</label>
-                                                <input type="text" class="wms-field flex-grow-1" id="report-exception-description" autocomplete="off">
+                                            <!-- Step 3: the exception type (check boxes – a package can have 2 problems) and under them the fields of each marked type.
+                                                 A type that is not marked has its fields invisible (Bootstrap invisible – also hidden from screen readers and the keyboard),
+                                                 but they keep their place, so the screen does not jump -->
+                                            <!-- שלב 3: סוג החריגה (תיבות סימון – לחבילה יכולות להיות 2 בעיות) ומתחתיהן השדות של כל סוג שסומן.
+                                                 לסוג שלא סומן השדות בלתי נראים (מחלקה של בוטסטרפ – מוסתרים גם מקורא מסך ומהמקלדת),
+                                                 אבל הם שומרים על המקום שלהם, כדי שהמסך לא יקפוץ -->
+                                            <div class="wms-area d-flex flex-column align-items-stretch align-self-stretch">
+                                                <div class="d-flex flex-wrap align-items-center column-gap-3" id="report-problems" role="group" aria-labelledby="report-problems-label">
+                                                    <span class="wms-label" id="report-problems-label">סוג חריגה:</span>
+                                                    <div class="form-check form-check-inline m-0">
+                                                        <input class="form-check-input" type="checkbox" name="report-problem" id="report-problem-none" value="none">
+                                                        <label class="form-check-label" for="report-problem-none">אין חריגה</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline m-0">
+                                                        <input class="form-check-input" type="checkbox" name="report-problem" id="report-problem-quantity" value="quantity">
+                                                        <label class="form-check-label" for="report-problem-quantity">כמות</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline m-0">
+                                                        <input class="form-check-input" type="checkbox" name="report-problem" id="report-problem-sku" value="sku">
+                                                        <label class="form-check-label" for="report-problem-sku">סוג ודגם</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline m-0">
+                                                        <input class="form-check-input" type="checkbox" name="report-problem" id="report-problem-damage" value="damage">
+                                                        <label class="form-check-label" for="report-problem-damage">אריזה</label>
+                                                    </div>
+                                                </div>
+
+                                                <!-- The fields of each type (data-exception = the value of its check box; "no exception" has no fields) -->
+                                                <!-- השדות של כל סוג (הסימון = הערך של תיבת הסימון שלו; ל"אין חריגה" אין שדות) -->
+                                                <div class="wms-exception-details">
+                                                    <div class="wms-row invisible" data-exception="quantity">
+                                                        <label for="report-quantity" class="wms-label">הכמות שהתקבלה</label>
+                                                        <input type="number" class="wms-field" id="report-quantity" min="0" step="1" inputmode="numeric">
+                                                    </div>
+                                                    <div class="wms-row invisible" data-exception="sku">
+                                                        <div class="wms-field-pair d-flex align-items-center gap-2">
+                                                            <label for="report-sku" class="wms-label">המק"ט שהתקבל</label>
+                                                            <input type="text" class="wms-field" id="report-sku" size="16" lang="en" dir="ltr" autocomplete="off" spellcheck="false">
+                                                        </div>
+                                                        <div class="wms-field-pair d-flex align-items-center gap-2 flex-grow-1">
+                                                            <label for="report-product" class="wms-label">סוג המוצר שהתקבל</label>
+                                                            <input type="text" class="wms-field flex-grow-1" id="report-product" autocomplete="off">
+                                                        </div>
+                                                    </div>
+                                                    <div class="wms-row invisible" data-exception="damage">
+                                                        <label for="report-damage-description" class="wms-label">תיאור הפגם</label>
+                                                        <textarea class="wms-field flex-grow-1" id="report-damage-description" rows="1" autocomplete="off"></textarea>
+                                                    </div>
+                                                </div>
                                             </div>
 
-                                            <!-- Step 5: confirm, and the hint button (from the second report) -->
-                                            <!-- שלב 5: אישור, וכפתור הרמז (מהדיווח השני) -->
-                                            <div class="wms-row">
+                                            <!-- Step 4: confirm, and the hint button (from the second report) -->
+                                            <!-- שלב 4: אישור, וכפתור הרמז (מהדיווח השני) -->
+                                            <div class="wms-area">
                                                 <button type="submit" class="wms-button wms-button-primary" id="report-submit">אישור דיווח</button>
                                                 <button type="button" class="wms-button" id="report-hint" hidden>צריכים רמז?</button>
                                             </div>
                                         </div>
                                     </form>
-                                </div>
-
-                                <!-- The open orders table, under the screen -->
-                                <!-- טבלת ההזמנות הפתוחות, מתחת למסך -->
-                                <div class="col-12">
-                                    <h4 class="wms-heading">הזמנות פתוחות</h4>
-                                    <div class="table-responsive">
-                                        <table class="table table-sm wms-orders-table">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">מס' הזמנה</th>
-                                                    <th scope="col">מק"ט</th>
-                                                    <th scope="col">מוצר</th>
-                                                    <th scope="col">כמות</th>
-                                                    <th scope="col">סטטוס</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="report-orders"></tbody>
-                                        </table>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -777,6 +849,22 @@
                                     <div class="col-md-6" id="game-label-modal-order"></div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The carton window of the report (Bootstrap modal, large): the JS moves the inspection station into it while it is open
+                     (with the carton of the package that is reported), and back when it closes – so the carton turns exactly like in the sorting -->
+                <!-- חלונית הקרטון של הדיווח (חלונית גדולה של בוטסטרפ): הקוד מעביר אליה את עמדת הבדיקה כל עוד היא פתוחה
+                     (עם הקרטון של החבילה שמדווחים עליה), ומחזיר אותה כשהיא נסגרת – כך שהקרטון מסתובב בדיוק כמו במיון -->
+                <div class="modal fade" id="game-carton-modal" tabindex="-1" aria-labelledby="game-carton-modal-title" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+                        <div class="modal-content game-label-modal game-carton-modal">
+                            <div class="modal-header">
+                                <h3 class="modal-title game-desk-title" id="game-carton-modal-title">צפייה בקרטון</h3>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
+                            </div>
+                            <div class="modal-body p-2" id="game-carton-modal-body"></div>
                         </div>
                     </div>
                 </div>
@@ -854,8 +942,9 @@
     <script src="js/SCORM_API_wrapper.js"></script>
     <script src="js/scorm.js"></script>
 
-    <!-- Our site script (must come after Bootstrap, because it uses it) -->
-    <!-- קובץ הקוד שלנו (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
+    <!-- Our site script: first the texts of the guide in section 3, then the code (must come after Bootstrap, because it uses it) -->
+    <!-- קובץ הקוד שלנו: קודם הטקסטים של המדריך במקטע 3, ואחריהם הקוד (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
+    <script src="js/guideData.js"></script>
     <script src="js/main.js"></script>
 
     <!-- The quiz: first the data (questions, answers, feedback), then the code that builds and checks the form -->

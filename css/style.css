@@ -837,52 +837,14 @@ h3 {
    6. מקטע 3 – הסיור המודרך במערכת המחסן לדוגמה
    ========================================================= */
 
-/* The sample "computer screen": label paper, ink outline, hard shadow. Side menu + main area side by side */
-/* "מסך המחשב" לדוגמה: נייר מדבקה, קו מתאר בצבע דיו, צל קשה. תפריט צד ואזור ראשי זה לצד זה */
+/* The sample "computer screen" (also the system of the game): label paper, ink outline, hard shadow */
+/* "מסך המחשב" לדוגמה (גם המערכת של המשחק): נייר מדבקה, קו מתאר בצבע דיו, צל קשה */
 .wms-screen {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
     background-color: var(--color-paper);
     border: var(--border-main);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     overflow: hidden;
-}
-
-/* Side menu: rack blue with light text */
-/* תפריט הצד: כחול מדף עם טקסט בהיר */
-.wms-sidebar {
-    padding: 0.75rem 0.5rem;
-    border-inline-end: var(--border-main);
-    background-color: var(--color-rack-blue);
-    color: var(--color-paper);
-}
-
-/* Side menu items one under the other, without bullets */
-/* פריטי תפריט הצד אחד מתחת לשני, בלי נקודות */
-.wms-sidebar ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* One side menu item */
-/* פריט אחד בתפריט הצד */
-.wms-sidebar li {
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-small);
-    font-size: 0.9rem;
-}
-
-/* The selected menu item ("receiving goods"): tape color */
-/* הפריט הנבחר בתפריט ("קבלת סחורה"): צבע סרט הדבקה */
-.wms-sidebar-active {
-    border: var(--border-small);
-    background-color: var(--color-tape);
-    color: var(--color-ink);
 }
 
 /* Main area: the parts one under the other */
@@ -932,8 +894,8 @@ h3 {
     color: var(--color-text-secondary);
 }
 
-/* Sample field: looks like a form field */
-/* שדה לדוגמה: נראה כמו שדה בטופס */
+/* Sample field: looks like a form field (also the real fields of the guide and of the game report) */
+/* שדה לדוגמה: נראה כמו שדה בטופס (גם השדות האמיתיים של המדריך ושל הדיווח במשחק) */
 .wms-field {
     display: inline-block;
     min-width: 3rem;
@@ -941,8 +903,18 @@ h3 {
     border: var(--border-small);
     border-radius: var(--radius-small);
     background-color: var(--color-wall);
+    color: var(--color-ink);
     font-family: var(--font-data);
     font-size: 0.9rem;
+}
+
+/* The example text in an empty field (placeholder): the secondary text color, without the browser's fading,
+   so it is easy to read (contrast of about 8:1 on the field background) */
+/* טקסט הדוגמה בשדה ריק: בצבע הטקסט המשני, בלי ההבהרה של הדפדפן,
+   כדי שיהיה קל לקרוא אותו (ניגודיות של בערך 8:1 על רקע השדה) */
+.wms-field::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
 }
 
 /* Sample button: outlined pill */
@@ -953,6 +925,7 @@ h3 {
     border: var(--border-small);
     border-radius: var(--radius-pill);
     background-color: var(--color-wall);
+    color: var(--color-ink);
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -962,6 +935,28 @@ h3 {
 .wms-button-primary {
     background-color: var(--color-beam-orange);
     box-shadow: var(--shadow-small);
+}
+
+/* Hover – the same in all the game and in the sample system: every button lifts a little (like the big orange buttons),
+   a light button gets the tape color and an orange button a darker orange (the game bar buttons already get these colors from Bootstrap) */
+/* מעבר עכבר – אותו דבר בכל המשחק ובמערכת לדוגמה: כל כפתור מתרומם מעט (כמו הכפתורים הכתומים הגדולים),
+   כפתור בהיר מקבל את צבע סרט הדבקה וכפתור כתום מקבל כתום כהה יותר (כפתורי המשחק כבר מקבלים את הצבעים האלה מבוטסטרפ) */
+.wms-button,
+#game .guide-nav-button {
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.wms-button:not(:disabled):hover,
+#game .guide-nav-button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.wms-button:not(:disabled):hover {
+    background-color: var(--color-tape);
+}
+
+.wms-button-primary:not(:disabled):hover {
+    background-color: var(--color-beam-orange-hover);
 }
 
 /* The order table (Bootstrap table): the full width of the main area, transparent background, small text */
@@ -974,12 +969,14 @@ h3 {
     font-size: 0.9rem;
 }
 
-/* Column widths by their content: the extra width of the table is shared between the columns by these sizes */
-/* רוחב העמודות לפי התוכן שלהן: הרוחב הנוסף של הטבלה מתחלק בין העמודות לפי הגדלים האלה */
-.wms-table th:nth-child(1) { width: 10rem; }   /* item code / מק"ט */
-.wms-table th:nth-child(2) { width: 18rem; }   /* description / תיאור */
-.wms-table th:nth-child(3) { width: 6.5rem; }   /* ordered / הוזמן */
-.wms-table th:nth-child(4) { width: 6.5rem; }   /* received / התקבל */
+/* Column widths by their content, in percent of the table, so the table never gets wider than its area
+   (when a table has fewer columns, the extra width is shared between its columns by these sizes) */
+/* רוחב העמודות לפי התוכן שלהן, באחוזים מהטבלה, כדי שהטבלה אף פעם לא תהיה רחבה יותר מהאזור שלה
+   (כשיש בטבלה פחות עמודות, הרוחב הנוסף מתחלק בין העמודות שלה לפי הגדלים האלה) */
+.wms-table th:nth-child(1) { width: 24%; }   /* item code / מק"ט */
+.wms-table th:nth-child(2) { width: 44%; }   /* description / תיאור */
+.wms-table th:nth-child(3) { width: 16%; }   /* ordered / הוזמן */
+.wms-table th:nth-child(4) { width: 16%; }   /* received / התקבל */
 
 /* A highlighted table cell: the frame is inside the cell (negative offset), so two highlighted cells side by side do not touch */
 /* תא מודגש בטבלה: המסגרת בתוך התא (מרחק שלילי), כך ששני תאים מודגשים זה לצד זה לא נוגעים */
@@ -1007,32 +1004,9 @@ h3 {
     padding: 0.3rem 0.5rem;
 }
 
-/* Phone: the side menu becomes a thin strip on top (items in one row), so the main area gets the full width.
-   The table columns size by their content (no fixed widths), so all 4 columns fit */
-/* טלפון: תפריט הצד הופך לפס דק למעלה (הפריטים בשורה אחת), כדי שהאזור הראשי יקבל את כל הרוחב.
-   העמודות של הטבלה לפי התוכן שלהן (בלי רוחב קבוע), כדי שכל 4 העמודות ייכנסו */
+/* Phone: a more compact main area. The table columns size by their content (no fixed widths), so all the columns fit */
+/* טלפון: אזור ראשי קומפקטי יותר. העמודות של הטבלה לפי התוכן שלהן (בלי רוחב קבוע), כדי שכל העמודות ייכנסו */
 @media (max-width: 767.98px) {
-    .wms-screen {
-        grid-template-columns: 1fr;
-    }
-
-    .wms-sidebar {
-        padding: 0.5rem;
-        border-inline-end: 0;
-        border-bottom: var(--border-main);
-    }
-
-    .wms-sidebar ul {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .wms-sidebar li {
-        padding: 0.2rem 0.6rem;
-        font-size: 0.85rem;
-    }
-
     .wms-main {
         gap: 0.6rem;
         padding: 0.75rem;
@@ -1087,12 +1061,71 @@ h3 {
     white-space: nowrap;
 }
 
-/* Phone: the message goes under the button, in the full width */
-/* טלפון: ההודעה יורדת מתחת לכפתור, ברוחב מלא */
+/* Phone: a smaller font, so the message fits in one line next to the button */
+/* טלפון: גופן קטן יותר, כדי שההודעה תיכנס בשורה אחת ליד הכפתור */
 @media (max-width: 767.98px) {
     .wms-confirmation {
-        flex-basis: 100%;
+        padding-inline: 0.5rem;
+        font-size: 0.8rem;
     }
+}
+
+/* Step 1: the search button pulses (grows a little and gets the tape color) 3 times and stops – less than 5 seconds
+   and much slower than 3 flashes a second (accessibility), so it calls the eye without bothering.
+   It starts only when the section comes into the screen (the JS adds is-in-view to the section) */
+/* שלב 1: כפתור החיפוש פועם (גדל קצת ומקבל את צבע סרט הדבקה) 3 פעמים ונעצר – פחות מ-5 שניות
+   והרבה יותר לאט מ-3 הבהובים בשנייה (נגישות), כדי שימשוך את העין בלי להפריע.
+   הוא מתחיל רק כשהמקטע נכנס למסך (הקוד מוסיף למקטע את המחלקה של "במסך") */
+.is-in-view .wms-guide .is-highlighted .wms-button-search:not(:disabled) {
+    animation: search-pulse 1.2s ease-in-out 3;
+}
+
+@keyframes search-pulse {
+    50% {
+        transform: scale(1.08);
+        background-color: var(--color-tape);
+    }
+}
+
+/* Step 3 of the guide: only one type is chosen, so the field groups of the exception types are in one grid cell, one on top of the other –
+   the area is always as high as the highest group and the screen does not jump when another type is chosen.
+   (In the game report a few types can be marked, so there the groups stay one under the other) */
+/* שלב 3 של המדריך: בוחרים רק סוג אחד, ולכן קבוצות השדות של סוגי החריגה באותו תא של רשת, אחת על השנייה –
+   האזור תמיד בגובה של הקבוצה הגבוהה ביותר, והמסך לא קופץ כשבוחרים סוג אחר.
+   (בדיווח של המשחק אפשר לסמן כמה סוגים, ולכן שם הקבוצות נשארות אחת מתחת לשנייה) */
+.wms-guide .wms-exception-details {
+    display: grid;
+}
+
+.wms-guide .wms-exception-details > * {
+    grid-area: 1 / 1;
+}
+
+/* The fields of the exception types are a little smaller, so the longest example (the product type) fits in its field on every screen */
+/* השדות של סוגי החריגה קצת קטנים יותר, כדי שהדוגמה הארוכה ביותר (סוג המוצר) תיכנס בשדה שלה בכל מסך */
+.wms-exception-details .wms-field {
+    font-size: 0.8rem;
+}
+
+/* Phone: each field stays in one row with its label and takes the rest of the row (it may get narrower than its usual width).
+   The two pairs of "type and model" are wide enough (14rem) that each one gets a row of its own */
+/* טלפון: כל שדה נשאר בשורה אחת עם התווית שלו ותופס את שאר השורה (מותר לו להיות צר מהרוחב הרגיל שלו).
+   שני הזוגות של "סוג ודגם" רחבים מספיק (14rem) כדי שכל אחד יקבל שורה משלו */
+@media (max-width: 767.98px) {
+    .wms-exception-details .wms-field {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .wms-field-pair {
+        flex: 1 1 14rem;
+    }
+}
+
+/* The damage description box keeps its size (one row), so the screen does not change */
+/* תיבת תיאור הפגם שומרת על הגודל שלה (שורה אחת), כדי שהמסך לא ישתנה */
+.wms-exception-details textarea {
+    resize: none;
 }
 
 /* Spotlight – the highlighted area, the same in every step: orange outline and a light tape background */
@@ -1124,14 +1157,13 @@ h3 {
     pointer-events: none;
 }
 
-/* Spotlight – dim everything else in the guide (not in the game report, which uses the same screen): the side menu, the title,
+/* Spotlight – dim everything else in the guide (not in the game report, which uses the same screen): the title,
    the table header, and every area that is not highlighted, does not contain the highlighted area and is not inside it */
-/* זרקור – מעמעמים את כל השאר במדריך (לא בדיווח של המשחק, שמשתמש באותו מסך): תפריט הצד, הכותרת,
+/* זרקור – מעמעמים את כל השאר במדריך (לא בדיווח של המשחק, שמשתמש באותו מסך): הכותרת,
    כותרות הטבלה, וכל אזור שלא מודגש, לא מכיל את האזור המודגש ולא נמצא בתוכו */
-.wms-guide .wms-sidebar,
 .wms-guide .wms-title,
 .wms-guide .wms-table thead,
-.wms-area:not(.is-highlighted):not(:has(.is-highlighted)):not(.is-highlighted .wms-area) {
+.wms-guide .wms-area:not(.is-highlighted):not(:has(.is-highlighted)):not(.is-highlighted .wms-area) {
     opacity: 0.4;
 }
 
@@ -1177,21 +1209,21 @@ h3 {
     transform: rotate(45deg);
 }
 
-/* Explanation card, above the system screen: Tzachi on the right and the bubble on the left, in one row.
-   A fixed minimum height (fits the longest step), so the screen and the buttons under it do not jump between steps */
-/* כרטיס ההסבר, מעל מסך המערכת: צחי מימין והבועה משמאל, בשורה אחת.
-   גובה מינימלי קבוע (מתאים לשלב הארוך ביותר), כדי שהמסך והכפתורים שמתחתיו לא יקפצו בין השלבים */
+/* Explanation card, above the system screen: Tzachi on the right and the bubble on the left, in one row,
+   Tzachi in the middle of the bubble's height. A fixed minimum height (fits the longest step), so the screen and the buttons under it do not jump between steps */
+/* כרטיס ההסבר, מעל מסך המערכת: צחי מימין והבועה משמאל, בשורה אחת,
+   וצחי באמצע הגובה של הבועה. גובה מינימלי קבוע (מתאים לשלב הארוך ביותר), כדי שהמסך והכפתורים שמתחתיו לא יקפצו בין השלבים */
 .guide-card {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: 1.25rem;
     min-height: var(--guide-card-height);
     margin-bottom: 0.6rem;
     --guide-card-height: 6.25rem;
 }
 
-/* Tzachi, small, standing at the bottom of the card */
-/* צחי, קטן, עומד בתחתית הכרטיס */
+/* Tzachi, small, next to the bubble */
+/* צחי, קטן, ליד הבועה */
 .guide-host-image {
     flex-shrink: 0;
     width: auto;
@@ -1209,43 +1241,44 @@ h3 {
     margin: 0;
 }
 
-/* The card height on a tablet: fits the longest step (step 4), which needs more lines on a narrower screen */
-/* גובה הכרטיס בטאבלט: מתאים לשלב הארוך ביותר (שלב 4), שצריך יותר שורות במסך צר יותר */
+/* The card height on a tablet: fits the longest step (step 3), which needs more lines on a narrower screen */
+/* גובה הכרטיס בטאבלט: מתאים לשלב הארוך ביותר (שלב 3), שצריך יותר שורות במסך צר יותר */
 @media (max-width: 991.98px) {
     .guide-card {
         --guide-card-height: 8rem;
     }
 }
 
-/* Phone: a smaller Tzachi (a fixed height, not the card height) and a more compact bubble, so the bubble gets more width.
-   The card is as high as its text (no fixed height), so a short step does not leave an empty bubble */
-/* טלפון: צחי קטן יותר (גובה קבוע, לא גובה הכרטיס) ובועה קומפקטית יותר, כדי שלבועה יהיה יותר רוחב.
-   הכרטיס בגובה הטקסט שלו (בלי גובה קבוע), כדי ששלב קצר לא ישאיר בועה ריקה */
+/* Phone: a smaller Tzachi (a fixed height, not the card height) and a more compact bubble (smaller text), so the bubble gets more width
+   and fewer lines. The card keeps a fixed minimum height that fits the longest text, so the page does not jump between the steps */
+/* טלפון: צחי קטן יותר (גובה קבוע, לא גובה הכרטיס) ובועה קומפקטית יותר (טקסט קטן יותר), כדי שלבועה יהיה יותר רוחב
+   ופחות שורות. לכרטיס גובה מינימלי קבוע שמתאים לטקסט הארוך ביותר, כדי שהדף לא יקפוץ בין השלבים */
 @media (max-width: 767.98px) {
     .guide-card {
         gap: 1rem;
-        min-height: 0;
+        --guide-card-height: 9.75rem;
     }
 
     .guide-host-image {
-        height: 5.5rem;
+        height: 4.5rem;
     }
 
     .guide-bubble {
         padding: 0.4rem 0.8rem;
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
     }
 
     .guide-bubble h3 {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 }
 
-/* The step counter next to the circles, in the data font */
-/* מונה השלבים ליד העיגולים, בפונט הנתונים */
-.guide-step-counter {
-    font-family: var(--font-data);
-    font-size: 1.05rem;
+/* A wider phone (from 380 pixels): the longest text needs one line less, so the card is lower */
+/* טלפון רחב יותר (מ-380 פיקסלים): הטקסט הארוך ביותר צריך שורה אחת פחות, ולכן הכרטיס נמוך יותר */
+@media (min-width: 380px) and (max-width: 767.98px) {
+    .guide-card {
+        --guide-card-height: 8.375rem;
+    }
 }
 
 /* Progress: 5 circles in a row, with an ink line behind them that connects them (a thin background stripe in the middle) */
@@ -1279,6 +1312,76 @@ h3 {
     width: 1.6rem;
     height: 1.6rem;
     box-shadow: var(--shadow-small);
+}
+
+/* Numbered circles (the guide of section 3 and the game): bigger, with the step number in the middle, in the data font,
+   and closer together, so 6 circles and the pile tag fit in one row above the label of the game report */
+/* עיגולים ממוספרים (המדריך של מקטע 3 והמשחק): גדולים יותר, עם מספר השלב באמצע, בפונט הנתונים,
+   וקרובים יותר זה לזה, כדי ש־6 עיגולים ותגית הערמה ייכנסו בשורה אחת מעל המדבקה של הדיווח במשחק */
+.guide-dots-numbered {
+    --dots-gap: 0.6rem;
+    --dot-size: 1.75rem;
+    --dot-font-size: 1rem;
+    --dot-current-size: 2.25rem;
+    --dot-current-font-size: 1.2rem;
+    gap: var(--dots-gap);
+}
+
+.guide-dots-numbered .guide-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    color: var(--color-ink);
+    font-family: var(--font-data);
+    font-size: var(--dot-font-size);
+    line-height: 1;
+}
+
+.guide-dots-numbered .guide-dot.is-current {
+    width: var(--dot-current-size);
+    height: var(--dot-current-size);
+    font-size: var(--dot-current-font-size);
+    font-weight: 700;
+}
+
+/* Phone: smaller circles closer together, so they fit in one row with the title */
+/* טלפון: עיגולים קטנים יותר וקרובים יותר, כדי שייכנסו בשורה אחת עם הכותרת */
+@media (max-width: 767.98px) {
+    .guide-dots-numbered {
+        --dots-gap: 0.25rem;
+        --dot-size: 1.35rem;
+        --dot-font-size: 0.8rem;
+        --dot-current-size: 1.75rem;
+        --dot-current-font-size: 1rem;
+    }
+}
+
+/* The same small circles also in the report stage of the game, when the pile tag is shown next to them (so they fit in one row with it) */
+/* אותם עיגולים קטנים גם בשלב הדיווח במשחק, כשתגית הערמה מוצגת לידם (כדי שייכנסו איתה בשורה אחת) */
+.progress-strip:has(.wms-sorted-tag:not([hidden])) .guide-dots-numbered {
+    --dots-gap: 0.25rem;
+    --dot-size: 1.35rem;
+    --dot-font-size: 0.8rem;
+    --dot-current-size: 1.75rem;
+    --dot-current-font-size: 1rem;
+}
+
+/* The progress strip: a light pill behind the circles (and in the game also the sound button or the pile tag), so they look like one area */
+/* פס ההתקדמות: גלולה בהירה מאחורי העיגולים (ובמשחק גם כפתור הצליל או תגית הערמה), כדי שייראו כמו אזור אחד */
+.progress-strip {
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper);
+}
+
+/* Phone: less padding, so the strip still fits in one row with the title */
+/* טלפון: פחות ריפוד, כדי שהפס עדיין ייכנס בשורה אחת עם הכותרת */
+@media (max-width: 767.98px) {
+    .progress-strip {
+        padding: 0.2rem 0.3rem;
+    }
 }
 
 /* The "previous" button (secondary – "next" is the main orange button): paper pill with ink outline and hard shadow (Bootstrap button in our colors) */
@@ -1339,6 +1442,10 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
     .wms-area {
         transition: none;
+    }
+
+    .is-in-view .wms-guide .is-highlighted .wms-button-search:not(:disabled) {
+        animation: none;
     }
 }
 
@@ -1490,19 +1597,49 @@ h3 {
     margin-bottom: 0;
 }
 
+/* The exception types in question 3: always 2 columns (2 rows of 2 answers) */
+/* סוגי החריגות בשאלה 3: תמיד 2 עמודות (2 שורות של 2 תשובות) */
+.quiz-part .quiz-options-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* The parts of question 3 on a large screen: they scroll inside their own area, exactly as high as the delivery note next to them
+   (the area fills its column, and the column is as high as the note column), with a thin line between them and the note.
+   On smaller screens the parts are one under the other as usual, with no inner scrolling */
+/* החלקים של שאלה 3 במסך גדול: הם נגללים בתוך אזור משלהם, בדיוק בגובה של תעודת המשלוח שלידם
+   (האזור ממלא את העמודה שלו, והעמודה בגובה של עמודת התעודה), עם קו דק בינם לבין התעודה.
+   במסכים קטנים יותר החלקים אחד מתחת לשני כרגיל, בלי גלילה פנימית */
+@media (min-width: 992px) {
+    .quiz-parts-column {
+        position: relative;
+    }
+
+    .quiz-parts-scroll {
+        position: absolute;
+        inset: 0 calc(var(--bs-gutter-x) * 0.5);
+        overflow-y: auto;
+        padding-inline-end: 1rem;
+        border-inline-end: 1px solid var(--color-text-secondary);
+    }
+}
+
 /* Selected option: the row turns tape colored */
 /* אפשרות שנבחרה: השורה נצבעת בצבע סרט הדבקה */
 .quiz-question .form-check:has(.form-check-input:checked) {
     background-color: var(--color-tape);
 }
 
-/* The check box / radio circle itself: ink outline, ink fill when checked */
-/* תיבת הסימון או עיגול הבחירה עצמם: קו מתאר בצבע דיו, מילוי בצבע דיו כשמסומן */
-.quiz-question .form-check-input {
+/* The check box / radio circle itself: ink outline, ink fill when checked (also the exception types in the guide of section 3 and in the game report) */
+/* תיבת הסימון או עיגול הבחירה עצמם: קו מתאר בצבע דיו, מילוי בצבע דיו כשמסומן (גם סוגי החריגה במדריך של מקטע 3 ובדיווח של המשחק) */
+.quiz-question .form-check-input,
+.wms-guide .form-check-input,
+.game-report .form-check-input {
     border: var(--border-small);
 }
 
-.quiz-question .form-check-input:checked {
+.quiz-question .form-check-input:checked,
+.wms-guide .form-check-input:checked,
+.game-report .form-check-input:checked {
     border-color: var(--color-ink);
     background-color: var(--color-ink);
 }
@@ -1518,13 +1655,17 @@ h3 {
 /* Focus on quiz fields: replace Bootstrap's blue glow with our dashed outline (Bootstrap removes the outline on focus) */
 /* פוקוס על שדות הבוחן: במקום ההילה הכחולה של בוטסטרפ, המסגרת המקווקוות שלנו (בוטסטרפ מוחק את המסגרת בפוקוס) */
 .quiz-question .form-check-input:focus,
-.quiz-question .form-control:focus {
+.quiz-question .form-control:focus,
+.wms-guide .form-check-input:focus,
+.game-report .form-check-input:focus {
     border-color: var(--color-ink);
     box-shadow: none;
 }
 
 .quiz-question .form-check-input:focus-visible,
-.quiz-question .form-control:focus-visible {
+.quiz-question .form-control:focus-visible,
+.wms-guide .form-check-input:focus-visible,
+.game-report .form-check-input:focus-visible {
     outline: 3px dashed var(--color-rack-blue);
     outline-offset: 2px;
 }
@@ -1674,13 +1815,6 @@ h3 {
    9. מקטע 4 – המשחק: סצנת המחסן, המסוע, הקרטון התלת־ממדי, צחי ושתי הערמות
    ========================================================= */
 
-/* Package counter: data font */
-/* מונה החבילות: פונט נתונים */
-.game-counter {
-    font-family: var(--font-data);
-    font-weight: 600;
-}
-
 /* The frame of the station: ink outline, rounded corners and hard shadow, around the scene and the button bar under it */
 /* המסגרת של העמדה: קו מתאר בצבע דיו, פינות מעוגלות וצל קשה, סביב הסצנה ופס הכפתורים שמתחתיה */
 .game-station-frame {
@@ -1761,9 +1895,12 @@ h3 {
     min-height: 3rem;
 }
 
-/* The arrow buttons: square, 48×48 pixels, with a big arrow in the middle (no padding and a tight line, so the button does not grow) */
-/* כפתורי החצים: מרובעים, 48 על 48 פיקסלים, עם חץ גדול באמצע (בלי ריפוד ועם שורה צמודה, כדי שהכפתור לא יגדל) */
-.game-turn-button {
+/* The arrow buttons and the sound button: square, 48×48 pixels, with a big arrow / speaker icon in the middle
+   (no padding and a tight line, so the button does not grow) */
+/* כפתורי החצים וכפתור הצליל: מרובעים, 48 על 48 פיקסלים, עם חץ / אייקון רמקול גדול באמצע
+   (בלי ריפוד ועם שורה צמודה, כדי שהכפתור לא יגדל) */
+.game-turn-button,
+.game-sound-button {
     --bs-btn-padding-x: 0;
     --bs-btn-padding-y: 0;
     --bs-btn-font-size: 1.6rem;
@@ -2237,11 +2374,14 @@ h3 {
     font-family: var(--font-data);
 }
 
-/* The order table (Bootstrap table): column titles in the data font, ruled lines, transparent background */
-/* טבלת ההזמנה (טבלה של בוטסטרפ): כותרות העמודות בפונט הנתונים, קווים מתחת לשורות, רקע שקוף */
+/* The order table (Bootstrap table): column titles in the data font, ruled lines, transparent background.
+   Fixed column widths (the Bootstrap width classes in game.js), so the columns do not move when the next package has longer or shorter texts */
+/* טבלת ההזמנה (טבלה של בוטסטרפ): כותרות העמודות בפונט הנתונים, קווים מתחת לשורות, רקע שקוף.
+   רוחב קבוע לעמודות (מחלקות הרוחב של בוטסטרפ בקובץ המשחק), כדי שהעמודות לא יזוזו כשלחבילה הבאה יש טקסטים ארוכים או קצרים יותר */
 .game-order-table {
     --bs-table-bg: transparent;
     margin: 0;
+    table-layout: fixed;
 }
 
 .game-order-table th {
@@ -2310,20 +2450,36 @@ h3 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 0.5rem 1.1rem;
+    padding: 0.4rem 1rem;
     border: var(--border-main);
     border-radius: var(--radius-card);
     background-color: var(--color-paper);
     box-shadow: var(--shadow-card);
 }
 
-/* On a wide screen the bubble is as wide as the station, so a long line takes 3 rows: the bubble always has room for 3 rows,
+/* On a wide screen the bubble has the same minimum height as the bubble of the guide (section 3), which fits a feedback of 2 rows,
    so it keeps the same height and the game under it does not jump */
-/* במסך רחב הבועה ברוחב של העמדה, ולכן משפט ארוך תופס 3 שורות: לבועה תמיד יש מקום ל־3 שורות,
+/* במסך רחב לבועה יש אותו גובה מינימלי כמו לבועה של המדריך (מקטע 3), שמתאים למשוב של 2 שורות,
    כדי שהגובה שלה יישאר קבוע והמשחק שמתחתיה לא יקפוץ */
 @media (min-width: 992px) {
     .game-host-bubble {
-        min-height: 6.875rem;
+        min-height: 6.25rem;
+    }
+}
+
+/* Phone: a fixed height that fits the longest line of Tzachi (on a phone of 360 pixels and up), so the bubble does not change its size between lines
+   and the game under it does not jump. A wider phone needs fewer rows, so a lower height */
+/* טלפון: גובה קבוע שמתאים למשפט הכי ארוך של צחי (בטלפון של 360 פיקסלים ומעלה), כדי שהבועה לא תשנה את הגודל שלה בין משפטים
+   והמשחק שמתחתיה לא יקפוץ. בטלפון רחב יותר צריך פחות שורות, ולכן גובה נמוך יותר */
+@media (max-width: 575.98px) {
+    .game-host-bubble {
+        min-height: 11.75rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .game-host-bubble {
+        min-height: 8rem;
     }
 }
 
@@ -2347,8 +2503,11 @@ h3 {
     white-space: pre-line;
 }
 
+/* The feedback inside the bubble: less padding than in the quiz, so the bubble stays compact */
+/* המשוב בתוך הבועה: פחות ריפוד מאשר בטופס, כדי שהבועה תישאר קומפקטית */
 .game-host-bubble .quiz-feedback {
     margin-top: 0;
+    padding: 0.3rem 0.75rem;
 }
 
 /* The question above the piles: heading font, body size */
@@ -2418,6 +2577,95 @@ h3 {
         --bs-btn-padding-x: 2rem;
         --bs-btn-font-size: 1.15rem;
         min-height: 3rem;
+    }
+}
+
+/* ----- Phone: the three check buttons (carton / data / contents) – only the parts of the chosen check are shown ----- */
+/* ----- טלפון: שלושת כפתורי הבדיקה (קרטון / נתונים / תכולה) – מוצגים רק החלקים של הבדיקה שנבחרה ----- */
+
+/* The check buttons: one bar (Bootstrap button group) of the light game buttons, compact (44 pixels high), so the top of the game fits the phone screen.
+   The chosen check is orange, like the other orange buttons of the game */
+/* כפתורי הבדיקה: פס אחד (קבוצת כפתורים של בוטסטרפ) של כפתורי המשחק הבהירים, קומפקטיים (44 פיקסלים גובה), כדי שהחלק העליון של המשחק ייכנס במסך הטלפון.
+   הבדיקה שנבחרה כתומה, כמו שאר הכפתורים הכתומים של המשחק */
+.game-tab {
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-padding-y: 0.25rem;
+    --bs-btn-font-size: 0.95rem;
+    min-height: 2.75rem;
+}
+
+.game-tab[aria-pressed="true"] {
+    --bs-btn-bg: var(--color-beam-orange);
+    --bs-btn-hover-bg: var(--color-beam-orange-hover);
+    --bs-btn-active-bg: var(--color-beam-orange);
+}
+
+/* The line under the check buttons */
+/* השורה מתחת לכפתורי הבדיקה */
+.game-tab-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* What each check hides (data-tab on the stage, from the JS): the data check shows only the purchase order and the label;
+   the carton check shows the carton with the arrows; the contents check shows the carton with the open button.
+   The zoom button is not needed (the data check shows the whole label), and the piles are only their two buttons */
+/* מה כל בדיקה מסתירה (הסימון על השלב, מהקוד): בדיקת הנתונים מציגה רק את הזמנת הרכש והמדבקה;
+   בדיקת הקרטון מציגה את הקרטון עם החצים; בדיקת התכולה מציגה את הקרטון עם כפתור הפתיחה.
+   אין צורך בכפתור ההגדלה (בדיקת הנתונים מציגה את כל המדבקה), והערמות הן רק שני הכפתורים שלהן */
+@media (max-width: 767.98px) {
+    #game-sorting-stage[data-tab="data"] .game-station-column,
+    #game-sorting-stage:not([data-tab="data"]) .game-desk,
+    #game-sorting-stage:not([data-tab="data"]) .game-mobile-label,
+    #game-sorting-stage[data-tab="carton"] .game-carton-actions .btn,
+    #game-sorting-stage[data-tab="contents"] .game-turn-controls,
+    .game-zoom-button,
+    .game-pile-question,
+    .game-pile-pallet {
+        display: none;
+    }
+
+    /* The piles: no floor marking, only the button (full width).
+       The place of the cartons stays (invisible and without height), so the sorted carton still flies down to its button */
+    /* הערמות: בלי סימון רצפה, רק הכפתור (ברוחב מלא).
+       המקום של הקרטונים נשאר (בלתי נראה ובלי גובה), כדי שהקרטון שמוין עדיין יעוף למטה אל הכפתור שלו */
+    .game-pile {
+        height: auto;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+    }
+
+    .game-pile-stack {
+        visibility: hidden;
+        height: 0;
+        margin-top: 0;
+    }
+
+    .game-pile-button {
+        width: 100%;
+        min-height: 3rem;
+    }
+
+    /* The purchase order in the data check: the columns by their content (the fixed widths are for the wider screens),
+       and the item code and the quantity are not broken in the middle */
+    /* הזמנת הרכש בבדיקת הנתונים: העמודות לפי התוכן שלהן (הרוחב הקבוע הוא למסכים רחבים יותר),
+       והמק"ט והכמות לא נשברים באמצע */
+    .game-order-table {
+        table-layout: auto;
+    }
+
+    .game-order-table td:not(:nth-child(2)) {
+        white-space: nowrap;
+    }
+
+    /* The label in the data check: at the full width, under the purchase order */
+    /* המדבקה בבדיקת הנתונים: ברוחב מלא, מתחת להזמנת הרכש */
+    .game-mobile-label .delivery-note {
+        max-width: none;
+        margin-block: 1rem 1.5rem;
     }
 }
 
@@ -2687,21 +2935,25 @@ h3 {
 /* ----- שלב 2: מערכת המחסן של המשחק. זה אותו מסך כמו הדוגמה של מקטע 3,
    עם שדות אמיתיים; כאן רק התוספות של המשחק ----- */
 
-/* The rows of the report take the full width (in the sample they are only as wide as their content) */
-/* השורות של הדיווח ברוחב מלא (בדוגמה הן רק ברוחב התוכן שלהן) */
-.game-report .wms-row {
-    align-self: stretch;
+/* The shipping label next to the report: smaller, at the top and in the middle of its column (under the progress strip),
+   so it and the "view the carton" button under it are seen together with the system screen */
+/* מדבקת המשלוח ליד הדיווח: קטנה יותר, בראש ובאמצע העמודה שלה (מתחת לפס ההתקדמות),
+   כדי שהיא והכפתור "צפייה בקרטון" שמתחתיה ייראו יחד עם מסך המערכת */
+.game-report .delivery-note {
+    margin: 0 auto;
+    zoom: 0.72;
 }
 
-/* The fields and buttons are real here: ink text color, and the fields in the table fill their cell */
-/* השדות והכפתורים אמיתיים כאן: טקסט בצבע דיו, והשדות בטבלה ממלאים את התא שלהם */
-.game-report .wms-field,
-.game-report .wms-button {
-    color: var(--color-ink);
+/* The carton window of the report: only turning the carton (no opening and no enlarging the label) */
+/* חלונית הקרטון של הדיווח: רק סיבוב הקרטון (בלי פתיחה ובלי הגדלת המדבקה) */
+.game-carton-modal .game-carton-actions .btn {
+    display: none;
 }
 
-.game-report .wms-table .wms-field {
-    width: 100%;
+/* So the turning arrows are in the middle of the window (and not pushed to the side) */
+/* כדי שחיצי הסיבוב יהיו באמצע החלונית (ולא דחוקים לצד) */
+.game-carton-modal .game-turn-controls {
+    margin-inline: auto;
 }
 
 /* A field with a problem: red dashed outline (the same sign as in the quiz); the exception type group gets a red dashed frame */
@@ -2711,73 +2963,23 @@ h3 {
     border-style: dashed;
 }
 
-.game-report .wms-row[aria-invalid="true"] {
+.game-report [role="group"][aria-invalid="true"] {
     outline: 2px dashed var(--color-stamp-red);
     border-radius: var(--radius-small);
 }
 
-/* The title of the open orders table */
-/* הכותרת של טבלת ההזמנות הפתוחות */
-.wms-heading {
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.35rem;
-    border-bottom: var(--border-small);
-    font-family: var(--font-data);
-    font-size: var(--font-size-base);
-    font-weight: 600;
-}
-
-/* The tag of the pile the package was sorted to */
-/* התגית של הערמה שאליה החבילה מוינה */
+/* The tag of the pile the package was sorted to (in the progress strip of the report stage): a little smaller text, always in one row */
+/* התגית של הערמה שאליה החבילה מוינה (בפס ההתקדמות של שלב הדיווח): טקסט קצת קטן יותר, תמיד בשורה אחת */
 .wms-sorted-tag {
     display: inline-block;
-    padding: 0.1rem 0.6rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
     border: var(--border-small);
     border-radius: var(--radius-small);
     background-color: var(--color-tape);
     font-family: var(--font-data);
     font-weight: 600;
-}
-
-/* The open orders table (Bootstrap table): small, transparent; a reported order is shown in a lighter text */
-/* טבלת ההזמנות הפתוחות (טבלה של בוטסטרפ): קטנה, שקופה; הזמנה שדווחה מוצגת בטקסט בהיר יותר */
-.wms-orders-table {
-    --bs-table-bg: transparent;
-    font-size: 0.85rem;
-}
-
-.wms-orders-table th {
-    font-family: var(--font-data);
-}
-
-.wms-orders-table tr.is-reported td {
-    color: var(--color-text-secondary);
-}
-
-/* The guide of the first report: the field of the current step is highlighted with a pulsing burnt-orange frame */
-/* ההדרכה של הדיווח הראשון: השדה של השלב הנוכחי מודגש במסגרת כתומה שפועמת */
-.game-report .is-guided {
-    outline: 3px solid var(--color-beam-orange);
-    outline-offset: 3px;
-    animation: guide-pulse 1.2s ease-in-out infinite;
-}
-
-@keyframes guide-pulse {
-    50% {
-        outline-offset: 7px;
-    }
-}
-
-/* The guide bubble (Bootstrap popover) in our colors: paper, a thick ink outline and a hard shadow */
-/* בועת ההדרכה (חלונית קופצת של בוטסטרפ) בצבעים שלנו: נייר, קו מתאר עבה בצבע דיו וצל קשה */
-.wms-guide-popover {
-    --bs-popover-bg: var(--color-paper);
-    --bs-popover-border-color: var(--color-ink);
-    --bs-popover-border-width: 3px;
-    --bs-popover-body-color: var(--color-ink);
-    --bs-popover-max-width: 18rem;
-    font-weight: 600;
-    box-shadow: var(--shadow-small);
 }
 
 /* No game motion for users who asked for less motion (the carton just appears and disappears) */
@@ -2787,8 +2989,7 @@ h3 {
     .game-carton.is-arriving,
     .game-carton.is-shaking,
     .game-carton.is-open .game-carton-inside,
-    .game-pile-box:not(.is-waiting),
-    .game-report .is-guided {
+    .game-pile-box:not(.is-waiting) {
         animation: none;
     }
 

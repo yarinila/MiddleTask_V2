@@ -1,6 +1,6 @@
 // The game (section 4), stage 1 – checking packages on the conveyor and sorting them into two piles: "OK" and "not OK"
 // The packages are NOT written in the HTML – this file shows them from the data in gameData.js.
-// Part 2: showing the current package (a 3D carton arrives on the conveyor). Part 3: turning the carton to all directions
+// Part 2: showing the current package (a 3D carton arrives on the conveyor), and the three check buttons of the phone. Part 3: turning the carton to all directions
 // (dragging or arrow buttons) and enlarging the label. Part 4: opening the carton. Part 5: sounds.
 // Part 6: Tzachi, the game host. Part 7: the growing piles. Part 8: the pile buttons, feedback, the next package and the end of the sorting.
 // Stage 2 (the report) and the end screen are in gameReport.js – they use the results that are saved here.
@@ -8,7 +8,7 @@
 // look exactly like in the rest of the site.
 // המשחק (מקטע 4), שלב 1 – בדיקת חבילות על המסוע ומיון שלהן לשתי ערמות: "תקין" ו"לא תקין"
 // החבילות לא כתובות בקובץ העמוד – הקובץ הזה מציג אותן מהנתונים שבקובץ נתוני המשחק.
-// חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע). חלק 3: סיבוב הקרטון לכל הכיוונים
+// חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע), ושלושת כפתורי הבדיקה של הטלפון. חלק 3: סיבוב הקרטון לכל הכיוונים
 // (גרירה או כפתורי חצים) והגדלת המדבקה. חלק 4: פתיחת הקרטון. חלק 5: צלילים.
 // חלק 6: צחי, המלווה של המשחק. חלק 7: הערמות שגדלות. חלק 8: כפתורי הערמות, משוב, החבילה הבאה וסוף המיון.
 // שלב 2 (הדיווח) ומסך הסיום נמצאים בקובץ הדיווח – הם משתמשים בתוצאות שנשמרות כאן.
@@ -53,9 +53,9 @@ function buildPurchaseOrder(order) {
             <table class="table game-order-table">
                 <thead>
                     <tr>
-                        <th scope="col">מק"ט</th>
-                        <th scope="col">מוצר</th>
-                        <th scope="col">כמות</th>
+                        <th scope="col" class="w-25">מק"ט</th>
+                        <th scope="col" class="w-50">מוצר</th>
+                        <th scope="col" class="w-25">כמות</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -160,30 +160,32 @@ let currentPackageIndex = 0;
 
 // The places in the HTML that the JS uses
 // המקומות בקובץ העמוד שהקוד משתמש בהם
-const gameCounter = document.getElementById("game-counter");
 const gameStation = document.getElementById("game-station");
 const gameCartonPlace = document.getElementById("game-carton");
 const gameOrderPlace = document.getElementById("game-order");
 const gameSideName = document.getElementById("game-side-name");
 const gameProgress = document.getElementById("game-progress");
 
-// The progress circles next to the counter (the same design as the guided walkthrough): one circle for each package or report.
+// The numbered progress circles (the same design as the guided walkthrough): one circle for each package or report, with its number inside.
 // The circles up to the current one are full, and the current one is bigger. total = 0 removes the circles (the end screen).
+// counterText ("package 2 of 6") is what screen readers say; the numbers in the circles are only for the eye.
 // gameReport.js calls it too, for the reports
-// עיגולי ההתקדמות ליד המונה (אותו עיצוב כמו בסיור המודרך): עיגול לכל חבילה או דיווח.
+// עיגולי ההתקדמות הממוספרים (אותו עיצוב כמו בסיור המודרך): עיגול לכל חבילה או דיווח, עם המספר שלו בפנים.
 // העיגולים עד הנוכחי מלאים, והנוכחי גדול יותר. סך הכול 0 מוחק את העיגולים (מסך הסיום).
+// טקסט המונה ("חבילה 2 מתוך 6") הוא מה שקורא המסך אומר; המספרים בעיגולים רק לעין.
 // גם קובץ הדיווח קורא לה, בשביל הדיווחים
-function showGameProgress(current, total) {
+function showGameProgress(current, total, counterText) {
     let dots = "";
     for (let dotNumber = 1; dotNumber <= total; dotNumber++) {
         const doneClass = dotNumber <= current ? " is-done" : "";
         const currentClass = dotNumber === current ? " is-current" : "";
-        dots = dots + `<span class="guide-dot${doneClass}${currentClass}"></span>`;
+        dots = dots + `<span class="guide-dot${doneClass}${currentClass}" aria-hidden="true">${dotNumber}</span>`;
     }
     gameProgress.innerHTML = dots;
     gameProgress.hidden = total === 0;
     gameProgress.setAttribute("aria-valuenow", current);
     gameProgress.setAttribute("aria-valuemax", total);
+    gameProgress.setAttribute("aria-valuetext", counterText);
 }
 
 // How long a carton move takes (arriving, flying to a pile, shaking) – the same as --duration-slow in the CSS
@@ -213,33 +215,50 @@ function getCartonBox() {
     return gameCartonPlace.querySelector(".game-carton-box");
 }
 
-// Show everything for the current package: the counter, the carton (front first) and the purchase order.
-// The conveyor runs while the carton arrives, and stops when it reaches the middle
-// מציגים את כל מה ששייך לחבילה הנוכחית: המונה, הקרטון (קודם החזית) והזמנת הרכש.
-// המסוע נע בזמן שהקרטון מגיע, ונעצר כשהוא מגיע לאמצע
-function showPackage() {
-    const gamePackage = gamePackages[currentPackageIndex];
+// The package whose carton is in the station now (the side names read its damage and contents)
+// החבילה שהקרטון שלה נמצא עכשיו בעמדה (שמות הצדדים קוראים ממנה את הנזק ואת התכולה)
+let cartonPackage = null;
 
-    // Counter from the data file: replace {current} and {total} with numbers
-    // המונה מקובץ הנתונים: מחליפים את המקומות של החבילה הנוכחית ושל הסך הכול במספרים
-    gameCounter.textContent = gameMessages.counter
-        .replace("{current}", currentPackageIndex + 1)
-        .replace("{total}", gamePackages.length);
-    showGameProgress(currentPackageIndex + 1, gamePackages.length);
-
+// Put a new closed carton of a package in the station, with its front facing the learner.
+// gameReport.js calls it too, for the carton window of the report
+// מכניסים לעמדה קרטון חדש וסגור של חבילה, עם החזית מול הלומדת.
+// גם קובץ הדיווח קורא לה, בשביל חלונית הקרטון של הדיווח
+function placeCarton(gamePackage) {
+    cartonPackage = gamePackage;
     gameCartonPlace.innerHTML = buildCarton(gamePackage);
-    gameOrderPlace.innerHTML = buildPurchaseOrder(gamePackage.order);
-
-    // A new carton is closed, and has no mistakes yet
-    // קרטון חדש סגור, ועוד אין לו טעויות
     isCartonOpen = false;
-    hadMistakeOnPackage = false;
+    isCartonBusy = false;
     gameOpenButton.disabled = false;
-
     turnX = 0;
     turnY = 0;
     applyTurn();
     showFacingSideName();
+}
+
+// Show everything for the current package: the progress circles, the carton (front first), the purchase order,
+// the label for the phone, and on a phone the carton check first.
+// The conveyor runs while the carton arrives, and stops when it reaches the middle
+// מציגים את כל מה ששייך לחבילה הנוכחית: עיגולי ההתקדמות, הקרטון (קודם החזית), הזמנת הרכש,
+// המדבקה בשביל הטלפון, ובטלפון קודם בדיקת הקרטון.
+// המסוע נע בזמן שהקרטון מגיע, ונעצר כשהוא מגיע לאמצע
+function showPackage() {
+    const gamePackage = gamePackages[currentPackageIndex];
+
+    // The progress circles, and the counter text from the data file for screen readers (replace {current} and {total} with numbers)
+    // עיגולי ההתקדמות, וטקסט המונה מקובץ הנתונים בשביל קורא המסך (מחליפים את המקומות של החבילה הנוכחית ושל הסך הכול במספרים)
+    const counterText = gameMessages.counter
+        .replace("{current}", currentPackageIndex + 1)
+        .replace("{total}", gamePackages.length);
+    showGameProgress(currentPackageIndex + 1, gamePackages.length, counterText);
+
+    placeCarton(gamePackage);
+    gameOrderPlace.innerHTML = buildPurchaseOrder(gamePackage.order);
+    document.getElementById("game-mobile-label").innerHTML = buildPackageLabel(gamePackage.label);
+    showMobileTab("carton");
+
+    // A new package has no mistakes yet
+    // לחבילה חדשה עוד אין טעויות
+    hadMistakeOnPackage = false;
 
     isCartonBusy = true;
     gameStation.classList.add("is-moving");
@@ -250,6 +269,29 @@ function showPackage() {
         isCartonBusy = false;
     }, CARTON_MOVE_TIME);
 }
+
+
+// Phone only: the three check buttons (carton / data / contents). The chosen check is written on the stage (data-tab),
+// and the CSS shows only its parts; the chosen button is pressed (aria-pressed) and the line under the buttons changes.
+// Every new package starts with the carton
+// רק בטלפון: שלושת כפתורי הבדיקה (קרטון / נתונים / תכולה). הבדיקה שנבחרה נכתבת על השלב,
+// והעיצוב מציג רק את החלקים שלה; הכפתור שנבחר לחוץ והשורה מתחת לכפתורים מתחלפת.
+// כל חבילה חדשה מתחילה בקרטון
+const gameTabButtons = document.querySelectorAll(".game-tab");
+
+function showMobileTab(tabName) {
+    document.getElementById("game-sorting-stage").dataset.tab = tabName;
+    gameTabButtons.forEach(function (button) {
+        button.setAttribute("aria-pressed", button.dataset.tab === tabName);
+    });
+    document.getElementById("game-tab-hint").textContent = gameMessages.tabHints[tabName];
+}
+
+gameTabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        showMobileTab(button.dataset.tab);
+    });
+});
 
 
 // =========================================================
@@ -300,7 +342,7 @@ function findFacingSide() {
 // Show the name of the side that faces the learner (with the damage, for screen readers too)
 // הצגת השם של הצד שמול הלומדת (יחד עם הנזק, גם בשביל קורא המסך)
 function showFacingSideName() {
-    const gamePackage = gamePackages[currentPackageIndex];
+    const gamePackage = cartonPackage;
     const side = findFacingSide();
     let sideText = side.title;
 
@@ -427,6 +469,11 @@ gameCartonPlace.addEventListener("pointercancel", function () {
 const gameLabelModal = new bootstrap.Modal(document.getElementById("game-label-modal"));
 
 function openLabelZoom() {
+    // Inside the carton window of the report the label is not enlarged (only one window at a time)
+    // בתוך חלונית הקרטון של הדיווח לא מגדילים את המדבקה (רק חלונית אחת בכל פעם)
+    if (gameStation.closest(".modal") !== null) {
+        return;
+    }
     const gamePackage = gamePackages[currentPackageIndex];
     document.getElementById("game-label-modal-body").innerHTML = buildPackageLabel(gamePackage.label);
     document.getElementById("game-label-modal-order").innerHTML = buildPurchaseOrder(gamePackage.order);
@@ -532,13 +579,16 @@ function playSound(soundName) {
     });
 }
 
-// The sound button: turns the sounds on and off, and its text says the current state
-// כפתור הצליל: מפעיל ומכבה את הצלילים, והטקסט שלו אומר מה המצב עכשיו
+// The sound button (an icon only): turns the sounds on and off. The icon shows the current state,
+// and for screen readers the button is "sound" and pressed / not pressed (aria-pressed)
+// כפתור הצליל (אייקון בלבד): מפעיל ומכבה את הצלילים. האייקון מראה מה המצב עכשיו,
+// ועבור קורא המסך הכפתור נקרא "צליל" והוא לחוץ או לא לחוץ
 const gameSoundButton = document.getElementById("game-sound-button");
 
 gameSoundButton.addEventListener("click", function () {
     isSoundOn = !isSoundOn;
     gameSoundButton.textContent = isSoundOn ? gameMessages.soundOn : gameMessages.soundOff;
+    gameSoundButton.setAttribute("aria-pressed", isSoundOn);
 });
 
 
@@ -734,9 +784,9 @@ function showTransition() {
     tzachiSays(null, gameMessages.toReport);
 }
 
-// Start (or start again) the sorting stage: empty piles, no results, Tzachi's welcome, and the first package.
+// Start (or start again) the sorting stage: empty piles, no results, the sound button shown again (the report stage hides it), Tzachi's welcome, and the first package.
 // gameReport.js calls it from the "play again" button
-// התחלה (או התחלה מחדש) של שלב המיון: ערמות ריקות, בלי תוצאות, הפתיחה של צחי, והחבילה הראשונה.
+// התחלה (או התחלה מחדש) של שלב המיון: ערמות ריקות, בלי תוצאות, כפתור הצליל מוצג שוב (שלב הדיווח מסתיר אותו), הפתיחה של צחי, והחבילה הראשונה.
 // קובץ הדיווח קורא לה מכפתור "משחק חוזר"
 function startSorting() {
     currentPackageIndex = 0;
@@ -747,6 +797,7 @@ function startSorting() {
         stack.innerHTML = "";
     });
     document.getElementById("game-sorting-stage").hidden = false;
+    gameSoundButton.hidden = false;
     tzachiSays(null, gameMessages.welcome);
     showPackage();
 }

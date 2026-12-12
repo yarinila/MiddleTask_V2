@@ -98,92 +98,66 @@ smallScreenQuery.addEventListener("change", updateExplanationsForScreen);
 //    כפתורי "הבא" ו"הקודם" רק משנים את מספר השלב וקוראים לה
 // =========================================================
 
-// The texts of the 5 steps: a title and a text for the explanation bubble
-// הטקסטים של 5 השלבים: כותרת וטקסט לבועת ההסבר
-const guideSteps = [
-    {
-        title: "איתור ההזמנה",
-        text: "קודם כול מוצאים את ההזמנה. מקלידים את מספר ההזמנה מהמדבקה, והמערכת שולפת אותה."
-    },
-    {
-        title: "זיהוי הפריט",
-        text: "זה באמת הפריט? משווים את המק\"ט במערכת למק\"ט שעל המדבקה. אותו קוד? ממשיכים."
-    },
-    {
-        title: "עדכון הכמות",
-        text: "הזמנו 100, הגיעו 50? מדווחים 50. המערכת לא עובדת על משאלות."
-    },
-    {
-        title: "דיווח על חריגה",
-        text: "חסר? לא מסתירים. ב\"סוג חריגה\" בוחרים מה קרה – למשל פער בכמות, פריט פגום או פריט לא נכון. ב\"תיאור החריגה\" מפרטים במילים, לדוגמה: \"התקבלו 50 מתוך 100, חסרות 50 יחידות\" או \"3 עטים הגיעו שבורים\"."
-    },
-    {
-        title: "סיום הדיווח",
-        text: "בודקים שהכול נכון ולוחצים \"אישור דיווח\". עכשיו גם המערכת יודעת."
-    }
-];
+// The texts of the 4 steps (guideSteps), of the exception types (guideExceptionTexts) and the sample order (guideOrder)
+// are in js/guideData.js
+// הטקסטים של 4 השלבים, של סוגי החריגה וההזמנה לדוגמה נמצאים בקובץ נתוני המדריך
 
-// The current step (starts at 1) and whether the learner finished the guide
-// השלב הנוכחי (מתחיל ב-1), והאם הלומד סיים את המדריך
+// The current step (starts at 1), and what the learner already did: searched the order, checked the exception types, confirmed the report
+// השלב הנוכחי (מתחיל ב-1), ומה שהלומד כבר עשה: חיפש את ההזמנה, בדק את סוגי החריגה, אישר את הדיווח
 let currentStep = 1;
-let isGuideCompleted = false;
+let isOrderFound = false;
+const checkedExceptionTypes = [];
+let isReportConfirmed = false;
 
 // Save the elements that change between steps (found by their id in the HTML). They only find and save – the changes happen in showGuideStep
 // שומרים את האלמנטים שמשתנים בין השלבים (לפי המזהה שלהם בקובץ העמוד). הם רק מוצאים ושומרים – השינויים קורים בפונקציה שמציגה את השלב
 
-// The text "step 1 of 5"
-// הטקסט "שלב 1 מתוך 5"
-const guideStepCounter = document.getElementById("guide-step-counter");
-
-// The progress (the 5 circles together – tells the screen reader which step we are on)
-// ההתקדמות (5 העיגולים יחד – מודיעה לקורא המסך באיזה שלב אנחנו)
+// The progress (the 4 numbered circles together – tells the screen reader which step we are on)
+// ההתקדמות (4 העיגולים הממוספרים יחד – מודיעה לקורא המסך באיזה שלב אנחנו)
 const guideProgress = document.getElementById("guide-progress");
 
-// The 5 circles, one for each step
-// 5 העיגולים, אחד לכל שלב
-const guideDots = document.querySelectorAll(".guide-dot");
+// The 4 circles, one for each step (only the circles of the guide – the game has its own circles)
+// 4 העיגולים, אחד לכל שלב (רק העיגולים של המדריך – למשחק יש עיגולים משלו)
+const guideDots = guideProgress.querySelectorAll(".guide-dot");
 
-// The title of the explanation bubble
-// הכותרת של בועת ההסבר
+// The title and the text of the explanation bubble
+// הכותרת והטקסט של בועת ההסבר
 const guideBubbleTitle = document.getElementById("guide-bubble-title");
-
-// The text of the explanation bubble
-// הטקסט של בועת ההסבר
 const guideBubbleText = document.getElementById("guide-bubble-text");
 
-// The "received" cell in the table ("—" or 50)
-// התא "התקבל" בטבלה (קו או 50)
-const wmsReceived = document.getElementById("wms-received");
-
-// The "exception type" field ("—" or "quantity gap")
-// השדה "סוג חריגה" (קו או "פער בכמות")
-const wmsExceptionType = document.getElementById("wms-exception-type");
-
-// The "exception description" field ("—" or "50 units missing")
-// השדה "תיאור החריגה" (קו או "חסרות 50 יחידות")
-const wmsExceptionDescription = document.getElementById("wms-exception-description");
-
-// The summary and confirmation message (shown only on step 5)
-// הסיכום והודעת האישור (מוצגים רק בשלב 5)
+// Step 1: the search button. Step 3: the 4 exception type radio buttons and their field groups. Step 4: the confirm button and its message
+// שלב 1: כפתור החיפוש. שלב 3: 4 כפתורי הבחירה של סוג החריגה וקבוצות השדות שלהם. שלב 4: כפתור האישור וההודעה שלו
+const wmsSearchButton = document.getElementById("wms-search");
+const wmsExceptionRadios = document.querySelectorAll('input[name="wms-exception"]');
+const wmsExceptionDetails = document.querySelectorAll("[data-exception]");
+const wmsConfirmButton = document.getElementById("wms-confirm");
 const wmsConfirmation = document.getElementById("wms-confirmation");
 
-// The "previous" button
-// כפתור "הקודם"
+// The "previous" and "next" buttons
+// כפתורי "הקודם" ו"הבא"
 const guidePrevButton = document.getElementById("guide-prev");
-
-// The "next" button
-// כפתור "הבא"
 const guideNextButton = document.getElementById("guide-next");
 
-// The "let's go to the game" button (shown only after finishing)
-// כפתור "יאללה, למשחק!" (מוצג רק אחרי הסיום)
+// The "let's go to the game" button and the message "you passed the theory..." (shown only after "confirm report")
+// כפתור "יאללה, למשחק!" וההודעה "את התיאוריה עברתם..." (מוצגים רק אחרי "אישור דיווח")
 const goToGameButton = document.getElementById("go-to-game");
-
-// The message "you passed the theory..." (shown only after finishing)
-// ההודעה "את התיאוריה עברתם..." (מוצגת רק אחרי הסיום)
 const guideFinishMessage = document.getElementById("guide-finish-message");
+
 // All the areas of the sample screen that can be highlighted (they have data-step)
+// כל האזורים של המסך לדוגמה שאפשר להדגיש (יש להם סימון של שלב)
 const guideAreas = document.querySelectorAll(".wms-screen [data-step]");
+
+// "Next" is locked on step 1 until the search, and on step 3 until all the exception types were checked
+// "הבא" נעול בשלב 1 עד החיפוש, ובשלב 3 עד שבודקים את כל סוגי החריגה
+function isNextLocked() {
+    if (currentStep === 1) {
+        return !isOrderFound;
+    }
+    if (currentStep === 3) {
+        return checkedExceptionTypes.length < wmsExceptionRadios.length;
+    }
+    return false;
+}
 
 // Update everything on the screen according to the current step
 // עדכון כל מה שבמסך לפי השלב הנוכחי
@@ -193,16 +167,16 @@ function showGuideStep() {
     // הנתונים של השלב הנוכחי (הרשימה מתחילה מ-0, ולכן שלב 1 נמצא במקום 0)
     const stepData = guideSteps[currentStep - 1];
 
-    // Step counter and circles: every circle up to the current step is filled (for example: step 2 = 2 filled circles),
-    // and the current one is also marked
-    // מונה השלבים והעיגולים: כל עיגול עד השלב הנוכחי ממולא (לדוגמה: שלב 2 = 2 עיגולים ממולאים),
-    // והעיגול הנוכחי גם מסומן
-    guideStepCounter.textContent = "שלב " + currentStep + " מתוך " + guideSteps.length;
+    // The circles: every circle up to the current step is filled (for example: step 2 = 2 filled circles),
+    // and the current one is also marked. The screen reader hears the step in words ("שלב 2 מתוך 4")
+    // העיגולים: כל עיגול עד השלב הנוכחי ממולא (לדוגמה: שלב 2 = 2 עיגולים ממולאים),
+    // והעיגול הנוכחי גם מסומן. קורא המסך שומע את השלב במילים
     guideDots.forEach(function (dot, dotIndex) {
         dot.classList.toggle("is-done", dotIndex < currentStep);
         dot.classList.toggle("is-current", dotIndex === currentStep - 1);
     });
     guideProgress.setAttribute("aria-valuenow", currentStep);
+    guideProgress.setAttribute("aria-valuetext", "שלב " + currentStep + " מתוך " + guideSteps.length);
 
     // Explanation bubble: the step number and title (for example "שלב 1: איתור ההזמנה"), and the text of the step
     // בועת ההסבר: מספר השלב והכותרת שלו, והטקסט של השלב
@@ -212,70 +186,127 @@ function showGuideStep() {
     // Highlight only the area of the current step (the CSS decides how the highlight looks)
     // מדגישים רק את האזור של השלב הנוכחי (העיצוב קובע איך ההדגשה נראית)
     guideAreas.forEach(function (area) {
-        if (area.dataset.step === String(currentStep)) {
-            area.classList.add("is-highlighted");
-        } else {
-            area.classList.remove("is-highlighted");
-        }
+        area.classList.toggle("is-highlighted", area.dataset.step === String(currentStep));
     });
 
-    // The screen fills up step by step: from step 3 the received quantity appears
-    // המסך מתמלא בהדרגה: משלב 3 מופיעה הכמות שהתקבלה
-    if (currentStep >= 3) {
-        wmsReceived.textContent = "50";
-    } else {
-        wmsReceived.textContent = "—";
+    // Step 3 always starts clean: no exception type is chosen, so no fields are shown and the bubble has the general text
+    // (the types that were already checked are remembered, so "next" stays open)
+    // שלב 3 תמיד מתחיל נקי: אף סוג חריגה לא בחור, ולכן לא מוצגים שדות והבועה מציגה את ההסבר הכללי
+    // (הסוגים שכבר נבדקו נשמרים, ולכן "הבא" נשאר פתוח)
+    if (currentStep === 3) {
+        wmsExceptionRadios.forEach(function (radio) {
+            radio.checked = false;
+        });
+        wmsExceptionDetails.forEach(function (details) {
+            details.classList.add("invisible");
+        });
     }
 
-    // From step 4 the exception appears (type + description)
-    // משלב 4 מופיעה החריגה (סוג החריגה ותיאור החריגה)
-    if (currentStep >= 4) {
-        wmsExceptionType.textContent = "פער בכמות";
-        wmsExceptionDescription.textContent = "חסרות 50 יחידות";
-    } else {
-        wmsExceptionType.textContent = "—";
-        wmsExceptionDescription.textContent = "—";
-    }
+    // Each control of the screen works only in its step
+    // כל פקד במסך פועל רק בשלב שלו
+    wmsSearchButton.disabled = currentStep !== 1;
+    wmsExceptionRadios.forEach(function (radio) {
+        radio.disabled = currentStep !== 3;
+    });
+    wmsConfirmButton.disabled = currentStep !== 4;
 
-    // The summary and confirmation message appear only on step 5
-    // הסיכום והודעת האישור מופיעים רק בשלב 5
-    wmsConfirmation.hidden = currentStep < guideSteps.length;
-
-    // Lock "previous" on the first step
-    // נועלים את "הקודם" בשלב הראשון
+    // Lock "previous" on the first step, and "next" until the step is done
+    // נועלים את "הקודם" בשלב הראשון, ואת "הבא" עד שהשלב בוצע
     guidePrevButton.disabled = currentStep === 1;
+    guideNextButton.disabled = isNextLocked();
 
-    // On the last step the game button and the finish message come instead of "next", in the same row (no scrolling).
-    // Going back to an earlier step brings "next" back
-    // בשלב האחרון הכפתור למשחק והודעת הסיום באים במקום "הבא", באותה שורה (בלי גלילה).
-    // חזרה לשלב קודם מחזירה את "הבא"
+    // On the last step "next" is hidden. After "confirm report" the confirmation message, the finish message
+    // and the game button (in the place of "next", in the same row, so nothing scrolls) are shown
+    // בשלב האחרון "הבא" מוסתר. אחרי "אישור דיווח" מוצגים הודעת האישור, הודעת הסיום
+    // והכפתור למשחק (במקום "הבא", באותה שורה, כך ששום דבר לא נגלל)
     const isLastStep = currentStep === guideSteps.length;
     guideNextButton.hidden = isLastStep;
-    goToGameButton.hidden = !isLastStep;
-    guideFinishMessage.hidden = !isLastStep;
+    wmsConfirmation.hidden = !isReportConfirmed;
+    goToGameButton.hidden = !(isLastStep && isReportConfirmed);
+    guideFinishMessage.hidden = !(isLastStep && isReportConfirmed);
 }
 
-// "Next": move one step forward. On the last step, move the keyboard focus to the game button (because "next" is hidden).
-// The game button is in the same place, already on screen, so nothing scrolls
-// "הבא": מתקדמים שלב אחד. בשלב האחרון מעבירים את הפוקוס של המקלדת לכפתור המשחק (כי "הבא" מוסתר).
-// הכפתור למשחק באותו מקום, כבר במסך, ולכן שום דבר לא נגלל
+// The order details are written in the table when the page loads, but stay invisible until the search
+// (so the table keeps its height and nothing jumps when they appear)
+// פרטי ההזמנה נכתבים בטבלה כשהעמוד נטען, אבל נשארים בלתי נראים עד החיפוש
+// (כך שהטבלה שומרת על הגובה שלה ושום דבר לא קופץ כשהם מופיעים)
+document.getElementById("wms-order-sku").textContent = guideOrder.sku;
+document.getElementById("wms-order-product").textContent = guideOrder.product;
+document.getElementById("wms-order-quantity").textContent = guideOrder.quantity;
+
+// "Search" (step 1): the order details appear in the table, and the guide moves to step 2 by itself.
+// The search button gets locked there, so the keyboard focus moves to "next" – without scrolling to it
+// (preventScroll), so on a phone the page does not jump down to the buttons
+// "חיפוש" (שלב 1): פרטי ההזמנה מופיעים בטבלה, וההדרכה עוברת לבד לשלב 2.
+// כפתור החיפוש ננעל שם, ולכן הפוקוס של המקלדת עובר ל"הבא" – בלי לגלול אליו,
+// כדי שבטלפון הדף לא יקפוץ למטה אל הכפתורים
+wmsSearchButton.addEventListener("click", function () {
+    document.querySelectorAll(".wms-order-value").forEach(function (value) {
+        value.classList.remove("invisible");
+    });
+    isOrderFound = true;
+    currentStep = 2;
+    showGuideStep();
+    guideNextButton.focus({ preventScroll: true });
+});
+
+// Choosing an exception type (step 3): only its fields are shown, the bubble explains it,
+// and after all the types were checked "next" opens
+// בחירת סוג חריגה (שלב 3): מוצגים רק השדות שלו, הבועה מסבירה אותו,
+// ואחרי שכל הסוגים נבדקו "הבא" נפתח
+wmsExceptionRadios.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+        wmsExceptionDetails.forEach(function (details) {
+            details.classList.toggle("invisible", details.dataset.exception !== radio.value);
+        });
+        guideBubbleText.textContent = guideExceptionTexts[radio.value];
+
+        if (!checkedExceptionTypes.includes(radio.value)) {
+            checkedExceptionTypes.push(radio.value);
+        }
+        guideNextButton.disabled = isNextLocked();
+    });
+});
+
+// "Confirm report" (step 4): the confirmation message, the finish message and the game button appear,
+// and the keyboard focus moves to the game button – without scrolling to it, so on a phone the page does not jump
+// "אישור דיווח" (שלב 4): מופיעים הודעת האישור, הודעת הסיום והכפתור למשחק,
+// והפוקוס של המקלדת עובר לכפתור המשחק – בלי לגלול אליו, כדי שבטלפון הדף לא יקפוץ
+wmsConfirmButton.addEventListener("click", function () {
+    isReportConfirmed = true;
+    showGuideStep();
+    goToGameButton.focus({ preventScroll: true });
+});
+
+// "Next": move one step forward. The focus moves to what the learner does in the new step when "next" is hidden or locked:
+// the confirm button on the last step, or the exception types on step 3
+// "הבא": מתקדמים שלב אחד. הפוקוס עובר למה שהלומד עושה בשלב החדש כש"הבא" מוסתר או נעול:
+// כפתור האישור בשלב האחרון, או סוגי החריגה בשלב 3
 guideNextButton.addEventListener("click", function () {
     currentStep = currentStep + 1;
     showGuideStep();
 
     if (currentStep === guideSteps.length) {
-        goToGameButton.focus();
+        wmsConfirmButton.focus();
+    } else if (guideNextButton.disabled) {
+        wmsExceptionRadios[0].focus();
     }
 });
 
-// "Previous": move one step back. On the first step, move the keyboard focus to "next" (because "previous" gets locked)
-// "הקודם": חוזרים שלב אחד. בשלב הראשון מעבירים את הפוקוס של המקלדת ל"הבא" (כי "הקודם" ננעל)
+// "Previous": move one step back. On the first step "previous" gets locked, so the focus moves to "next",
+// or to "search" if "next" is still locked
+// "הקודם": חוזרים שלב אחד. בשלב הראשון "הקודם" ננעל, ולכן הפוקוס עובר ל"הבא",
+// או ל"חיפוש" אם "הבא" עדיין נעול
 guidePrevButton.addEventListener("click", function () {
     currentStep = currentStep - 1;
     showGuideStep();
 
     if (currentStep === 1) {
-        guideNextButton.focus();
+        if (guideNextButton.disabled) {
+            wmsSearchButton.focus();
+        } else {
+            guideNextButton.focus();
+        }
     }
 });
 
@@ -288,6 +319,19 @@ goToGameButton.addEventListener("click", function () {
 // Show the first step when the page loads
 // מציגים את השלב הראשון כשהעמוד נטען
 showGuideStep();
+
+// The search button starts pulsing only when the section comes into the screen (at least half of it), once:
+// the browser tells us (IntersectionObserver), we add a class that the CSS uses, and stop watching
+// כפתור החיפוש מתחיל לפעום רק כשהמקטע נכנס למסך (לפחות חצי ממנו), פעם אחת:
+// הדפדפן מודיע לנו, מוסיפים מחלקה שהעיצוב משתמש בה, ומפסיקים לעקוב
+const guideSection = document.getElementById("how-to-report");
+const guideSectionObserver = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+        guideSection.classList.add("is-in-view");
+        guideSectionObserver.disconnect();
+    }
+}, { threshold: 0.5 });
+guideSectionObserver.observe(guideSection);
 
 
 // =========================================================

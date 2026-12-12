@@ -59,7 +59,7 @@ const gamePackages = [
     order: { number: "PO-2026-2017", sku: "BND-A4-BL", product: "קלסר A4 כחול", quantity: "20 יחידות" },
     label: {
       supplier: "OFFICE PLUS", orderNumber: "PO-2026-2017", sku: "BND-A4-RD",
-      carton: "1 / 1", quantity: "20 יחידות", product: "קלסר A4",
+      carton: "1 / 1", quantity: "20 יחידות", product: "קלסר A4 אדום",
       barcode: "7290012341172", destination: "מרכז לוגיסטי צומת"
     },
     contents: "20 קלסרים A4 אדומים",
@@ -122,8 +122,8 @@ const gamePackages = [
 /* ----- טקסטים כלליים של המשחק ----- */
 const gameMessages = {
 
-  // The counter. "{current}" and "{total}" are replaced by numbers
-  // המונה. במקום "{current}" ו-"{total}" יופיעו מספרים
+  // The counter that screen readers say for the progress circles. "{current}" and "{total}" are replaced by numbers
+  // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "חבילה {current} מתוך {total}",
 
   // The 6 sides of the carton (name = the value used in "damagedSide"; title = shown above the carton when this side faces the learner)
@@ -140,16 +140,6 @@ const gameMessages = {
   // The text for a damaged side (heard by screen readers)
   // הטקסט לצד פגום (נשמע בקורא מסך)
   damageText: "קרע בקרטון",
-
-  // The problem types (value = the code used in "problems"), with the names of the checklist in section 2.
-  // Used in the report stage, where the learner marks the exception type
-  // סוגי הבעיות (הערך = הקוד שמשמש ברשימת הבעיות), עם השמות של הצ'קליסט במקטע 2.
-  // משמשים בשלב הדיווח, שבו הלומדת מסמנת את סוג החריגה
-  problemOptions: [
-    { value: "damage",   text: "אריזה" },
-    { value: "quantity", text: "כמות" },
-    { value: "sku",      text: "סוג ודגם" }
-  ],
 
   // Feedback texts that are the same for all packages
   // טקסטי משוב שזהים לכל החבילות
@@ -168,10 +158,18 @@ const gameMessages = {
   openedSide: "מכסה – פתוח",
   openedContents: ". בפנים: {contents}",
 
-  // The text of the sound button, when the sound is on and when it is off
-  // הטקסט של כפתור הצליל, כשהצליל פועל וכשהוא כבוי
-  soundOn:  "🔊 צליל פועל",
-  soundOff: "🔇 צליל כבוי",
+  // The icon of the sound button, when the sound is on and when it is off
+  // האייקון של כפתור הצליל, כשהצליל פועל וכשהוא כבוי
+  soundOn:  "🔊",
+  soundOff: "🔇",
+
+  // Phone only: the line under the three check buttons (carton / data / contents), for each check
+  // רק בטלפון: השורה מתחת לשלושת כפתורי הבדיקה (קרטון / נתונים / תכולה), לכל בדיקה
+  tabHints: {
+    carton:   "בדקו את הקרטון מכל הצדדים.",
+    data:     "השוו בין המדבקה להזמנת הרכש.",
+    contents: "בדקו מה נמצא בתוך הקרטון."
+  },
 
   // Tzachi's line when the sorting ends and the report stage starts
   // המשפט של צחי כשהמיון נגמר ומתחיל שלב הדיווח
@@ -182,50 +180,41 @@ const gameMessages = {
 /* ----- טקסטים של שלב הדיווח (הדמיית מערכת ניהול המחסן) ----- */
 const reportMessages = {
 
-  // The counter. "{current}" and "{total}" are replaced by numbers
-  // המונה. במקום "{current}" ו-"{total}" יופיעו מספרים
+  // The counter that screen readers say for the progress circles. "{current}" and "{total}" are replaced by numbers
+  // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "דיווח {current} מתוך {total}",
 
-  // The tag that shows to which pile the package was sorted ("{pile}" = the pile name)
-  // התגית שמראה לאיזו ערמה החבילה מוינה (במקום "{pile}" יופיע שם הערמה)
+  // The tag in the progress strip that shows to which pile the package was sorted ("{pile}" = the pile name)
+  // התגית בפס ההתקדמות שמראה לאיזו ערמה החבילה מוינה (במקום "{pile}" יופיע שם הערמה)
   sortedTo: "מוין לערמת: {pile}",
   pileNames: { ok: "תקין", problem: "לא תקין" },
 
-  // The status of an order in the orders table
-  // הסטטוס של הזמנה בטבלת ההזמנות
-  statusWaiting: "ממתין לדיווח",
-  statusDone:    "דווח ✓",
-
-  // The "no problem" option, shown before the problem types (gameMessages.problemOptions)
-  // האפשרות "אין חריגה", מוצגת לפני סוגי הבעיות
-  noProblemOption: { value: "none", text: "אין חריגה" },
-
-  // The guide of the first report: 5 steps like the sample in section 3. Each step has its fields (the ids in the HTML):
-  // the bubble is on the first one, all of them are highlighted, and the guide moves on when all of them are filled
-  // ההדרכה של הדיווח הראשון: 5 שלבים כמו בדוגמה במקטע 3. לכל שלב יש את השדות שלו (המזהים בקובץ העמוד):
-  // הבועה על הראשון, כולם מודגשים, וההדרכה ממשיכה כשכולם מלאים
+  // The guide of the first report: 4 steps like the sample in section 3, shown in Tzachi's bubble. Each step has its fields (the ids in the HTML):
+  // the area around them is highlighted, and the guide moves on when the step is done (step 1 – the search found the order;
+  // the other steps – the shown fields are filled). Step 3 is skipped when "no exception" is marked
+  // ההדרכה של הדיווח הראשון: 4 שלבים כמו בדוגמה במקטע 3, מוצגים בבועה של צחי. לכל שלב יש את השדות שלו (המזהים בקובץ העמוד):
+  // האזור שמסביבם מודגש, וההדרכה ממשיכה כשהשלב הושלם (שלב 1 – החיפוש מצא את ההזמנה;
+  // שאר השלבים – השדות המוצגים מלאים). שלב 3 מדולג כשמסומן "אין חריגה"
   guideSteps: [
     { fields: ["report-order"],
       text: "שלב 1: הקלידו את מספר ההזמנה מהמדבקה ולחצו על \"חיפוש\"." },
-    { fields: ["report-sku", "report-item-description"],
-      text: "שלב 2: הקלידו את המק\"ט והתיאור של מה שהגיע בפועל, כמו שכתוב במדבקה." },
-    { fields: ["report-quantity"],
-      text: "שלב 3: כמה הגיעו? הקלידו את הכמות מהמדבקה ב\"התקבל\"." },
-    { fields: ["report-problems", "report-exception-description"],
-      text: "שלב 4: השוו להזמנה וסמנו את סוג החריגה, ובתיאור כתבו מה קרה. הכול תואם? \"אין חריגה\"." },
+    { fields: ["report-problems"],
+      text: "שלב 2: השוו את פרטי ההזמנה בטבלה למדבקה, וסמנו את סוג החריגה. הכול תואם? \"אין חריגה\"." },
+    { fields: ["report-quantity", "report-sku", "report-product", "report-damage-description"],
+      text: "שלב 3: מלאו את מה שהגיע בפועל, כמו שכתוב במדבקה." },
     { fields: ["report-submit"],
-      text: "שלב 5: הכול מוכן? לחצו על \"אישור דיווח\"." }
+      text: "שלב 4: הכול מוכן? לחצו על \"אישור דיווח\"." }
   ],
 
   // The field names, for the "missing" message
   // שמות השדות, בשביל הודעת "חסר"
   fieldNames: {
-    "report-order":                 "מספר הזמנה",
-    "report-sku":                   "מק\"ט",
-    "report-item-description":      "תיאור",
-    "report-quantity":              "כמות שהתקבלה",
-    "report-problems":              "סוג חריגה",
-    "report-exception-description": "תיאור החריגה"
+    "report-order":              "מספר הזמנה",
+    "report-problems":           "סוג חריגה",
+    "report-quantity":           "הכמות שהתקבלה",
+    "report-sku":                "המק\"ט שהתקבל",
+    "report-product":            "סוג המוצר שהתקבל",
+    "report-damage-description": "תיאור הפגם"
   },
 
   // The search button: no order number was typed, or there is no open order with this number

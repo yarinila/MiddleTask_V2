@@ -117,13 +117,15 @@ function buildPart(part) {
             </fieldset>`;
     }
 
-    // Checkboxes: an inner fieldset with its own legend
-    // תיבות סימון: מסגרת פנימית עם כותרת משלה
+    // Checkboxes: an inner fieldset with its own legend. The options are short, so they are in a grid of 2 columns (quiz-options-grid)
+    // תיבות סימון: מסגרת פנימית עם כותרת משלה. האפשרויות קצרות, ולכן הן ברשת של 2 עמודות
     return `
         <fieldset class="quiz-part">
             <legend class="form-label">${part.label}</legend>
             <p class="small">${part.instructions}</p>
-            ${buildOptions(part.id, "checkbox", part.options)}
+            <div class="quiz-options-grid">
+                ${buildOptions(part.id, "checkbox", part.options)}
+            </div>
             ${buildFeedback(part.id)}
         </fieldset>`;
 }
@@ -168,14 +170,21 @@ function buildQuestion(question) {
     }
 
     // Question 3 type: a group of parts, with the delivery note.
-    // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note);
-    // on small screens the note comes first, then the parts
+    // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note),
+    // and the parts scroll inside their own area, as high as the note (css/style.css). On small screens the note comes first, then the parts.
+    // The short fields (number and text) are side by side in a Bootstrap row, and the choice parts come after them, each in a full row
     // סוג שאלה 3: קבוצה של חלקים, עם תעודת המשלוח.
-    // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה);
-    // במסך קטן קודם התעודה ואחריה החלקים
-    let parts = "";
+    // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה),
+    // והחלקים נגללים בתוך אזור משלהם, בגובה של התעודה (קובץ העיצוב). במסך קטן קודם התעודה ואחריה החלקים.
+    // השדות הקצרים (מספר וטקסט) אחד ליד השני בשורה של בוטסטרפ, וחלקי הבחירה באים אחריהם, כל אחד בשורה מלאה
+    let fieldParts = "";
+    let choiceParts = "";
     question.parts.forEach(function (part) {
-        parts += buildPart(part);
+        if (part.type === "number" || part.type === "text") {
+            fieldParts += `<div class="col-sm-6">${buildPart(part)}</div>`;
+        } else {
+            choiceParts += buildPart(part);
+        }
     });
 
     return `
@@ -186,8 +195,13 @@ function buildQuestion(question) {
                 <div class="col-lg-5 order-lg-2">
                     ${buildDeliveryNote(question.deliveryNote)}
                 </div>
-                <div class="col-lg-7 order-lg-1">
-                    ${parts}
+                <div class="col-lg-7 order-lg-1 quiz-parts-column">
+                    <div class="quiz-parts-scroll" tabindex="0" role="region" aria-label="השאלות על התעודה">
+                        <div class="row g-3">
+                            ${fieldParts}
+                        </div>
+                        ${choiceParts}
+                    </div>
                 </div>
             </div>
         </fieldset>`;

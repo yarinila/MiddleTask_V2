@@ -35,6 +35,7 @@
       <file href="js/bootstrap.bundle.min.js"/>
       <file href="js/SCORM_API_wrapper.js"/>
       <file href="js/scorm.js"/>
+      <file href="js/guideData.js"/>
       <file href="js/main.js"/>
       <file href="js/quizData.js"/>
       <file href="js/quiz.js"/>
