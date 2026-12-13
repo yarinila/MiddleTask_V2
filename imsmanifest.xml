@@ -39,6 +39,7 @@
       <file href="js/main.js"/>
       <file href="js/quizData.js"/>
       <file href="js/quiz.js"/>
+      <file href="js/quizNote.js"/>
       <file href="js/quizSubmit.js"/>
       <file href="js/quizStorage.js"/>
       <file href="js/quizSummary.js"/>

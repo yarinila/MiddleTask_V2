@@ -878,6 +878,55 @@
             <div class="container-fluid px-lg-5">
                 <h2 id="summary-quiz-title">טופס מסכם</h2>
 
+                <!-- Phone only (Bootstrap d-md-none): the floating delivery note of question 3 – a bar, and the note under it. It stays under the menu when scrolling.
+                     The bar opens and closes the note (Bootstrap collapse), and its second button shows the note in full screen (Bootstrap modal).
+                     The questions are built by the JS, so js/quizNote.js fills the note and moves it all from here into question 3 -->
+                <!-- רק בטלפון (מחלקה של בוטסטרפ): תעודת המשלוח המרחפת של שאלה 3 – פס, ומתחתיו התעודה. היא נשארת מתחת לתפריט כשגוללים.
+                     הפס פותח וסוגר את התעודה (רכיב הקיפול של בוטסטרפ), והכפתור השני שבו מציג אותה במסך מלא (חלונית של בוטסטרפ).
+                     הקוד בונה את השאלות, ולכן הקוד של התעודה ממלא אותה ומעביר את הכול מכאן לתוך שאלה 3 -->
+                <div class="quiz-note d-md-none" id="quiz-note">
+                    <div class="quiz-note-bar">
+                        <button type="button" class="quiz-note-button quiz-note-toggle" data-bs-toggle="collapse" data-bs-target="#quiz-note-panel" aria-expanded="true" aria-controls="quiz-note-panel">
+                            <!-- Icon: a document -->
+                            <!-- אייקון: מסמך -->
+                            <svg class="quiz-note-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"></path>
+                            </svg>
+                            <!-- Only one of the two texts is shown: "hide" when the note is open, "show" when it is closed (css/style.css, by aria-expanded) -->
+                            <!-- רק אחד משני הטקסטים מוצג: "הסתרת" כשהתעודה פתוחה, "הצגת" כשהיא סגורה (בקובץ העיצוב, לפי מאפיין הפתיחה) -->
+                            <span class="quiz-note-text-open">הסתרת תעודת המשלוח</span>
+                            <span class="quiz-note-text-closed">הצגת תעודת המשלוח</span>
+                            <!-- Icon: an arrow (turns up when the note is open) -->
+                            <!-- אייקון: חץ (מתהפך למעלה כשהתעודה פתוחה) -->
+                            <svg class="quiz-note-icon quiz-note-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M5 9l7 7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="quiz-note-button quiz-note-enlarge" data-bs-toggle="modal" data-bs-target="#quiz-note-modal" aria-label="הגדלת תעודת המשלוח למסך מלא">
+                            <!-- Icon: the four corners of a full screen -->
+                            <!-- אייקון: ארבע הפינות של מסך מלא -->
+                            <svg class="quiz-note-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="collapse show quiz-note-panel" id="quiz-note-panel"></div>
+                </div>
+
+                <!-- The full screen window of the delivery note (Bootstrap modal, full screen): opened by the enlarge button of the bar. The JS puts the note in it -->
+                <!-- חלונית המסך המלא של תעודת המשלוח (חלונית של בוטסטרפ): נפתחת מכפתור ההגדלה שבפס. הקוד מכניס לתוכה את התעודה -->
+                <div class="modal fade" id="quiz-note-modal" tabindex="-1" aria-labelledby="quiz-note-modal-title" aria-hidden="true">
+                    <div class="modal-dialog modal-fullscreen">
+                        <div class="modal-content quiz-note-modal">
+                            <div class="modal-header">
+                                <h3 class="modal-title fs-5" id="quiz-note-modal-title">תעודת המשלוח של שאלה 3</h3>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
+                            </div>
+                            <div class="modal-body" id="quiz-note-modal-body"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- The form. novalidate = the browser does not show its own messages, we show ours -->
                 <!-- הטופס. הדפדפן לא מציג את ההודעות האוטומטיות שלו, אנחנו מציגות הודעות משלנו -->
                 <form id="quiz-form" novalidate>
@@ -951,6 +1000,10 @@
     <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
     <script src="js/quizData.js"></script>
     <script src="js/quiz.js"></script>
+
+    <!-- The floating delivery note of question 3 on a phone (after quiz.js, because it uses its document builder) -->
+    <!-- תעודת המשלוח המרחפת של שאלה 3 בטלפון (אחרי קובץ הבוחן, כי הוא משתמש בפונקציה שבונה ממנו מסמך) -->
+    <script src="js/quizNote.js"></script>
 
     <!-- The submit button and sending the answers to the LMS (after quiz.js, because it reads the result of its check) -->
     <!-- כפתור ההגשה ושליחת התשובות למערכת הלמידה (אחרי קובץ הבוחן, כי הוא קורא את תוצאת הבדיקה שלו) -->

@@ -218,10 +218,12 @@ function calculateScore(results) {
     return Math.round(points / results.length * 100);
 }
 
-// Lock the whole form after the submit: every field and both buttons (the feedback stays on screen)
-// נעילת כל הטופס אחרי ההגשה: כל השדות ושני הכפתורים (המשוב נשאר על המסך)
+// Lock the whole form after the submit: every field and both buttons (the feedback stays on screen).
+// The buttons of the floating delivery note (phone, js/quizNote.js) are not locked, so the note can be read together with the feedback
+// נעילת כל הטופס אחרי ההגשה: כל השדות ושני הכפתורים (המשוב נשאר על המסך).
+// הכפתורים של תעודת המשלוח המרחפת (בטלפון) לא ננעלים, כדי שאפשר יהיה לקרוא את התעודה יחד עם המשוב
 function lockQuizForm() {
-    Array.from(quizForm.elements).forEach(function (element) {
+    quizForm.querySelectorAll("input, button:not(.quiz-note-button)").forEach(function (element) {
         element.disabled = true;
     });
 }

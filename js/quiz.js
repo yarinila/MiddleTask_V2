@@ -171,11 +171,13 @@ function buildQuestion(question) {
 
     // Question 3 type: a group of parts, with the delivery note.
     // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note),
-    // and the parts scroll inside their own area, so the whole note is always seen (css/style.css). On small screens the note comes first, then the parts.
+    // and the parts scroll inside their own area, so the whole note is always seen (css/style.css). On a tablet the note comes first, then the parts.
+    // On a phone this note is hidden (Bootstrap d-none d-md-block), and js/quizNote.js shows a floating note instead.
     // The short fields (number and text) are side by side in a Bootstrap row, and the choice parts come after them, each in a full row
     // סוג שאלה 3: קבוצה של חלקים, עם תעודת המשלוח.
     // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה),
-    // והחלקים נגללים בתוך אזור משלהם, כך שתמיד רואים את כל התעודה (קובץ העיצוב). במסך קטן קודם התעודה ואחריה החלקים.
+    // והחלקים נגללים בתוך אזור משלהם, כך שתמיד רואים את כל התעודה (קובץ העיצוב). בטאבלט קודם התעודה ואחריה החלקים.
+    // בטלפון התעודה הזאת מוסתרת (מחלקות של בוטסטרפ), והקוד של התעודה מציג במקומה תעודה מרחפת.
     // השדות הקצרים (מספר וטקסט) אחד ליד השני בשורה של בוטסטרפ, וחלקי הבחירה באים אחריהם, כל אחד בשורה מלאה
     let fieldParts = "";
     let choiceParts = "";
@@ -192,7 +194,7 @@ function buildQuestion(question) {
             <legend>${question.title}</legend>
             <p>${question.scenario}</p>
             <div class="row g-4">
-                <div class="col-lg-5 order-lg-2">
+                <div class="col-lg-5 order-lg-2 d-none d-md-block">
                     ${buildDeliveryNote(question.deliveryNote)}
                 </div>
                 <div class="col-lg-7 order-lg-1">

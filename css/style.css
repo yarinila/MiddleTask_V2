@@ -1751,6 +1751,177 @@ h3 {
     }
 }
 
+/* Question 3 on a phone: the floating delivery note – a bar that opens and closes it, and the note under it (js/quizNote.js).
+   It is at the top of the parts, and when scrolling it sticks under the menu until the end of the question, so the note and the part
+   the learner is in are seen together. It is lower than the menu in the layers, so the open menu covers it.
+   From edge to edge of the card (the negative margin cancels the card's inner spacing) */
+/* שאלה 3 בטלפון: תעודת המשלוח המרחפת – פס שפותח וסוגר אותה, והתעודה מתחתיו (הקוד של התעודה).
+   היא בראש החלקים, וכשגוללים היא נצמדת מתחת לתפריט עד סוף השאלה, כך שרואים ביחד את התעודה ואת החלק
+   שבו הלומד נמצא. היא נמוכה מהתפריט בשכבות, כך שהתפריט הפתוח מכסה אותה.
+   מקצה לקצה של הכרטיס (השוליים השליליים מבטלים את הריווח הפנימי של הכרטיס) */
+.quiz-note {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 1020;
+    margin: 0 -1.5rem 1.5rem;
+    border-block: var(--border-small);
+    background-color: var(--color-paper);
+}
+
+/* A very low screen (a phone on its side, or a strong zoom): the note does not float, so it does not cover the questions */
+/* מסך נמוך מאוד (טלפון שוכב, או הגדלה חזקה): התעודה לא מרחפת, כדי שלא תסתיר את השאלות */
+@media (max-height: 29.98rem) {
+    .quiz-note {
+        position: static;
+    }
+}
+
+.quiz-note-bar {
+    display: flex;
+    background-color: var(--color-tape);
+}
+
+/* The two buttons of the bar: at least 48 pixels high (easy to press) */
+/* שני הכפתורים של הפס: לפחות 48 פיקסלים גובה (קל ללחוץ) */
+.quiz-note-button {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0.75rem;
+    border: none;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.quiz-note-toggle {
+    flex-grow: 1;
+    gap: 0.5rem;
+}
+
+.quiz-note-enlarge {
+    border-inline-start: var(--border-small);
+}
+
+/* The focus outline is drawn inside the buttons, so the edges of the screen do not cut it */
+/* מסגרת הפוקוס מצוירת בתוך הכפתורים, כדי שקצוות המסך לא יחתכו אותה */
+.quiz-note-button:focus-visible {
+    outline: 3px dashed var(--color-ink);
+    outline-offset: -6px;
+}
+
+/* Line icons in ink color. The arrow is at the end of the bar, and turns up when the note is open */
+/* אייקונים קוויים בצבע דיו. החץ בסוף הפס, ומתהפך למעלה כשהתעודה פתוחה */
+.quiz-note-icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.quiz-note-arrow {
+    margin-inline-start: auto;
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.quiz-note-toggle[aria-expanded="true"] .quiz-note-arrow {
+    transform: rotate(180deg);
+}
+
+/* Only the text that fits the state of the note is shown */
+/* מוצג רק הטקסט שמתאים למצב של התעודה */
+.quiz-note-toggle[aria-expanded="true"] .quiz-note-text-closed,
+.quiz-note-toggle[aria-expanded="false"] .quiz-note-text-open {
+    display: none;
+}
+
+/* The floating note is low, so there is room for the questions under it: no card around it (the bar is its frame) and no title (it is on the bar),
+   and the name and the value of a field are in one row when there is room. The text size does not change */
+/* התעודה המרחפת נמוכה, כדי שיישאר מקום לשאלות שמתחתיה: בלי כרטיס סביבה (הפס הוא המסגרת שלה) ובלי כותרת (היא כתובה על הפס),
+   והשם והערך של שדה באותה שורה כשיש מקום. גודל הטקסט לא משתנה */
+.quiz-note-panel {
+    border-top: var(--border-small);
+}
+
+.quiz-note-panel .delivery-note {
+    max-width: none;
+    margin: 0;
+    padding: 0.1rem 1rem;
+    border: none;
+    box-shadow: none;
+    transform: none;
+    line-height: 1.3;
+}
+
+.quiz-note-panel .delivery-note-title {
+    display: none;
+}
+
+.quiz-note-panel .label-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+    padding: 0.2rem 0.25rem;
+    border-bottom-width: 1px;
+}
+
+/* The barcode: short bars next to the digits */
+/* הברקוד: פסים קצרים ליד הספרות */
+.quiz-note-panel .label-barcode::before {
+    width: 5rem;
+    height: 1.1rem;
+    margin: 0;
+}
+
+/* While the note opens or closes, the questions under it move down or up with it. Without this the browser moves the scroll
+   to keep them in place, and the note covers them */
+/* בזמן שהתעודה נפתחת או נסגרת, השאלות שמתחתיה יורדות או עולות יחד איתה. בלי זה הדפדפן מזיז את הגלילה
+   כדי להשאיר אותן במקום, והתעודה מכסה אותן */
+html:has(.quiz-note-panel.collapsing) {
+    overflow-anchor: none;
+}
+
+/* The full screen note: the full width of the window, with bigger text. The spaces fit the screen height (vh), so there is no need to scroll in it */
+/* התעודה במסך מלא: ברוחב מלא של החלונית, עם טקסט גדול יותר. הרווחים מתאימים לגובה המסך, כדי שלא יצטרכו לגלול בה */
+.quiz-note-modal {
+    background-color: var(--color-paper);
+}
+
+.quiz-note-modal .delivery-note {
+    max-width: none;
+    margin-top: 0;
+    line-height: 1.3;
+}
+
+.quiz-note-modal .label-field {
+    padding-block: clamp(0.15rem, 4vh - 1.2rem, 0.75rem);
+}
+
+.quiz-note-modal .label-barcode::before {
+    height: clamp(1.75rem, 7vh, 3.5rem);
+}
+
+.quiz-note-modal .label-field dt {
+    font-size: 1rem;
+}
+
+.quiz-note-modal .label-field dd {
+    font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-note-arrow {
+        transition: none;
+    }
+}
+
 /* Feedback box under each question: hidden while empty, a thick outline (color by result) when there is feedback */
 /* תיבת המשוב מתחת לכל שאלה: מוסתרת כשהיא ריקה, ומסגרת עבה (צבע לפי התוצאה) כשיש משוב */
 .quiz-feedback {
