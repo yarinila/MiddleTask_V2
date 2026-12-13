@@ -30,7 +30,7 @@ const quizQuestions = [
   {
     id: "q1",
     type: "checkbox",
-    title: "שאלה 1?",
+    title: "שאלה 1",
     instructions: "אילו פרטים צריכים להיכלל בדיווח? סמנו את כל הפרטים הנדרשים.",
 
     // correct: true = must be checked
@@ -40,8 +40,8 @@ const quizQuestions = [
       { value: "name",     text: "שם הפריט",       correct: true },
       { value: "sku",      text: "מק\"ט",           correct: true },
       { value: "supplier", text: "ספק",            correct: false },
-      { value: "ordered",  text: "הכמות שהוזמנה",  correct: true },
-      { value: "received", text: "הכמות שהתקבלה",  correct: true },
+      { value: "ordered",  text: "כמה הוזמן",      correct: true },
+      { value: "received", text: "כמה התקבל",      correct: true },
       { value: "dest",     text: "יעד המשלוח",     correct: false },
       { value: "carton",   text: "מספר קרטון",     correct: false },
       { value: "barcode",  text: "ברקוד",          correct: false },

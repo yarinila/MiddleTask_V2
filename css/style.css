@@ -1597,26 +1597,35 @@ h3 {
     margin-bottom: 0;
 }
 
+/* Phone: the answers of question 1 are always in 2 columns, so the question is shorter (the order of the answers does not change).
+   Less padding in each answer, so most of the texts stay on one line */
+/* טלפון: התשובות של שאלה 1 תמיד ב-2 עמודות, כדי שהשאלה תהיה קצרה יותר (סדר התשובות לא משתנה).
+   פחות ריפוד בכל תשובה, כדי שרוב הטקסטים יישארו בשורה אחת */
+@media (max-width: 575.98px) {
+    #q1 .quiz-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #q1 .form-check {
+        padding-inline: 2.1rem 0.4rem;
+    }
+}
+
 /* The exception types in question 3: always 2 columns (2 rows of 2 answers) */
 /* סוגי החריגות בשאלה 3: תמיד 2 עמודות (2 שורות של 2 תשובות) */
 .quiz-part .quiz-options-grid {
     grid-template-columns: repeat(2, 1fr);
 }
 
-/* The parts of question 3 on a large screen: they scroll inside their own area, exactly as high as the delivery note next to them
-   (the area fills its column, and the column is as high as the note column), with a thin line between them and the note.
-   On smaller screens the parts are one under the other as usual, with no inner scrolling */
-/* החלקים של שאלה 3 במסך גדול: הם נגללים בתוך אזור משלהם, בדיוק בגובה של תעודת המשלוח שלידם
-   (האזור ממלא את העמודה שלו, והעמודה בגובה של עמודת התעודה), עם קו דק בינם לבין התעודה.
-   במסכים קטנים יותר החלקים אחד מתחת לשני כרגיל, בלי גלילה פנימית */
+/* The parts of question 3 on a large screen: they scroll inside their own area, with a thin line between them and the delivery note.
+   The area is never higher than the screen (minus the menu and the rest of the card), so the whole card – with the whole note – is always seen,
+   and only the parts scroll. On smaller screens the parts are one under the other as usual, with no inner scrolling */
+/* החלקים של שאלה 3 במסך גדול: הם נגללים בתוך אזור משלהם, עם קו דק בינם לבין תעודת המשלוח.
+   האזור אף פעם לא גבוה מהמסך (פחות התפריט ושאר הכרטיס), ולכן תמיד רואים את כל הכרטיס עם כל התעודה,
+   ורק החלקים נגללים. במסכים קטנים יותר החלקים אחד מתחת לשני כרגיל, בלי גלילה פנימית */
 @media (min-width: 992px) {
-    .quiz-parts-column {
-        position: relative;
-    }
-
     .quiz-parts-scroll {
-        position: absolute;
-        inset: 0 calc(var(--bs-gutter-x) * 0.5);
+        max-height: calc(100vh - var(--nav-height) - 11rem);
         overflow-y: auto;
         padding-inline-end: 1rem;
         border-inline-end: 1px solid var(--color-text-secondary);
@@ -1695,6 +1704,51 @@ h3 {
     border-bottom: 2px dashed var(--color-text-secondary);
     font-family: var(--font-data);
     font-weight: 600;
+}
+
+/* Question 3 on a computer with a low screen (a laptop): the card and the note are more compact, so the whole note fits under the menu.
+   The spaces between the note's fields and the barcode height grow with the screen height (vh). The text size does not change */
+/* שאלה 3 במחשב עם מסך נמוך (לפטופ): הכרטיס והתעודה צפופים יותר, כדי שכל התעודה תיכנס מתחת לתפריט.
+   הרווחים בין השדות של התעודה וגובה הברקוד גדלים לפי גובה המסך. גודל הטקסט לא משתנה */
+@media (min-width: 992px) and (max-height: 849.98px) {
+    #q3 {
+        padding-block: 1rem;
+    }
+
+    #q3 > legend {
+        margin-bottom: 0.25rem;
+    }
+
+    #q3 > p {
+        margin-bottom: 0.5rem;
+    }
+
+    #q3 > .row {
+        --bs-gutter-y: 0.5rem;
+    }
+
+    #q3 .quiz-parts-scroll {
+        max-height: calc(100vh - var(--nav-height) - 9.5rem);
+    }
+
+    #q3 .delivery-note {
+        margin-top: 0.5rem;
+        padding-block: 0.25rem;
+        line-height: 1.3;
+    }
+
+    #q3 .delivery-note-title {
+        margin-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    #q3 .label-field {
+        padding-block: clamp(0.1rem, (100vh - 36.5rem) / 12, 0.75rem);
+    }
+
+    #q3 .label-barcode::before {
+        height: clamp(1.5rem, 9vh - 2rem, 3.5rem);
+    }
 }
 
 /* Feedback box under each question: hidden while empty, a thick outline (color by result) when there is feedback */
@@ -2480,6 +2534,28 @@ h3 {
 @media (min-width: 576px) and (max-width: 767.98px) {
     .game-host-bubble {
         min-height: 8rem;
+    }
+}
+
+/* Between the stages ("the conveyor stopped") there is nothing to check, so the progress strip (circles and sound button) is hidden, on every screen.
+   !important is needed because the Bootstrap d-flex class has it too */
+/* בין השלבים ("המסוע נעצר") אין מה לבדוק, ולכן פס ההתקדמות (העיגולים וכפתור הצליל) מוסתר, בכל מסך.
+   הסימון "חשוב" נדרש כי גם למחלקת הפריסה הגמישה של בוטסטרפ יש אותו */
+#game:has(#game-transition:not([hidden])) #game-progress-column {
+    display: none !important;
+}
+
+/* Phone: Tzachi stands in the middle of the bubble's height (like in the guided walkthrough), so the tail points at him.
+   Between the stages the bubble is only as high as its short line */
+/* טלפון: צחי עומד באמצע הגובה של הבועה (כמו בסיור המודרך), כך שהזנב מצביע עליו.
+   בין השלבים הבועה רק בגובה של המשפט הקצר שלה */
+@media (max-width: 767.98px) {
+    .game-host {
+        align-items: center;
+    }
+
+    #game:has(#game-transition:not([hidden])) .game-host-bubble {
+        min-height: 0;
     }
 }
 

@@ -171,11 +171,11 @@ function buildQuestion(question) {
 
     // Question 3 type: a group of parts, with the delivery note.
     // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note),
-    // and the parts scroll inside their own area, as high as the note (css/style.css). On small screens the note comes first, then the parts.
+    // and the parts scroll inside their own area, so the whole note is always seen (css/style.css). On small screens the note comes first, then the parts.
     // The short fields (number and text) are side by side in a Bootstrap row, and the choice parts come after them, each in a full row
     // סוג שאלה 3: קבוצה של חלקים, עם תעודת המשלוח.
     // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה),
-    // והחלקים נגללים בתוך אזור משלהם, בגובה של התעודה (קובץ העיצוב). במסך קטן קודם התעודה ואחריה החלקים.
+    // והחלקים נגללים בתוך אזור משלהם, כך שתמיד רואים את כל התעודה (קובץ העיצוב). במסך קטן קודם התעודה ואחריה החלקים.
     // השדות הקצרים (מספר וטקסט) אחד ליד השני בשורה של בוטסטרפ, וחלקי הבחירה באים אחריהם, כל אחד בשורה מלאה
     let fieldParts = "";
     let choiceParts = "";
@@ -195,7 +195,7 @@ function buildQuestion(question) {
                 <div class="col-lg-5 order-lg-2">
                     ${buildDeliveryNote(question.deliveryNote)}
                 </div>
-                <div class="col-lg-7 order-lg-1 quiz-parts-column">
+                <div class="col-lg-7 order-lg-1">
                     <div class="quiz-parts-scroll" tabindex="0" role="region" aria-label="השאלות על התעודה">
                         <div class="row g-3">
                             ${fieldParts}
