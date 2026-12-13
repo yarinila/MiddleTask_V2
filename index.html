@@ -506,12 +506,14 @@
                 <!-- Above the current stage of the game (Bootstrap grid): Tzachi, and next to him the progress of the game.
                      On a wide screen Tzachi is as wide as the station, and the progress is in the middle above the purchase order, so it is seen together with the game.
                      In the report stage the JS changes the widths: Tzachi as wide as the system screen, and the progress in the middle above the label.
-                     On a small screen Tzachi comes first, then the progress and the stage, so his bubble is always above the game -->
+                     On a tablet Tzachi comes first, then the progress and the stage, so his bubble is always above the game.
+                     On a phone the progress is above Tzachi (order, in the CSS), every stage is one screen high, and Tzachi stays under the menu when scrolling (game-layout, css/style.css part 9) -->
                 <!-- מעל השלב הנוכחי של המשחק (רשת של בוטסטרפ): צחי, ולידו ההתקדמות במשחק.
                      במסך רחב צחי ברוחב של העמדה, וההתקדמות באמצע מעל הזמנת הרכש, כדי שרואים אותה יחד עם המשחק.
                      בשלב הדיווח הקוד משנה את הרוחב: צחי ברוחב של מסך המערכת, וההתקדמות באמצע מעל המדבקה.
-                     במסך קטן צחי בא ראשון, ואחריו ההתקדמות והשלב, כדי שהבועה שלו תמיד תהיה מעל המשחק -->
-                <div class="row g-3">
+                     בטאבלט צחי בא ראשון, ואחריו ההתקדמות והשלב, כדי שהבועה שלו תמיד תהיה מעל המשחק.
+                     בטלפון ההתקדמות מעל צחי (הסדר נקבע בעיצוב), כל שלב הוא בגובה של מסך אחד, וצחי נשאר מתחת לתפריט כשגוללים (קובץ העיצוב חלק 9) -->
+                <div class="row g-3 game-layout">
 
                     <!-- Tzachi, the game host: his picture (the JS changes his face: natural / happy / confused) and his speech bubble.
                          His lines and the game feedback are shown inside the bubble, and screen readers read them when they change -->
@@ -553,17 +555,16 @@
                         <!-- ===== שלב 1: בדיקה ומיון של החבילות ===== -->
                         <div id="game-sorting-stage" data-tab="carton">
 
-                            <!-- Phone only (Bootstrap d-md-none): three buttons that choose what is checked now – the carton (turning), the data
-                                 (the purchase order and the shipping label) or the contents (opening the carton) – and a short line under them.
+                            <!-- Phone only (Bootstrap d-md-none): two buttons that choose what is checked now – the carton (turning and opening)
+                                 or the data (the purchase order and the shipping label) – and a short line under them.
                                  The JS sets data-tab on the stage, and the CSS shows only the parts of the chosen check. On a wider screen everything is shown together -->
-                            <!-- רק בטלפון (מחלקה של בוטסטרפ): שלושה כפתורים שבוחרים מה בודקים עכשיו – הקרטון (סיבוב), הנתונים
-                                 (הזמנת הרכש ומדבקת המשלוח) או התכולה (פתיחת הקרטון) – ושורה קצרה מתחתיהם.
+                            <!-- רק בטלפון (מחלקה של בוטסטרפ): שני כפתורים שבוחרים מה בודקים עכשיו – הקרטון (סיבוב ופתיחה)
+                                 או הנתונים (הזמנת הרכש ומדבקת המשלוח) – ושורה קצרה מתחתיהם.
                                  הקוד מסמן על השלב מה נבחר, והעיצוב מציג רק את החלקים של הבדיקה שנבחרה. במסך רחב יותר הכול מוצג יחד -->
-                            <div class="d-md-none mb-3">
+                            <div class="d-md-none mb-2">
                                 <div class="btn-group w-100" role="group" aria-label="מה בודקים">
                                     <button type="button" class="btn guide-nav-button game-tab" data-tab="carton" aria-pressed="true">קרטון</button>
                                     <button type="button" class="btn guide-nav-button game-tab" data-tab="data" aria-pressed="false">נתונים</button>
-                                    <button type="button" class="btn guide-nav-button game-tab" data-tab="contents" aria-pressed="false">תכולה</button>
                                 </div>
                                 <p class="game-tab-hint" id="game-tab-hint" aria-live="polite"></p>
                             </div>
@@ -635,7 +636,7 @@
                                 <!-- שולחן הבדיקה: הזמנת הרכש למעלה (תמיד מוצגת, כדי להשוות), ושתי הערמות למטה
                                      (עמודה גמישה של בוטסטרפ: ליד העמדה, ההזמנה מתחילה בקו העליון שלה והערמות נגמרות בקו התחתון שלה, עם רווח ביניהן).
                                      הכותרת של השולחן רק לקורא מסך, כדי שהכותרות יישארו בסדר הנכון -->
-                                <div class="col-md-4 col-lg-5 d-flex flex-column">
+                                <div class="col-md-4 col-lg-5 d-flex flex-column game-desk-column">
                                     <div class="game-desk">
                                         <h3 class="visually-hidden">שולחן הבדיקה</h3>
                                         <div id="game-order"></div>
@@ -643,7 +644,7 @@
 
                                     <!-- Phone only: the shipping label of the carton under the purchase order, to compare them (the JS fills it) -->
                                     <!-- רק בטלפון: מדבקת המשלוח של הקרטון מתחת להזמנת הרכש, כדי להשוות ביניהן (הקוד ממלא אותה) -->
-                                    <div class="game-mobile-label d-md-none" id="game-mobile-label"></div>
+                                    <div class="game-mobile-label compact-note d-md-none" id="game-mobile-label"></div>
 
                                     <!-- The two piles under the purchase order (Bootstrap grid), under a question: a sign button above a pallet; the sorted cartons pile up on the pallet.
                                          mt-auto pushes them to the bottom of the column -->
@@ -693,12 +694,14 @@
 
                                 <!-- The shipping label of the package to report (the pile it was sorted to is in the progress strip above),
                                      and under it a button that opens the carton of the package again, to check what was wrong with it (for example a torn side).
-                                     First in the page (read first); on a wide screen the system screen comes before it (Bootstrap order), so the label is on the left -->
+                                     First in the page (read first); on a wide screen the system screen comes before it (Bootstrap order), so the label is on the left.
+                                     On a phone the label is low and stays on the screen when scrolling, under Tzachi; the button scrolls with the page -->
                                 <!-- מדבקת המשלוח של החבילה לדיווח (הערמה שאליה היא מוינה נמצאת בפס ההתקדמות למעלה),
                                      ומתחתיה כפתור שפותח שוב את הקרטון של החבילה, כדי לבדוק מה לא היה בסדר בו (למשל צד קרוע).
-                                     ראשונה בעמוד (נקראת קודם); במסך רחב מסך המערכת בא לפניה (סדר של בוטסטרפ), כך שהמדבקה בצד שמאל -->
-                                <div class="col-lg-5 col-xl-4 text-center">
-                                    <div id="report-package" class="text-start"></div>
+                                     ראשונה בעמוד (נקראת קודם); במסך רחב מסך המערכת בא לפניה (סדר של בוטסטרפ), כך שהמדבקה בצד שמאל.
+                                     בטלפון המדבקה נמוכה ונשארת על המסך כשגוללים, מתחת לצחי; הכפתור נגלל עם הדף -->
+                                <div class="col-lg-5 col-xl-4 text-center report-label">
+                                    <div id="report-package" class="text-start compact-note"></div>
                                     <button type="button" class="btn guide-nav-button mt-2" id="report-carton-button">צפייה בקרטון</button>
                                 </div>
 
@@ -910,7 +913,7 @@
                             </svg>
                         </button>
                     </div>
-                    <div class="collapse show quiz-note-panel" id="quiz-note-panel"></div>
+                    <div class="collapse show quiz-note-panel compact-note" id="quiz-note-panel"></div>
                 </div>
 
                 <!-- The full screen window of the delivery note (Bootstrap modal, full screen): opened by the enlarge button of the bar. The JS puts the note in it -->

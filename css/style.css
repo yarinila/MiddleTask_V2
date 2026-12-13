@@ -831,6 +831,68 @@ h3 {
     }
 }
 
+/* Opening and closing an explanation (Bootstrap collapse puts the class collapsing while it moves, and a height in the style attribute only while it opens).
+   Very wide screen: the place next to the field is already kept, so the whole box fades in and out together with its dashed line, and its height does not change */
+/* פתיחה וסגירה של הסבר (רכיב הקיפול של בוטסטרפ מוסיף מחלקה בזמן התנועה, וגובה על הפריט עצמו רק בזמן הפתיחה).
+   מסך רחב מאוד: המקום ליד השדה כבר שמור, ולכן כל הקופסה מופיעה ונעלמת בהדרגה יחד עם הקו המקווקו שלה, והגובה שלה לא משתנה */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    .label-explanations .collapsing {
+        height: auto !important;
+        overflow: visible;
+        opacity: 0;
+        transform: scale(0.96);
+        transition: opacity var(--duration-base) var(--ease-out),
+            transform var(--duration-base) var(--ease-out);
+    }
+
+    .label-explanations .collapsing[style*="height"] {
+        opacity: 1;
+        transform: none;
+        animation: explanation-fade var(--duration-base) var(--ease-out);
+    }
+}
+
+@keyframes explanation-fade {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+/* Smaller screens: the boxes are one under the other, so the height, the padding and the space above the box grow together, and the list moves smoothly.
+   The 4 pixels are the two outlines, which Bootstrap does not count in the height */
+/* מסכים קטנים יותר: הקופסאות אחת מתחת לשנייה, ולכן הגובה, הריפוד והרווח שמעל הקופסה גדלים יחד, והרשימה זזה בצורה חלקה.
+   4 הפיקסלים הם שני קווי המתאר, שבוטסטרפ לא סופר בגובה */
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+    .label-explanations .collapsing {
+        margin-top: calc(-1rem - 4px);
+        padding-block: 0;
+        opacity: 0;
+        transition: height var(--duration-base) var(--ease-out),
+            margin var(--duration-base) var(--ease-out),
+            padding var(--duration-base) var(--ease-out),
+            opacity var(--duration-base) var(--ease-out);
+    }
+
+    .label-explanations .collapsing[style*="height"] {
+        margin-top: 0;
+        padding-block: 0.9rem calc(0.9rem + 4px);
+        opacity: 1;
+    }
+
+    .label-explanations .collapsing[style*="height"]:not([style*="height: 0px"]) {
+        animation: explanation-grow var(--duration-base) var(--ease-out);
+    }
+}
+
+@keyframes explanation-grow {
+    from {
+        margin-top: calc(-1rem - 4px);
+        padding-block: 0;
+        opacity: 0;
+    }
+}
+
 
 /* =========================================================
    6. Section 3 – guided walkthrough in the sample warehouse system
@@ -1842,42 +1904,46 @@ h3 {
 }
 
 /* The floating note is low, so there is room for the questions under it: no card around it (the bar is its frame) and no title (it is on the bar),
-   and the name and the value of a field are in one row when there is room. The text size does not change */
+   and the name and the value of a field are in one row when there is room. The text size does not change.
+   compact-note = the same low note also in the game on a phone: the label in the data check, and the label above the report */
 /* התעודה המרחפת נמוכה, כדי שיישאר מקום לשאלות שמתחתיה: בלי כרטיס סביבה (הפס הוא המסגרת שלה) ובלי כותרת (היא כתובה על הפס),
-   והשם והערך של שדה באותה שורה כשיש מקום. גודל הטקסט לא משתנה */
+   והשם והערך של שדה באותה שורה כשיש מקום. גודל הטקסט לא משתנה.
+   אותה תעודה נמוכה נמצאת גם במשחק בטלפון: המדבקה בבדיקת הנתונים, והמדבקה שמעל הדיווח */
 .quiz-note-panel {
     border-top: var(--border-small);
 }
 
-.quiz-note-panel .delivery-note {
-    max-width: none;
-    margin: 0;
-    padding: 0.1rem 1rem;
-    border: none;
-    box-shadow: none;
-    transform: none;
-    line-height: 1.3;
-}
+@media (max-width: 767.98px) {
+    .compact-note .delivery-note {
+        max-width: none;
+        margin: 0;
+        padding: 0.1rem 1rem;
+        border: none;
+        box-shadow: none;
+        transform: none;
+        line-height: 1.3;
+    }
 
-.quiz-note-panel .delivery-note-title {
-    display: none;
-}
+    .compact-note .delivery-note-title {
+        display: none;
+    }
 
-.quiz-note-panel .label-field {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 0.5rem;
-    padding: 0.2rem 0.25rem;
-    border-bottom-width: 1px;
-}
+    .compact-note .label-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.5rem;
+        padding: 0.2rem 0.25rem;
+        border-bottom-width: 1px;
+    }
 
-/* The barcode: short bars next to the digits */
-/* הברקוד: פסים קצרים ליד הספרות */
-.quiz-note-panel .label-barcode::before {
-    width: 5rem;
-    height: 1.1rem;
-    margin: 0;
+    /* The barcode: short bars next to the digits */
+    /* הברקוד: פסים קצרים ליד הספרות */
+    .compact-note .label-barcode::before {
+        width: 5rem;
+        height: 1.1rem;
+        margin: 0;
+    }
 }
 
 /* While the note opens or closes, the questions under it move down or up with it. Without this the browser moves the scroll
@@ -2175,7 +2241,6 @@ html:has(.quiz-note-panel.collapsing) {
 /* The steel rail: slate blue with round rollers along it (a flat circle with an outline and a small bolt in the middle) */
 /* מסילת הפלדה: כחול מדף עם גלגלות עגולות לאורכה (עיגול שטוח עם קו מתאר ובורג קטן באמצע) */
 .game-belt-rail {
-    position: relative;
     height: 2.2rem;
     border-bottom: var(--border-main);
     background-color: var(--color-rack-blue);
@@ -2185,32 +2250,6 @@ html:has(.quiz-note-panel.collapsing) {
             var(--color-ink) 0.65rem 0.8rem,
             transparent 0.8rem);
     background-size: 2.8rem 100%;
-}
-
-/* Worn details on the rail: a strip of old tape (slightly tilted) and a pale scuff mark */
-/* פרטים שחוקים על המסילה: רצועה של סרט הדבקה ישן (מוטה מעט) וסימן שפשוף בהיר */
-.game-belt-rail::before {
-    content: "";
-    position: absolute;
-    top: 0.3rem;
-    inset-inline-start: 12%;
-    width: 3rem;
-    height: 1rem;
-    border: var(--border-small);
-    background-color: var(--color-tape);
-    transform: rotate(-4deg);
-}
-
-.game-belt-rail::after {
-    content: "";
-    position: absolute;
-    top: 1rem;
-    inset-inline-end: 22%;
-    width: 2.2rem;
-    height: 3px;
-    background-color: var(--color-paper);
-    opacity: 0.5;
-    transform: rotate(-8deg);
 }
 
 /* Two short legs from the rail to the floor */
@@ -2665,9 +2704,9 @@ html:has(.quiz-note-panel.collapsing) {
 }
 
 /* The speech bubble: off-white, thick ink outline, hard offset shadow, and a short pointed tail toward Tzachi.
-   The tail is a turned square with an outline on two sides only */
+   The tail is a turned square with an outline on two sides only, cut to the half that is outside the bubble, so it never covers the text */
 /* בועת הדיבור: לבן־שבור, קו מתאר עבה בצבע דיו, צל קשה, וזנב קצר ומחודד לכיוון צחי.
-   הזנב הוא ריבוע מסובב עם קו מתאר רק בשני צדדים */
+   הזנב הוא ריבוע מסובב עם קו מתאר רק בשני צדדים, חתוך לחצי שמחוץ לבועה, כדי שאף פעם לא יכסה את הטקסט */
 .game-host-bubble {
     position: relative;
     flex-grow: 1;
@@ -2692,42 +2731,12 @@ html:has(.quiz-note-panel.collapsing) {
     }
 }
 
-/* Phone: a fixed height that fits the longest line of Tzachi (on a phone of 360 pixels and up), so the bubble does not change its size between lines
-   and the game under it does not jump. A wider phone needs fewer rows, so a lower height */
-/* טלפון: גובה קבוע שמתאים למשפט הכי ארוך של צחי (בטלפון של 360 פיקסלים ומעלה), כדי שהבועה לא תשנה את הגודל שלה בין משפטים
-   והמשחק שמתחתיה לא יקפוץ. בטלפון רחב יותר צריך פחות שורות, ולכן גובה נמוך יותר */
-@media (max-width: 575.98px) {
-    .game-host-bubble {
-        min-height: 11.75rem;
-    }
-}
-
-@media (min-width: 576px) and (max-width: 767.98px) {
-    .game-host-bubble {
-        min-height: 8rem;
-    }
-}
-
 /* Between the stages ("the conveyor stopped") there is nothing to check, so the progress strip (circles and sound button) is hidden, on every screen.
    !important is needed because the Bootstrap d-flex class has it too */
 /* בין השלבים ("המסוע נעצר") אין מה לבדוק, ולכן פס ההתקדמות (העיגולים וכפתור הצליל) מוסתר, בכל מסך.
    הסימון "חשוב" נדרש כי גם למחלקת הפריסה הגמישה של בוטסטרפ יש אותו */
 #game:has(#game-transition:not([hidden])) #game-progress-column {
     display: none !important;
-}
-
-/* Phone: Tzachi stands in the middle of the bubble's height (like in the guided walkthrough), so the tail points at him.
-   Between the stages the bubble is only as high as its short line */
-/* טלפון: צחי עומד באמצע הגובה של הבועה (כמו בסיור המודרך), כך שהזנב מצביע עליו.
-   בין השלבים הבועה רק בגובה של המשפט הקצר שלה */
-@media (max-width: 767.98px) {
-    .game-host {
-        align-items: center;
-    }
-
-    #game:has(#game-transition:not([hidden])) .game-host-bubble {
-        min-height: 0;
-    }
 }
 
 .game-host-bubble::before {
@@ -2741,6 +2750,7 @@ html:has(.quiz-note-panel.collapsing) {
     border-right: var(--border-main);
     background-color: var(--color-paper);
     transform: rotate(45deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 4px) 100%, 0 4px);
 }
 
 /* Tzachi's lines: "\n" in the text starts a new line */
@@ -2827,8 +2837,8 @@ html:has(.quiz-note-panel.collapsing) {
     }
 }
 
-/* ----- Phone: the three check buttons (carton / data / contents) – only the parts of the chosen check are shown ----- */
-/* ----- טלפון: שלושת כפתורי הבדיקה (קרטון / נתונים / תכולה) – מוצגים רק החלקים של הבדיקה שנבחרה ----- */
+/* ----- Phone: the two check buttons (carton / data) – only the parts of the chosen check are shown ----- */
+/* ----- טלפון: שני כפתורי הבדיקה (קרטון / נתונים) – מוצגים רק החלקים של הבדיקה שנבחרה ----- */
 
 /* The check buttons: one bar (Bootstrap button group) of the light game buttons, compact (44 pixels high), so the top of the game fits the phone screen.
    The chosen check is orange, like the other orange buttons of the game */
@@ -2856,17 +2866,15 @@ html:has(.quiz-note-panel.collapsing) {
 }
 
 /* What each check hides (data-tab on the stage, from the JS): the data check shows only the purchase order and the label;
-   the carton check shows the carton with the arrows; the contents check shows the carton with the open button.
+   the carton check shows the carton with the open button and the arrows.
    The zoom button is not needed (the data check shows the whole label), and the piles are only their two buttons */
 /* מה כל בדיקה מסתירה (הסימון על השלב, מהקוד): בדיקת הנתונים מציגה רק את הזמנת הרכש והמדבקה;
-   בדיקת הקרטון מציגה את הקרטון עם החצים; בדיקת התכולה מציגה את הקרטון עם כפתור הפתיחה.
+   בדיקת הקרטון מציגה את הקרטון עם כפתור הפתיחה והחצים.
    אין צורך בכפתור ההגדלה (בדיקת הנתונים מציגה את כל המדבקה), והערמות הן רק שני הכפתורים שלהן */
 @media (max-width: 767.98px) {
     #game-sorting-stage[data-tab="data"] .game-station-column,
-    #game-sorting-stage:not([data-tab="data"]) .game-desk,
-    #game-sorting-stage:not([data-tab="data"]) .game-mobile-label,
-    #game-sorting-stage[data-tab="carton"] .game-carton-actions .btn,
-    #game-sorting-stage[data-tab="contents"] .game-turn-controls,
+    #game-sorting-stage[data-tab="carton"] .game-desk,
+    #game-sorting-stage[data-tab="carton"] .game-mobile-label,
     .game-zoom-button,
     .game-pile-question,
     .game-pile-pallet {
@@ -2906,13 +2914,6 @@ html:has(.quiz-note-panel.collapsing) {
 
     .game-order-table td:not(:nth-child(2)) {
         white-space: nowrap;
-    }
-
-    /* The label in the data check: at the full width, under the purchase order */
-    /* המדבקה בבדיקת הנתונים: ברוחב מלא, מתחת להזמנת הרכש */
-    .game-mobile-label .delivery-note {
-        max-width: none;
-        margin-block: 1rem 1.5rem;
     }
 }
 
@@ -3215,8 +3216,10 @@ html:has(.quiz-note-panel.collapsing) {
     border-radius: var(--radius-small);
 }
 
-/* The tag of the pile the package was sorted to (in the progress strip of the report stage): a little smaller text, always in one row */
-/* התגית של הערמה שאליה החבילה מוינה (בפס ההתקדמות של שלב הדיווח): טקסט קצת קטן יותר, תמיד בשורה אחת */
+/* The tag of the pile the package was sorted to (in the progress strip of the report stage): a little smaller text, always in one row.
+   Green for the OK pile and red for the not-OK pile (data-pile, from the JS) – the same colors as the feedback */
+/* התגית של הערמה שאליה החבילה מוינה (בפס ההתקדמות של שלב הדיווח): טקסט קצת קטן יותר, תמיד בשורה אחת.
+   ירוקה לערמת התקין ואדומה לערמת הלא תקין (הסימון מהקוד) – אותם צבעים של המשוב */
 .wms-sorted-tag {
     display: inline-block;
     padding: 0.1rem 0.5rem;
@@ -3224,9 +3227,344 @@ html:has(.quiz-note-panel.collapsing) {
     white-space: nowrap;
     border: var(--border-small);
     border-radius: var(--radius-small);
-    background-color: var(--color-tape);
     font-family: var(--font-data);
     font-weight: 600;
+}
+
+.wms-sorted-tag[data-pile="ok"] {
+    border-color: var(--color-stamp-green);
+    background-color: var(--color-success-soft);
+}
+
+.wms-sorted-tag[data-pile="problem"] {
+    border-color: var(--color-stamp-red);
+    background-color: var(--color-error-soft);
+}
+
+/* ----- Phone: the game fits one screen -----
+   Every stage is at least one screen high (game-layout, under the menu), so the page is the same length in every stage and does not jump.
+   Tzachi stays under the menu when scrolling, so his feedback is always seen together with the buttons */
+/* ----- טלפון: המשחק נכנס במסך אחד -----
+   כל שלב הוא לפחות בגובה של מסך אחד (מתחת לתפריט), כדי שהדף יהיה באותו אורך בכל שלב ולא יקפוץ.
+   צחי נשאר מתחת לתפריט כשגוללים, כדי שתמיד יראו את המשוב שלו יחד עם הכפתורים */
+@media (max-width: 767.98px) {
+    /* A column (Bootstrap row turned into a column): the progress, Tzachi, and the stage that takes the rest of the screen */
+    /* עמודה (שורה של בוטסטרפ שהפכה לעמודה): ההתקדמות, צחי, והשלב שתופס את שאר המסך */
+    .game-layout,
+    #game-sorting-stage > .row,
+    .game-report > .row {
+        --bs-gutter-y: 0;
+        flex-flow: column nowrap;
+        row-gap: 0.5rem;
+    }
+
+    .game-layout {
+        --game-host-height: 6.6rem;
+        --game-note-font-size: 0.9rem;
+        min-height: calc(100vh - var(--nav-height));
+        min-height: calc(100svh - var(--nav-height));
+        padding-bottom: 0.5rem;
+    }
+
+    .game-stages,
+    #game-sorting-stage,
+    #game-sorting-stage > .row,
+    #game-sorting-stage[data-tab="carton"] .game-station-column,
+    #game-sorting-stage[data-tab="data"] .game-desk-column,
+    .game-report,
+    .game-report > .row,
+    .game-report > .row > :last-child,
+    .game-report .wms-screen,
+    .game-report .wms-main {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    /* Tzachi: small, with a bubble of a fixed height that fits his longest line */
+    /* צחי: קטן, עם בועה בגובה קבוע שמתאים למשפט הכי ארוך שלו */
+    #game-host-column {
+        position: sticky;
+        top: var(--nav-height);
+        z-index: 1010;
+        height: var(--game-host-height);
+        padding-block: 0.35rem;
+        background-color: var(--color-wall);
+    }
+
+    .game-host {
+        align-items: center;
+        height: 100%;
+    }
+
+    .game-host-image {
+        height: 4.5rem;
+    }
+
+    .game-host-bubble {
+        padding: 0 0.6rem;
+        font-size: 0.9rem;
+        line-height: 1.3;
+    }
+
+    .game-host-bubble .quiz-feedback {
+        padding-block: 0;
+    }
+
+    /* The progress (and the sound button, or the pile tag) is above Tzachi */
+    /* ההתקדמות (וכפתור הצליל, או תגית הערמה) מעל צחי */
+    #game-progress-column {
+        order: -1;
+        padding-top: 0.35rem;
+    }
+
+    /* The end screen has no progress, so the empty strip is hidden (!important: the Bootstrap d-flex class has it too) */
+    /* במסך הסיום אין התקדמות, ולכן הפס הריק מוסתר (הסימון החזק נדרש כי גם למחלקה של בוטסטרפ יש אותו) */
+    #game:has(#game-end:not([hidden])) #game-progress-column {
+        display: none !important;
+    }
+
+    /* The buttons above and below the check are a little lower (44 pixels) */
+    /* הכפתורים שמעל ומתחת לבדיקה קצת נמוכים יותר (44 פיקסלים) */
+    #game-progress-column .progress-strip {
+        padding-block: 0;
+    }
+
+    #game-progress-column .game-sound-button,
+    .game-pile .game-pile-button {
+        min-height: 2.75rem;
+    }
+
+    .game-tab-hint {
+        margin-top: 0.6rem;
+        line-height: 1.3;
+    }
+
+    /* The carton check: the scene takes the free height. The carton is smaller on a low screen, and full size on a high one */
+    /* בדיקת הקרטון: הסצנה תופסת את הגובה הפנוי. הקרטון קטן יותר במסך נמוך, ובגודל מלא במסך גבוה */
+    #game-sorting-stage .game-station-frame {
+        position: relative;
+        flex-grow: 1;
+        height: auto;
+    }
+
+    #game-sorting-stage .game-station {
+        min-height: 12.75rem;
+        padding-block: 0.5rem 3.9rem;
+    }
+
+    #game-sorting-stage .game-belt {
+        bottom: 0.1rem;
+    }
+
+    #game-sorting-stage .game-carton-box {
+        zoom: 0.55;
+    }
+
+    /* The buttons of the carton in one row: opening, and the four arrows. On a narrow phone the text of the opening button is in two lines,
+       so all the arrows fit. The name of the side is a tag at the top of the scene */
+    /* הכפתורים של הקרטון בשורה אחת: פתיחה, וארבעת החצים. בטלפון צר הטקסט של כפתור הפתיחה בשתי שורות,
+       כדי שכל החצים ייכנסו. שם הצד הוא תגית בראש הסצנה */
+    #game-sorting-stage .game-controls {
+        flex-wrap: nowrap !important;
+        padding: 0.4rem;
+    }
+
+    #game-sorting-stage .game-controls .btn {
+        min-height: 2.75rem;
+    }
+
+    #game-sorting-stage .game-turn-controls {
+        flex-shrink: 0;
+        gap: 0.35rem;
+    }
+
+    #game-sorting-stage .game-turn-button {
+        min-width: 2.75rem;
+    }
+
+    #game-open-button {
+        --bs-btn-padding-x: 0.6rem;
+        --bs-btn-padding-y: 0;
+        --bs-btn-font-size: 0.9rem;
+        --bs-btn-line-height: 1.2;
+    }
+
+    #game-sorting-stage .game-side-name {
+        position: absolute;
+        top: 0.5rem;
+        inset-inline-start: 0.5rem;
+        z-index: 2;
+        padding: 0.1rem 0.6rem;
+        border: var(--border-small);
+        border-radius: var(--radius-small);
+        background-color: var(--color-paper);
+        font-size: 0.85rem;
+    }
+
+    /* The data check: a low purchase order (no clip, the title and the number in one row) above a low label, so both are seen with the buttons */
+    /* בדיקת הנתונים: הזמנת רכש נמוכה (בלי התפס, הכותרת והמספר בשורה אחת) מעל מדבקה נמוכה, כדי שיראו את שתיהן יחד עם הכפתורים */
+    .game-desk .game-order-sheet {
+        margin-top: 0;
+        padding: 0.3rem 1rem;
+        box-shadow: var(--shadow-small);
+        line-height: 1.3;
+    }
+
+    .game-desk .game-order-sheet::before {
+        display: none;
+    }
+
+    .game-desk .game-order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0;
+        padding-bottom: 0.2rem;
+    }
+
+    .game-desk .game-order-title {
+        font-size: 1.1rem;
+    }
+
+    .game-desk .game-order-number {
+        font-size: 0.85rem;
+    }
+
+    .game-desk .game-order-table th,
+    .game-desk .game-order-table td {
+        padding: 0.15rem 0.25rem;
+        font-size: var(--game-note-font-size);
+    }
+
+    .game-mobile-label {
+        margin-block: 0.5rem 0.6rem;
+        border: var(--border-main);
+        border-radius: var(--radius-small);
+        box-shadow: var(--shadow-small);
+        font-size: var(--game-note-font-size);
+        overflow: hidden;
+    }
+
+    .game-layout .compact-note .label-field {
+        padding-block: 0.12rem;
+    }
+
+    /* A number that is compared or copied (order number, item code, quantity) always stays on one line */
+    /* מספר שמשווים או מעתיקים (מספר הזמנה, מק"ט, כמות) תמיד נשאר בשורה אחת */
+    .game-layout .compact-note .label-field:not(.label-field-wide) dd {
+        white-space: nowrap;
+    }
+
+    /* The report: the label stays under Tzachi when scrolling, so it is seen while typing. The carton button is a separate button under it,
+       and it scrolls with the page: the column of both takes no part in the layout (contents), so only the label floats.
+       The wall-colored shadow hides the form around the label when it passes under it */
+    /* הדיווח: המדבקה נשארת מתחת לצחי כשגוללים, כדי שיראו אותה בזמן ההקלדה. כפתור הקרטון הוא כפתור נפרד מתחתיה,
+       והוא נגלל עם הדף: העמודה של שניהם לא משתתפת בפריסה, ולכן רק המדבקה מרחפת.
+       הצל בצבע הקיר מסתיר את הטופס מסביב למדבקה כשהוא עובר מתחתיה */
+    .report-label {
+        display: contents;
+    }
+
+    #report-package {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--game-host-height));
+        z-index: 1005;
+        margin-inline: calc(var(--bs-gutter-x) * 0.5);
+        border: var(--border-small);
+        border-radius: var(--radius-small);
+        background-color: var(--color-paper);
+        box-shadow: 0 0 0 0.4rem var(--color-wall);
+        overflow: hidden;
+    }
+
+    #report-carton-button {
+        align-self: center;
+        min-height: 2.75rem;
+        margin: 0 !important;
+    }
+
+    /* While typing: Tzachi scrolls with the page, and the label moves up to the menu (the class is-typing, from the JS) */
+    /* בזמן הקלדה: צחי נגלל עם הדף, והמדבקה עולה עד התפריט (הסימון מהקוד) */
+    .game-layout.is-typing #game-host-column {
+        position: static;
+    }
+
+    .game-layout.is-typing #report-package {
+        top: var(--nav-height);
+    }
+
+    .game-report .delivery-note {
+        margin: 0;
+        padding-inline: 0.4rem;
+        zoom: 1;
+        font-size: 0.95rem;
+    }
+
+    /* The form: a field that is not needed takes no place, and the confirm button is at the bottom of the screen.
+       16 pixels text in the fields – with a smaller text an iPhone zooms the page when typing */
+    /* הטופס: שדה שלא צריך לא תופס מקום, וכפתור האישור בתחתית המסך.
+       טקסט של 16 פיקסלים בשדות – עם טקסט קטן יותר האייפון מגדיל את הדף כשמקלידים */
+    .game-report .wms-row.invisible {
+        display: none;
+    }
+
+    .game-report .wms-main {
+        gap: 0.4rem;
+        padding-block: 0.5rem;
+    }
+
+    .game-report .wms-main > .wms-area:last-child {
+        margin-top: auto;
+    }
+
+    .game-report .wms-field {
+        font-size: 1rem;
+    }
+
+    /* The smallest width of a field next to its name (it grows to the end of the row), so the row is never wider than the form */
+    /* הרוחב הקטן ביותר של שדה ליד השם שלו (הוא גדל עד סוף השורה), כדי שהשורה אף פעם לא תהיה רחבה מהטופס */
+    .game-report .wms-exception-details .wms-field {
+        width: 8.5rem;
+    }
+}
+
+/* A very low screen (a phone on its side, or a strong zoom): nothing floats, so the game is not covered */
+/* מסך נמוך מאוד (טלפון שוכב, או הגדלה חזקה): שום דבר לא מרחף, כדי שהמשחק לא יוסתר */
+@media (max-width: 767.98px) and (max-height: 29.98rem) {
+    #game-host-column,
+    #report-package {
+        position: static;
+    }
+}
+
+/* A very narrow phone: Tzachi's lines need one more row, and the order field and the pile tag are smaller, so each fits in its row */
+/* טלפון צר מאוד: המשפטים של צחי צריכים עוד שורה, ושדה מספר ההזמנה ותגית הערמה קטנים יותר, כדי שכל אחד ייכנס בשורה שלו */
+@media (max-width: 359.98px) {
+    .game-layout {
+        --game-host-height: 7.9rem;
+    }
+
+    #report-order {
+        width: 10rem;
+    }
+
+    .wms-sorted-tag {
+        padding-inline: 0.25rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* A higher phone screen: there is room for a bigger carton and a bigger text in the order and the label */
+/* מסך טלפון גבוה יותר: יש מקום לקרטון גדול יותר, ולטקסט גדול יותר בהזמנה ובמדבקה */
+@media (max-width: 767.98px) and (min-height: 46rem) {
+    .game-layout {
+        --game-note-font-size: 1rem;
+    }
+
+    #game-sorting-stage .game-carton-box {
+        zoom: 0.85;
+    }
 }
 
 /* No game motion for users who asked for less motion (the carton just appears and disappears) */

@@ -1,6 +1,6 @@
 // The game (section 4), stage 1 – checking packages on the conveyor and sorting them into two piles: "OK" and "not OK"
 // The packages are NOT written in the HTML – this file shows them from the data in gameData.js.
-// Part 2: showing the current package (a 3D carton arrives on the conveyor), and the three check buttons of the phone. Part 3: turning the carton to all directions
+// Part 2: showing the current package (a 3D carton arrives on the conveyor), and the two check buttons of the phone. Part 3: turning the carton to all directions
 // (dragging or arrow buttons) and enlarging the label. Part 4: opening the carton. Part 5: sounds.
 // Part 6: Tzachi, the game host. Part 7: the growing piles. Part 8: the pile buttons, feedback, the next package and the end of the sorting.
 // Stage 2 (the report) and the end screen are in gameReport.js – they use the results that are saved here.
@@ -8,7 +8,7 @@
 // look exactly like in the rest of the site.
 // המשחק (מקטע 4), שלב 1 – בדיקת חבילות על המסוע ומיון שלהן לשתי ערמות: "תקין" ו"לא תקין"
 // החבילות לא כתובות בקובץ העמוד – הקובץ הזה מציג אותן מהנתונים שבקובץ נתוני המשחק.
-// חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע), ושלושת כפתורי הבדיקה של הטלפון. חלק 3: סיבוב הקרטון לכל הכיוונים
+// חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע), ושני כפתורי הבדיקה של הטלפון. חלק 3: סיבוב הקרטון לכל הכיוונים
 // (גרירה או כפתורי חצים) והגדלת המדבקה. חלק 4: פתיחת הקרטון. חלק 5: צלילים.
 // חלק 6: צחי, המלווה של המשחק. חלק 7: הערמות שגדלות. חלק 8: כפתורי הערמות, משוב, החבילה הבאה וסוף המיון.
 // שלב 2 (הדיווח) ומסך הסיום נמצאים בקובץ הדיווח – הם משתמשים בתוצאות שנשמרות כאן.
@@ -271,10 +271,10 @@ function showPackage() {
 }
 
 
-// Phone only: the three check buttons (carton / data / contents). The chosen check is written on the stage (data-tab),
+// Phone only: the two check buttons (carton / data). The chosen check is written on the stage (data-tab),
 // and the CSS shows only its parts; the chosen button is pressed (aria-pressed) and the line under the buttons changes.
 // Every new package starts with the carton
-// רק בטלפון: שלושת כפתורי הבדיקה (קרטון / נתונים / תכולה). הבדיקה שנבחרה נכתבת על השלב,
+// רק בטלפון: שני כפתורי הבדיקה (קרטון / נתונים). הבדיקה שנבחרה נכתבת על השלב,
 // והעיצוב מציג רק את החלקים שלה; הכפתור שנבחר לחוץ והשורה מתחת לכפתורים מתחלפת.
 // כל חבילה חדשה מתחילה בקרטון
 const gameTabButtons = document.querySelectorAll(".game-tab");
@@ -772,6 +772,18 @@ function packageSorted(pileName) {
     }, CARTON_MOVE_TIME);
 }
 
+// Phone only: every stage starts from the same place – the top of the game (Tzachi and the progress), so the page does not jump
+// to a different place in every stage. gameReport.js calls it too
+// רק בטלפון: כל שלב מתחיל מאותו מקום – ראש המשחק (צחי וההתקדמות), כדי שהדף לא יקפוץ למקום אחר בכל שלב.
+// גם קובץ הדיווח קורא לה
+const phoneScreen = window.matchMedia("(max-width: 767.98px)");
+
+function scrollToGameTop() {
+    if (phoneScreen.matches) {
+        document.querySelector(".game-layout").scrollIntoView({ block: "start" });
+    }
+}
+
 // Between the stages: hide the sorting stage, show the "the conveyor stopped" message, and Tzachi says his line.
 // The focus moves to the message, so screen readers read it
 // בין השלבים: מסתירים את שלב המיון, מציגים את ההודעה "המסוע נעצר", וצחי אומר את המשפט שלו.
@@ -780,7 +792,8 @@ function showTransition() {
     document.getElementById("game-sorting-stage").hidden = true;
     const transitionCard = document.getElementById("game-transition");
     transitionCard.hidden = false;
-    transitionCard.focus();
+    transitionCard.focus({ preventScroll: phoneScreen.matches });
+    scrollToGameTop();
     tzachiSays(null, gameMessages.toReport);
 }
 

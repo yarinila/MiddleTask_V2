@@ -163,12 +163,11 @@ const gameMessages = {
   soundOn:  "🔊",
   soundOff: "🔇",
 
-  // Phone only: the line under the three check buttons (carton / data / contents), for each check
-  // רק בטלפון: השורה מתחת לשלושת כפתורי הבדיקה (קרטון / נתונים / תכולה), לכל בדיקה
+  // Phone only: the line under the two check buttons (carton / data), for each check
+  // רק בטלפון: השורה מתחת לשני כפתורי הבדיקה (קרטון / נתונים), לכל בדיקה
   tabHints: {
-    carton:   "בדקו את הקרטון מכל הצדדים.",
-    data:     "השוו בין המדבקה להזמנת הרכש.",
-    contents: "בדקו מה נמצא בתוך הקרטון."
+    carton: "בדקו את הקרטון מכל הצדדים, וגם מבפנים.",
+    data:   "השוו בין המדבקה להזמנת הרכש."
   },
 
   // Tzachi's line when the sorting ends and the report stage starts

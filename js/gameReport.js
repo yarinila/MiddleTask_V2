@@ -140,6 +140,7 @@ function showReport() {
         .replace("{current}", currentReportIndex + 1)
         .replace("{total}", gameSortedPackages.length);
     showGameProgress(currentReportIndex + 1, gameSortedPackages.length, counterText);
+    reportSortedTag.dataset.pile = pileName;
     reportSortedTag.textContent = reportMessages.sortedTo
         .replace("{pile}", reportMessages.pileNames[pileName]);
     document.getElementById("report-package").innerHTML = buildPackageLabel(gamePackage.label);
@@ -155,6 +156,79 @@ function showReport() {
         showGameGuideStep();
     }
 }
+
+// Phone only (when the label floats, see the CSS): a field must not hide under the floating label.
+// When the field in focus is hidden under it, or when the phone keyboard is open and the learner types,
+// the page scrolls so the field is right under the label
+// רק בטלפון (כשהמדבקה מרחפת, לפי העיצוב): אסור ששדה יסתתר מתחת למדבקה המרחפת.
+// כשהשדה שבפוקוס מוסתר מתחתיה, או כשהמקלדת של הטלפון פתוחה ומקלידים,
+// הדף נגלל כך שהשדה נמצא בדיוק מתחת למדבקה
+const gameLayout = document.querySelector(".game-layout");
+const reportLabel = document.getElementById("report-package");
+const FIELD_NAME_SPACE = 36;
+
+// The keyboard is open when the visible part of the screen is much lower than the page area (and the page is not zoomed)
+// המקלדת פתוחה כשהחלק הגלוי של המסך נמוך בהרבה מאזור הדף (והדף לא מוגדל)
+function isKeyboardOpen() {
+    return window.visualViewport.scale === 1
+        && window.visualViewport.height < document.documentElement.clientHeight * 0.75;
+}
+
+function showFieldUnderLabel() {
+    const labelStyle = getComputedStyle(reportLabel);
+    const field = document.activeElement;
+    if (labelStyle.position !== "sticky" || !field.closest("#report-form")) {
+        return;
+    }
+
+    const isTyping = gameLayout.classList.contains("is-typing") && isKeyboardOpen();
+    const labelBottom = parseFloat(labelStyle.top) + reportLabel.offsetHeight;
+    const distance = field.getBoundingClientRect().top - labelBottom - FIELD_NAME_SPACE;
+    if (isTyping || distance < 0) {
+        window.scrollBy({ top: distance, behavior: "instant" });
+    }
+}
+
+reportForm.addEventListener("focusin", showFieldUnderLabel);
+
+// Phone only: while the learner types, Tzachi stops floating and the label moves up to the menu (is-typing, see the CSS),
+// because Tzachi, the label and the keyboard together leave no room for the field. He comes back with his feedback
+// when a button or a check box is pressed, when Enter is pressed, and when the keyboard closes
+// רק בטלפון: בזמן ההקלדה צחי מפסיק לרחף והמדבקה עולה עד התפריט (לפי העיצוב),
+// כי צחי, המדבקה והמקלדת יחד לא משאירים מקום לשדה. הוא חוזר עם המשוב שלו
+// כשלוחצים על כפתור, על תיבת סימון או על אנטר, וכשהמקלדת נסגרת
+function setTyping(isTyping) {
+    if (gameLayout.classList.contains("is-typing") !== isTyping) {
+        gameLayout.classList.toggle("is-typing", isTyping);
+        showFieldUnderLabel();
+    }
+}
+
+// These run before the other actions of the form (capture), so Tzachi is already back when his feedback is shown
+// אלה פועלים לפני שאר הפעולות של הטופס, כך שצחי כבר חזר כשהמשוב שלו מוצג
+reportForm.addEventListener("click", function (event) {
+    setTyping(event.target.matches(".wms-field"));
+}, true);
+
+reportForm.addEventListener("input", function (event) {
+    if (event.target.matches(".wms-field")) {
+        setTyping(true);
+    }
+}, true);
+
+reportForm.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        setTyping(false);
+    }
+}, true);
+
+window.visualViewport.addEventListener("resize", function () {
+    if (isKeyboardOpen()) {
+        showFieldUnderLabel();
+    } else {
+        setTyping(false);
+    }
+});
 
 // The widths above the stage (Bootstrap grid): in the sorting stage Tzachi is as wide as the station and the progress is above the purchase order;
 // in the report stage Tzachi is as wide as the system screen and the progress is above the label (from 1200 pixels the report columns are 8 and 4)
@@ -201,7 +275,7 @@ document.getElementById("game-to-report").addEventListener("click", function () 
     setReportLayout(true);
     currentReportIndex = 0;
     showReport();
-    document.getElementById("game-host-column").parentElement.scrollIntoView({ block: "start" });
+    gameLayout.scrollIntoView({ block: "start" });
     document.getElementById("report-title").focus({ preventScroll: true });
 });
 
@@ -456,7 +530,8 @@ function showEndScreen() {
     document.getElementById("stat-mistakes").textContent = gameMistakes;
 
     gameEndCard.hidden = false;
-    gameEndCard.focus();
+    gameEndCard.focus({ preventScroll: phoneScreen.matches });
+    scrollToGameTop();
 }
 
 // "Play again": reset the report stage (with the guide again) and the widths of the sorting stage,
@@ -471,5 +546,6 @@ document.getElementById("game-replay").addEventListener("click", function () {
     reportHintButton.hidden = true;
     setReportLayout(false);
     startSorting();
-    document.getElementById("game-open-button").focus();
+    document.getElementById("game-open-button").focus({ preventScroll: phoneScreen.matches });
+    scrollToGameTop();
 });
