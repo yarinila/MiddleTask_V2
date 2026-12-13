@@ -20,11 +20,17 @@
     <!-- Our site styles (after Bootstrap, so our rules win) -->
     <!-- קובץ העיצוב שלנו (אחרי בוטסטרפ, כדי שהכללים שלנו יגברו) -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- The sun display (strong contrast): here and not at the end of the page, so the saved choice works before the page is drawn -->
+    <!-- התצוגה לשמש (ניגודיות חזקה): כאן ולא בסוף העמוד, כדי שהבחירה השמורה תפעל לפני שהדף מצויר -->
+    <script src="js/sunMode.js"></script>
 </head>
 
-<!-- Scrollspy: Bootstrap marks the nav link of the section currently on screen -->
-<!-- מעקב גלילה: בוטסטרפ מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך -->
-<body data-bs-spy="scroll" data-bs-target="#main-nav">
+<!-- Scrollspy: Bootstrap marks the nav link of the section currently on screen.
+     root-margin = the section is checked on one line, 30% from the top of the screen (below the menu), so only one section is marked: the one we are reading -->
+<!-- מעקב גלילה: בוטסטרפ מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך.
+     הבדיקה נעשית על קו אחד, 30% מראש המסך (מתחת לתפריט), ולכן מסומן רק מקטע אחד: זה שקוראים עכשיו -->
+<body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-root-margin="-30% 0px -70%" data-bs-threshold="0,1">
 
     <!-- Skip link for keyboard users (visible only on focus) -->
     <!-- קישור דילוג למשתמשי מקלדת (מופיע רק כשמגיעים אליו עם Tab) -->
@@ -43,6 +49,20 @@
                 <a class="navbar-brand" href="#top">
                     <img src="assets/images/logo.png" alt="מרכז לוגיסטי צומת לוגו – לראש העמוד" height="72">
                 </a>
+
+                <!-- The sun display button (strong contrast): always seen, also when the menu is closed. A sun icon with text on a large screen, and only the icon on a smaller one
+                     (Bootstrap d-none d-lg-inline; aria-label = screen readers always hear the name). order-lg-last = at the end of the menu on a large screen.
+                     aria-pressed = on / off (js/sunMode.js) -->
+                <!-- כפתור התצוגה לשמש (ניגודיות חזקה): נראה תמיד, גם כשהתפריט סגור. אייקון של שמש עם טקסט במסך גדול, ורק האייקון במסך קטן יותר
+                     (מחלקות של בוטסטרפ; קורא מסך תמיד שומע את השם). במסך גדול הוא בסוף התפריט.
+                     הסימון של לחוץ = דולק או כבוי (קובץ התצוגה לשמש) -->
+                <button type="button" class="btn guide-nav-button sun-button order-lg-last ms-auto me-2 ms-lg-3 me-lg-0" id="sun-mode-button" aria-pressed="false" aria-label="תצוגה לשמש">
+                    <svg class="sun-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="4.5"></circle>
+                        <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"></path>
+                    </svg>
+                    <span class="d-none d-lg-inline">תצוגה לשמש</span>
+                </button>
 
                 <!-- Toggle button for the menu on small screens -->
                 <!-- כפתור לפתיחה וסגירה של התפריט במסכים קטנים -->
@@ -74,7 +94,7 @@
              מסך גדול (רשת של בוטסטרפ): הטקסט, התמונה של צחי משמאלו, והכפתור מתחת לטקסט.
              טלפון: העיצוב מסדר אותם ברשת אחת – הפסקה השנייה ליד התמונה, והכפתור מתחת לשתיהן (קובץ העיצוב, חלק 4ב).
              הסדר בקוד = הסדר במסך (טקסט, תמונה, כפתור), כך שקורא המסך מקריא אותם בסדר שבו רואים אותם -->
-        <div class="hero d-flex align-items-center py-3 py-md-5">
+        <div id="top" class="hero d-flex align-items-center py-3 py-md-5">
             <div class="container-fluid px-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
@@ -810,8 +830,8 @@
                         <!-- ===== The end screen: a summary of the shift ===== -->
                         <!-- ===== מסך הסיום: סיכום המשמרת ===== -->
                         <div class="game-message-card" id="game-end" tabindex="-1" hidden>
-                            <h3 class="game-message-title">המשמרת הסתיימה. המחסן ניצל!</h3>
-                            <p>הצלחתם לבדוק, למיין ולדווח על המשלוחים. אבי היה גאה בכם... אם הוא היה זוכר לבדוק את הכמות.</p>
+                            <h3 class="game-message-title">המשמרת הסתיימה. היידה אלופים!</h3>
+                            <p>הצלחתם לבדוק, למיין ולדווח על המשלוחים.</p>
 
                             <!-- The results (Bootstrap grid): 4 stamped cards. The JS fills the numbers -->
                             <!-- התוצאות (רשת של בוטסטרפ): 4 כרטיסים מוחתמים. הקוד ממלא את המספרים -->

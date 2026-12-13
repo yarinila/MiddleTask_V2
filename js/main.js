@@ -183,6 +183,14 @@ function showGuideStep() {
     guideBubbleTitle.textContent = "שלב " + currentStep + ": " + stepData.title;
     guideBubbleText.textContent = stepData.text;
 
+    // A step with an instruction (step 3): it is added after the text, marked (the look is in the CSS)
+    // שלב שיש בו הנחיה (שלב 3): היא מתווספת אחרי הטקסט, מודגשת (המראה נמצא בעיצוב)
+    if (stepData.instruction) {
+        const instruction = document.createElement("strong");
+        instruction.textContent = stepData.instruction;
+        guideBubbleText.append(" ", instruction);
+    }
+
     // Highlight only the area of the current step (the CSS decides how the highlight looks)
     // מדגישים רק את האזור של השלב הנוכחי (העיצוב קובע איך ההדגשה נראית)
     guideAreas.forEach(function (area) {

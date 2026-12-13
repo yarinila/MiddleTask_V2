@@ -504,7 +504,7 @@ function reportAccepted() {
         showReport();
         reportOrderInput.focus();
     } else {
-        tzachiSays("correct", reportMessages.allReportsDone);
+        playSound("correct");
         showEndScreen();
     }
 }
@@ -517,12 +517,20 @@ function reportAccepted() {
 
 const gameEndCard = document.getElementById("game-end");
 
+// Tzachi with his bubble, and the progress next to him: hidden on the end screen (Bootstrap d-none), so only the summary is seen
+// צחי עם הבועה שלו, וההתקדמות שלידו: מוסתרים במסך הסיום (מחלקה של בוטסטרפ), כדי שיראו רק את הסיכום
+function setGameHostHidden(isHidden) {
+    document.getElementById("game-host-column").classList.toggle("d-none", isHidden);
+    document.getElementById("game-progress-column").classList.toggle("d-none", isHidden);
+}
+
 // Hide the report stage (and its pile tag) and show the summary of the shift. The focus moves to the summary, so screen readers read it
 // מסתירים את שלב הדיווח (ואת תגית הערמה שלו) ומציגים את סיכום המשמרת. הפוקוס עובר לסיכום, כדי שקורא המסך יקריא אותו
 function showEndScreen() {
     reportStage.hidden = true;
     reportSortedTag.hidden = true;
     showGameProgress(0, 0, "");
+    setGameHostHidden(true);
 
     document.getElementById("stat-packages").textContent = gamePackages.length;
     document.getElementById("stat-problems").textContent = gameFirstTryProblems;
@@ -545,6 +553,7 @@ document.getElementById("game-replay").addEventListener("click", function () {
     isGuideOn = true;
     reportHintButton.hidden = true;
     setReportLayout(false);
+    setGameHostHidden(false);
     startSorting();
     document.getElementById("game-open-button").focus({ preventScroll: phoneScreen.matches });
     scrollToGameTop();

@@ -1,6 +1,6 @@
-/* This file has 10 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz  9. Section 4 – the game  10. The quiz summary for printing
+/* This file has 11 parts: 1. Fonts  2. Variables  3. Bootstrap variables connected to ours  4. Base styles (+ main button)  4b. Page intro  5. Section 1 – the label  6. Section 3 – the guided walkthrough  7. Section 2 – video and checklist  8. Section 5 – summary quiz  9. Section 4 – the game  10. The quiz summary for printing  11. The sun display
    Bootstrap gives the layout and components; this file only adds what Bootstrap does not provide */
-/* בקובץ הזה 10 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם  9. מקטע 4 – המשחק  10. סיכום הטופס להדפסה
+/* בקובץ הזה 11 חלקים: 1. פונטים  2. משתנים  3. חיבור המשתנים של בוטסטרפ לשלנו  4. עיצוב בסיסי (וכפתור ראשי)  4ב. פתיח העמוד  5. מקטע 1 – המדבקה  6. מקטע 3 – הסיור המודרך  7. מקטע 2 – סרטון וצ'קליסט  8. מקטע 5 – הטופס המסכם  9. מקטע 4 – המשחק  10. סיכום הטופס להדפסה  11. תצוגה לשמש
    בוטסטרפ נותן את הפריסה והרכיבים; הקובץ הזה מוסיף רק מה שבוטסטרפ לא מספק */
 
 
@@ -141,6 +141,10 @@
     /* עובי קווי מתאר */
     --border-main: 3px solid var(--color-ink);
     --border-small: 2px solid var(--color-ink);
+    --line-data: 2px dashed var(--color-text-secondary);   /* the lines between the fields of a label or a delivery note, and between the parts of question 3 */
+                                       /* הקווים בין השדות של מדבקה או תעודה, ובין החלקים של שאלה 3 */
+    --line-floor: 3px dashed var(--color-beam-orange);     /* the floor marking of the game piles */
+                                       /* סימון הרצפה של הערמות במשחק */
 
     /* Rounded corners */
     /* עיגול פינות */
@@ -508,7 +512,7 @@ h3 {
 /* שדה אחד: קו מקווקו מתחתיו */
 .label-field {
     padding: 0.75rem 0.25rem;
-    border-bottom: 2px dashed var(--color-text-secondary);
+    border-bottom: var(--line-data);
 }
 
 /* The last field has no line under it */
@@ -527,7 +531,7 @@ h3 {
 /* קו מקווקו בין שני שדות באותה שורה (שדות 2 ו-4 הם הראשונים בשורה שלהם, כשהם לא רחבים) */
 .label-field:nth-child(2):not(.label-field-wide),
 .label-field:nth-child(4):not(.label-field-wide) {
-    border-inline-end: 2px dashed var(--color-text-secondary);
+    border-inline-end: var(--line-data);
 }
 
 /* Field name: small data font, secondary color */
@@ -1226,7 +1230,7 @@ h3 {
 .wms-guide .wms-title,
 .wms-guide .wms-table thead,
 .wms-guide .wms-area:not(.is-highlighted):not(:has(.is-highlighted)):not(.is-highlighted .wms-area) {
-    opacity: 0.4;
+    opacity: var(--guide-dim, 0.4);
 }
 
 /* In the table steps (2 and 3) the table headers are not dimmed, so it is clear which column is highlighted */
@@ -1301,6 +1305,17 @@ h3 {
 
 .guide-bubble p {
     margin: 0;
+}
+
+/* The instruction of step 3: bold, with a marker line in the tape color (the same marker on every line it takes) */
+/* ההנחיה של שלב 3: מודגשת, עם קו מרקר בצבע סרט הדבקה (אותו מרקר בכל שורה שהיא תופסת) */
+.guide-bubble strong {
+    padding-inline: 0.2em;
+    border-radius: 0.2em;
+    background-color: var(--color-tape);
+    font-weight: 600;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 }
 
 /* The card height on a tablet: fits the longest step (step 3), which needs more lines on a narrower screen */
@@ -1623,7 +1638,7 @@ h3 {
 .quiz-part {
     margin-top: 1.5rem;
     padding-top: 1.25rem;
-    border-top: 2px dashed var(--color-text-secondary);
+    border-top: var(--line-data);
 }
 
 /* The title of a checkbox part inside question 3: regular font, semi bold (not a big heading) */
@@ -1689,6 +1704,8 @@ h3 {
     .quiz-parts-scroll {
         max-height: calc(100vh - var(--nav-height) - 11rem);
         overflow-y: auto;
+        contain: paint;    /* the tilted feedback tags stay inside the scrolling area, and never float over the rest of the card */
+                           /* תגיות המשוב המוטות נשארות בתוך האזור הנגלל, ולא מרחפות מעל שאר הכרטיס */
         padding-inline-end: 1rem;
         border-inline-end: 1px solid var(--color-text-secondary);
     }
@@ -1763,7 +1780,7 @@ h3 {
 .delivery-note-title {
     margin: 0.5rem 0 0;
     padding-bottom: 0.5rem;
-    border-bottom: 2px dashed var(--color-text-secondary);
+    border-bottom: var(--line-data);
     font-family: var(--font-data);
     font-weight: 600;
 }
@@ -2788,7 +2805,7 @@ html:has(.quiz-note-panel.collapsing) {
     border: var(--border-main);
     border-radius: var(--radius-card);
     background-color: var(--color-wall-shade);
-    outline: 3px dashed var(--color-beam-orange);
+    outline: var(--line-floor);
     outline-offset: -0.6rem;
 }
 
@@ -3281,6 +3298,13 @@ html:has(.quiz-note-panel.collapsing) {
         flex-grow: 1;
     }
 
+    /* The end screen: Tzachi is hidden, so the summary has a small space from the menu, and less inner space so it fits one screen */
+    /* מסך הסיום: צחי מוסתר, ולכן לסיכום יש רווח קטן מהתפריט, ופחות ריווח פנימי כדי שייכנס במסך אחד */
+    #game-end {
+        margin-top: 0.5rem;
+        padding-block: 1.25rem;
+    }
+
     /* Tzachi: small, with a bubble of a fixed height that fits his longest line */
     /* צחי: קטן, עם בועה בגובה קבוע שמתאים למשפט הכי ארוך שלו */
     #game-host-column {
@@ -3718,5 +3742,205 @@ html:has(.quiz-note-panel.collapsing) {
     /* המשוב: אפור */
     .print-summary-feedback {
         color: var(--color-text-secondary);
+    }
+}
+
+
+/* =========================================================
+   11. The sun display (js/sunMode.js puts the class sun-mode on the html element)
+   11. תצוגה לשמש
+   ========================================================= */
+
+/* The button in the top menu: at least 44 pixels, and black when the display is on */
+/* הכפתור בתפריט העליון: לפחות 44 פיקסלים, ושחור כשהתצוגה דולקת */
+.sun-button {
+    --bs-btn-padding-x: 0.6rem;
+    --bs-btn-font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+}
+
+.sun-button[aria-pressed="true"] {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: #000000;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #000000;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #000000;
+}
+
+.sun-button-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* Only on the screen: the printed summary always keeps the regular colors */
+/* רק על המסך: הסיכום המודפס תמיד נשאר בצבעים הרגילים */
+@media screen {
+
+    /* Most of the display is here: the same variables of parts 2 and 3, with other values */
+    /* רוב התצוגה נמצאת כאן: אותם משתנים של חלקים 2 ו-3, עם ערכים אחרים */
+    .sun-mode {
+        --sun-warning: #FFD60A;        /* warnings, with black text */
+                                       /* אזהרות, עם טקסט שחור */
+        --sun-circle: #8A3B0C;         /* numbered circles, with a white number */
+                                       /* עיגולים ממוספרים, עם מספר לבן */
+        --sun-locked: #E6E6E6;         /* a locked button */
+                                       /* כפתור נעול */
+        --sun-locked-text: #3A3A3A;    /* the text of a locked button */
+                                       /* הטקסט של כפתור נעול */
+
+        --color-ink: #000000;
+        --color-text-secondary: #000000;
+        --color-wall: #FFFFFF;
+        --color-wall-shade: #FFFFFF;
+        --color-paper: #FFFFFF;
+        --color-rack-blue: #0B4A85;
+        --color-stamp-red: #A1121A;
+        --color-stamp-green: #11612A;
+        --color-success-soft: #FFFFFF;
+        --color-error-soft: #FFFFFF;
+        --color-partial-soft: #FFFFFF;
+        --line-data: 3px solid var(--color-ink);
+        --line-floor: var(--line-data);
+
+        /* Bootstrap: the colors that are written as numbers, bolder text, thicker table lines, and the alerts */
+        /* בוטסטרפ: הצבעים שכתובים כמספרים, טקסט מודגש יותר, קווי טבלה עבים יותר, וההודעות */
+        --bs-body-color-rgb: 0, 0, 0;
+        --bs-emphasis-color-rgb: 0, 0, 0;
+        --bs-link-color-rgb: 0, 0, 0;
+        --bs-link-hover-color-rgb: 0, 0, 0;
+        --bs-tertiary-bg-rgb: 255, 255, 255;
+        --bs-secondary-bg-rgb: 255, 255, 255;
+        --bs-body-font-weight: 600;
+        --bs-border-width: 2px;
+        --bs-warning-bg-subtle: var(--sun-warning);
+        --bs-warning-text-emphasis: var(--color-ink);
+        --bs-warning-border-subtle: var(--color-ink);
+        --bs-success-bg-subtle: var(--color-paper);
+        --bs-success-text-emphasis: var(--color-ink);
+        --bs-success-border-subtle: var(--color-stamp-green);
+        --bs-danger-bg-subtle: var(--color-paper);
+        --bs-danger-text-emphasis: var(--color-ink);
+        --bs-danger-border-subtle: var(--color-stamp-red);
+
+        /* The heading font has only one weight: without this, the browser thickens it by itself and the letters close up */
+        /* לפונט הכותרות יש רק עובי אחד: בלי זה הדפדפן מעבה אותו בעצמו והאותיות נסתמות */
+        font-synthesis-weight: none;
+    }
+
+    /* The top menu: black links and menu button, and a line under it (the menu and the page are both white) */
+    /* התפריט העליון: קישורים וכפתור תפריט בשחור, וקו מתחתיו (התפריט והדף שניהם לבנים) */
+    .sun-mode .navbar {
+        --bs-navbar-color: var(--color-ink);
+        --bs-navbar-hover-color: var(--color-ink);
+        --bs-navbar-active-color: var(--color-ink);
+        --bs-navbar-toggler-border-color: var(--color-ink);
+        box-shadow: 0 2px 0 var(--color-ink);
+    }
+
+    .sun-mode .btn-close {
+        --bs-btn-close-opacity: 1;
+    }
+
+    /* Texts and data that have a light weight of their own */
+    /* טקסטים ונתונים שיש להם משקל דק משלהם */
+    .sun-mode :is(.lead, .form-control, .btn-link) {
+        font-weight: 600;
+    }
+
+    .sun-mode :is(.label-field dt, .label-field dd, .label-explanations strong, .field-number, .wms-label, .wms-field, .wms-table th, .game-order-number) {
+        font-weight: 700;
+    }
+
+    /* Numbered circles: dark orange with a white number (the main buttons keep the regular orange, with black text) */
+    /* עיגולים ממוספרים: כתום כהה עם מספר לבן (הכפתורים הראשיים נשארים בכתום הרגיל, עם טקסט שחור) */
+    .sun-mode .field-number,
+    .sun-mode .label-explanations li::before,
+    .sun-mode .guide-dots-numbered .guide-dot.is-done {
+        --color-beam-orange: var(--sun-circle);
+        --color-tape: var(--sun-circle);
+        color: #FFFFFF;
+        font-weight: 700;
+    }
+
+    /* Lines that are not in the variable: the lines of the low label, and from an explanation to its field */
+    /* קווים שלא נמצאים במשתנה: הקווים של המדבקה הנמוכה, והקו מהסבר אל השדה שלו */
+    .sun-mode .compact-note .label-field {
+        border-bottom-width: 2px;
+    }
+
+    .sun-mode .label-explanations li::after {
+        border-top-style: solid;
+    }
+
+    /* The spotlight of the guide: the other areas are only a little weaker, so no text looks light gray */
+    /* הזרקור של המדריך: שאר האזורים רק קצת חלשים יותר, כדי ששום טקסט לא ייראה אפור בהיר */
+    .sun-mode .wms-guide {
+        --guide-dim: 0.8;
+    }
+
+    /* Feedback: the tag (and the pile tag of the report) is full of the color of its frame, with white text */
+    /* משוב: התגית (וגם תגית הערמה בדיווח) מלאה בצבע של המסגרת שלה, עם טקסט לבן */
+    .sun-mode :is(.quiz-feedback-correct, .wms-sorted-tag[data-pile="ok"]) {
+        --feedback-color: var(--color-stamp-green);
+    }
+
+    .sun-mode .quiz-feedback-partial {
+        --feedback-color: var(--color-rack-blue);
+    }
+
+    .sun-mode :is(.quiz-feedback-wrong, .wms-sorted-tag[data-pile="problem"]) {
+        --feedback-color: var(--color-stamp-red);
+    }
+
+    .sun-mode :is(.quiz-feedback-correct, .quiz-feedback-partial, .quiz-feedback-wrong) .quiz-feedback-label,
+    .sun-mode .wms-sorted-tag[data-pile] {
+        border-color: var(--feedback-color);
+        background-color: var(--feedback-color);
+        color: #FFFFFF;
+    }
+
+    /* "The report was sent" in the guide: full green with white text */
+    /* "הדיווח נשלח בהצלחה" במדריך: ירוק מלא עם טקסט לבן */
+    .sun-mode .wms-confirmation {
+        border-color: var(--color-stamp-green);
+        background-color: var(--color-stamp-green);
+        color: #FFFFFF;
+    }
+
+    /* A missing or invalid answer is a warning: yellow with a black frame, like the alerts */
+    /* תשובה חסרה או לא תקינה היא אזהרה: צהוב עם מסגרת שחורה, כמו ההודעות */
+    .sun-mode :is(.quiz-feedback-missing, .quiz-feedback-invalid) {
+        border: var(--border-main);
+        background-color: var(--sun-warning);
+    }
+
+    /* A locked button: gray with dark text. Locked buttons and answers are not transparent (Bootstrap fades them) */
+    /* כפתור נעול: אפור עם טקסט כהה. כפתורים ותשובות נעולים לא שקופים (בוטסטרפ מחליש אותם) */
+    .sun-mode .btn {
+        --bs-btn-disabled-color: var(--sun-locked-text);
+        --bs-btn-disabled-bg: var(--sun-locked);
+        --bs-btn-disabled-border-color: var(--sun-locked-text);
+        --bs-btn-disabled-opacity: 1;
+    }
+
+    .sun-mode .form-check-input:disabled,
+    .sun-mode .form-check-input:disabled ~ .form-check-label {
+        opacity: 1;
+    }
+
+    /* The game: no paper grain over the scene, because it lowers the contrast */
+    /* המשחק: בלי גרעיניות נייר מעל הסצנה, כי היא מורידה את הניגודיות */
+    .sun-mode .game-station::after {
+        content: none;
     }
 }
