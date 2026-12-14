@@ -8,14 +8,12 @@
     http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
 
   <!-- General information about the course -->
-  <!-- מידע כללי על הקורס -->
   <metadata>
     <schema>ADL SCORM</schema>
     <schemaversion>1.2</schemaversion>
   </metadata>
 
   <!-- The structure of the course: one unit -->
-  <!-- מבנה הקורס: יחידה אחת -->
   <organizations default="org1">
     <organization identifier="org1">
       <title>מרכז לוגיסטי צומת – הדרכה לעובדים חדשים במחסן</title>
@@ -26,7 +24,6 @@
   </organizations>
 
   <!-- Resources: the page that opens, and all the files of the site -->
-  <!-- משאבים: העמוד שנפתח, וכל הקבצים של האתר -->
   <resources>
     <resource identifier="resource1"
               type="webcontent"

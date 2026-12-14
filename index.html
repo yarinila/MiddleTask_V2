@@ -3,12 +3,10 @@
 
 <head>
     <!-- Basic settings: Hebrew letters, and the right size on phones -->
-    <!-- הגדרות בסיס: תמיכה בתווים בעברית והתאמת הגודל למובייל -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- The page name, and information about the page (for search engines and sharing) -->
-    <!-- כותרת העמוד ומידע עליו (למנועי חיפוש ולשיתוף) -->
     <title>מרכז לוגיסטי צומת – הדרכה לעובדים חדשים במחסן</title>
     <meta name="description" content="יחידת למידה קצרה לעובדי מחסן חדשים במרכז הלוגיסטי צומת: איך בודקים משלוח נכנס ומדווחים על אי התאמה.">
     <meta name="author" content="ירין לב ארי ומאי עזר">
@@ -17,47 +15,35 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
     <!-- Bootstrap design file (right-to-left version) -->
-    <!-- קובץ העיצוב של בוטסטרפ (גרסה מימין לשמאל) -->
     <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
 
     <!-- Our design file. It comes after Bootstrap, so our rules win -->
-    <!-- קובץ העיצוב שלנו (אחרי בוטסטרפ, כדי שהכללים שלנו יגברו) -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- The sun display (strong contrast). It loads here at the top, so the saved choice works before the page is seen -->
-    <!-- התצוגה לשמש (ניגודיות חזקה): כאן ולא בסוף העמוד, כדי שהבחירה השמורה תפעל לפני שהדף מצויר -->
     <script src="js/sun-mode.js"></script>
 </head>
 
 <!-- Bootstrap marks in the menu the section the learner is reading now.
      The numbers mean: check one line near the top of the screen, so only one section is marked -->
-<!-- מעקב גלילה: בוטסטרפ מסמן בתפריט את הקישור של המקטע שמוצג כרגע במסך.
-     הבדיקה נעשית על קו אחד, 30% מראש המסך (מתחת לתפריט), ולכן מסומן רק מקטע אחד: זה שקוראים עכשיו -->
 <body data-bs-spy="scroll" data-bs-target="#main-nav" data-bs-root-margin="-30% 0px -70%" data-bs-threshold="0,1">
 
     <!-- A link for keyboard users: jump over the menu, straight to the content (seen only when reached with Tab) -->
-    <!-- קישור דילוג למשתמשי מקלדת (מופיע רק כשמגיעים אליו עם Tab) -->
     <a href="#main-content" class="visually-hidden-focusable">דלג לתוכן הראשי</a>
 
     <!-- Top of the page: the logo, the main menu and the opening part -->
-    <!-- כותרת העמוד עם לוגו ותפריט ניווט ראשי -->
     <header>
         <!-- Main menu: links in one row. On small screens they are inside a menu button -->
-        <!-- סרגל ניווט ראשי: פריטים בשורה אחת, מתקפל לכפתור המבורגר במסכים קטנים -->
         <nav id="main-nav" class="navbar navbar-expand-lg fixed-top bg-body-secondary" aria-label="תפריט ראשי">
             <div class="container-fluid px-lg-5">
 
                 <!-- Logo: a click goes back to the top of the page -->
-                <!-- לוגו - מוביל לראש העמוד (מחלקה של בוטסטרפ שמיישרת את הלוגו בסרגל הניווט) -->
                 <a class="navbar-brand" href="#top">
                     <img src="assets/images/logo.png" alt="מרכז לוגיסטי צומת לוגו – לראש העמוד" height="72">
                 </a>
 
                 <!-- The sun display button. It is always seen, also when the menu is closed. On smaller screens only the icon is shown.
                      Screen readers hear its name, and if it is on or off (js/sun-mode.js) -->
-                <!-- כפתור התצוגה לשמש (ניגודיות חזקה): נראה תמיד, גם כשהתפריט סגור. אייקון של שמש עם טקסט במסך גדול, ורק האייקון במסך קטן יותר
-                     (מחלקות של בוטסטרפ; קורא מסך תמיד שומע את השם). במסך גדול הוא בסוף התפריט.
-                     הסימון של לחוץ = דולק או כבוי (קובץ התצוגה לשמש) -->
                 <button type="button" class="btn guide-nav-button sun-button order-lg-last ms-auto me-2 ms-lg-3 me-lg-0" id="sun-mode-button" aria-pressed="false" aria-label="תצוגה לשמש">
                     <svg class="sun-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <circle cx="12" cy="12" r="4.5"></circle>
@@ -67,14 +53,12 @@
                 </button>
 
                 <!-- The button that opens and closes the menu on small screens -->
-                <!-- כפתור לפתיחה וסגירה של התפריט במסכים קטנים -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links"
                     aria-controls="nav-links" aria-expanded="false" aria-label="פתיחת תפריט הניווט">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <!-- The links to the sections of the page -->
-                <!-- קישורים למקטעי העמוד -->
                 <div class="collapse navbar-collapse" id="nav-links">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="#package-intro">הכרת חבילה</a></li>
@@ -90,43 +74,32 @@
 
         <!-- Page opening: it fills the whole screen. Large screens: text, and Tzachi next to it. Phones: css/style.css (part 4b) arranges it.
              The order here is the order on the screen, so screen readers read it correctly -->
-        <!-- פתיח העמוד: ממלא את המסך, התוכן ממורכז לגובה (פריסה גמישה של בוטסטרפ). פחות ריווח בטלפון (ומטאבלט ומעלה ריווח רגיל).
-             מסך גדול (רשת של בוטסטרפ): הטקסט, התמונה של צחי משמאלו, והכפתור מתחת לטקסט.
-             טלפון: העיצוב מסדר אותם ברשת אחת – הפסקה השנייה ליד התמונה, והכפתור מתחת לשתיהן (קובץ העיצוב, חלק 4ב).
-             הסדר בקוד = הסדר במסך (טקסט, תמונה, כפתור), כך שקורא המסך מקריא אותם בסדר שבו רואים אותם -->
         <div id="top" class="hero d-flex align-items-center py-3 py-md-5">
             <div class="container-fluid px-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
                         <!-- Messages about the connection to the course system (LMS). Hidden at first: js/scorm.js shows the right one -->
-                        <!-- הודעות על מערכת הלמידה, מוסתרות כברירת מחדל. קובץ הסקורם מציג את ההודעה המתאימה -->
                         <div id="lms-offline-notice" class="alert alert-warning d-none" role="status">היחידה פועלת מחוץ למערכת הקורס: אפשר לתרגל, אבל התשובות והציון לא יישמרו.</div>
                         <div id="lms-review-notice" class="alert alert-warning d-none" role="status">מצב צפייה בלבד: אפשר לתרגל, אבל התשובות והציון לא יישמרו.</div>
 
                         <!-- Page title. Inside the LMS, the learner's name replaces the first words.
                              The line break puts the second sentence on its own line -->
-                        <!-- כותרת העמוד. שם הלומד ממערכת הלמידה מחליף את טקסט ברירת המחדל.
-                             ירידת השורה = "יש חבילה בשבילך!" תמיד מתחיל בשורה חדשה, ביחד -->
                         <h1><span id="learner-name">עובד/ת יקר/ה</span>,<br>יש חבילה בשבילך!</h1>
 
                         <!-- Small title that looks like a strip of packing tape -->
-                        <!-- תת-כותרת בפונט הנתונים, על רצועת סלוטייפ -->
                         <p class="decorative-line">ועוד כמה דברים שכדאי לדעת. . .</p>
 
                         <!-- Opening text, a little bigger than the regular text -->
-                        <!-- טקסט הפתיחה, מעט גדול יותר (מחלקה של בוטסטרפ לטקסט פתיחה) -->
                         <p class="lead">כל משלוח מגיע עם סיפור. לפעמים הוא בדיוק מה שהזמנו, ולפעמים... קצת פחות.</p>
                         <p class="lead">כאן תלמדו מה לבדוק, איך לזהות חריגות ואיך לדווח עליהן. בלי ניחושים ובלי הפתעות במחסן.</p>
                     </div>
 
                     <!-- Picture: Tzachi waving next to a pile of cartons -->
-                    <!-- צחי מנופף לשלום ליד ערמת קרטונים -->
                     <div class="col-lg-5 text-center">
                         <img src="assets/images/tzachi/welcome.jpg" alt="צחי, עובד המחסן, מנופף לשלום ליד ערמת קרטונים" class="hero-image" width="577" height="638">
                     </div>
 
                     <!-- Button that goes to the first section -->
-                    <!-- קישור בעיצוב של כפתור (הגלולה הכתומה שלנו) – מוביל למקטע הראשון. במסך גדול הוא מתחת לעמודת הטקסט -->
                     <div class="col-12 col-lg-7">
                         <a href="#package-intro" class="btn btn-lg btn-beam">יאללה נתחיל?</a>
                     </div>
@@ -136,47 +109,33 @@
     </header>
 
     <!-- Main content: the 5 sections of the unit -->
-    <!-- התוכן הראשי -->
     <main id="main-content">
 
         <!-- Section 1: getting to know the shipping label -->
-        <!-- מקטע 1: הכרת חבילה -->
         <section id="package-intro" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="package-intro-title">
             <!-- Full width box, the same in all the sections, so all the titles are in line with the logo -->
-            <!-- מכל רחב של בוטסטרפ (כמו התפריט וכל המקטעים) – כל רוחב המסך, עם שוליים רחבים יותר בצדדים במסך גדול,
-                 כך שכל הכותרות בקו אחד עם הלוגו -->
             <div class="container-fluid px-lg-5">
                 <!-- The title, an opening sentence and a small "spoiler" line.
                      On a phone the section shows only these and a video -->
-                <!-- הכותרת, משפט הפתיחה וסרט הספוילר. במסך גדול רווחים קטנים יותר (מחלקות ריווח של בוטסטרפ), כדי שהמדבקה תיכנס איתם במסך של מחשב נייד.
-                     בטלפון המקטע מציג רק את הכותרת, משפט הפתיחה, הספוילר וסרטון (מחלקות של בוטסטרפ: מוסתר בטלפון, מוצג מטאבלט ומעלה) -->
                 <h2 id="package-intro-title">כל קרטון והסיפור שלו</h2>
                 <p class="mb-lg-1">על כל קרטון עשויה להופיע מדבקת משלוח שמכילה מידע על הסחורה שבתוכו.</p>
                 <p class="text-data mb-lg-1">ספוילר: זה לא סתם אוסף של מספרים.</p>
 
                 <!-- Tells the learner to click the numbers on the label -->
-                <!-- הוראה ללחיצה על המספרים, ממש מעל המדבקה -->
                 <p class="d-none d-md-block mb-lg-1">תלחצו על המספרים במדבקה וגלו מה מסתתר מאחורי כל סימון.</p>
 
                 <!-- Another way to learn: a link that opens a video about the label. Not on a phone, where the video is already shown -->
-                <!-- דרך נוספת: כפתור שנראה כמו קישור (של בוטסטרפ) ופותח את סרטון מדבקת המשלוח בחלונית (חלונית של בוטסטרפ, למטה).
-                     רק מטאבלט ומעלה, כמו ההוראה שמעל (בטלפון המקטע כבר מציג סרטון) -->
                 <p class="d-none d-md-block mb-lg-1">כבד עליכם ללחוץ? <button type="button" class="btn btn-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#label-video-modal">צפו בסרטון</button> במקום.</p>
 
                 <!-- The label and the list of explanations. On very wide screens each explanation is next to its field. On smaller ones the list is under the label -->
-                <!-- תרשים המדבקה: המדבקה ורשימת הסברים אחת. במסך גדול העיצוב מציב כל הסבר ליד השדה שלו; במסך קטן הרשימה מופיעה מתחת למדבקה -->
                 <!-- Not shown on a phone (the video below comes instead) -->
-                <!-- רק מטאבלט ומעלה (בטלפון בא במקומו הסרטון שלמטה) -->
                 <div class="d-none d-md-block">
                     <div class="label-diagram">
 
                         <!-- Example of a shipping label. The numbers are buttons: a click opens or closes the explanation with the same number -->
-                        <!-- מדבקת משלוח לדוגמה (שם השדה והערך שלו). עיגולי המספרים הם כפתורים: לחיצה פותחת או סוגרת את ההסבר המתאים (רכיב הקיפול של בוטסטרפ) -->
                         <!-- role="group" tells screen readers that everything inside belongs together -->
-                        <!-- רול גרופ אומר לקורא המסך שמה שיש בתוך הדיב הוא קבוצה של פריטים ששייכים יחד -->
                         <div class="shipping-label" role="group" aria-label="דוגמה למדבקת משלוח">
                             <!-- Each field (name and value) has its own box. label-field-wide = a field that takes a full row -->
-                            <!-- כל שדה (שם וערך) עטוף בדיב משלו, כדי שאפשר יהיה לסדר את השדות בשורות. שדה רחב = שדה שתופס שורה שלמה -->
                             <dl>
                                 <div class="label-field label-field-wide">
                                     <dt>ספק</dt>
@@ -209,7 +168,6 @@
                                 </div>
 
                                 <!-- The barcode has no title on the screen. Its title is only for screen readers -->
-                                <!-- לברקוד אין כותרת גלויה, ולכן הכותרת מוסתרת מהעין ונשמעת רק לקורא מסך -->
                                 <div class="label-field label-field-wide label-barcode">
                                     <dt class="visually-hidden">ברקוד</dt>
                                     <dd>7290012345678 <button type="button" class="field-number collapsed" data-bs-toggle="collapse" data-bs-target="#explanation-7" aria-controls="explanation-7" aria-expanded="false" aria-label="הסבר על ברקוד">7</button></dd>
@@ -223,8 +181,6 @@
                         </div>
 
                         <!-- The 8 explanations in one list. Each one opens and closes from its number on the label -->
-                        <!-- הסברים 1 עד 8 ברשימה ממוספרת אחת, לפי סדר הקריאה (במסך גדול העיצוב מזיז כל הסבר ליד השדה שלו).
-                             כל קופסה מוסתרת בהתחלה ונפתחת רק מהמספר שלה במדבקה -->
                         <ol class="label-explanations">
                             <li class="collapse" id="explanation-1" value="1"><strong>ספק</strong> זה שם הספק ששלח את הקרטון.</li>
                             <li class="collapse" id="explanation-2" value="2"><strong>מספר הזמנה</strong> המספר עוזר למצוא את ההזמנה שהקרטון משויך אליה.</li>
@@ -241,17 +197,12 @@
 
                 <!-- Phone only: a video about the label, instead of the label with the numbers.
                      preload="none" = a hidden video is not loaded. js/main.js loads its basic information when the player is shown -->
-                <!-- רק בטלפון: סרטון על מדבקת המשלוח, במקום המדבקה האינטראקטיבית. פקדי הדפדפן, בלי הפעלה אוטומטית, ותמונת שער עד שמפעילים.
-                     סרטון מוסתר לא נטען; הקוד טוען את המידע הבסיסי כשהנגן מוצג -->
                 <video class="guide-video d-md-none" controls preload="none" poster="assets/images/cover/shipping-label-cover-mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
                     <source src="assets/videos/shipping-label-mobile.mp4" type="video/mp4">
                     הדפדפן שלך לא תומך בהצגת סרטונים.
                 </video>
 
                 <!-- The window with the label video. It opens from the link above. When it closes, js/main.js stops the video -->
-                <!-- חלונית סרטון מדבקת המשלוח (חלונית גדולה וממורכזת של בוטסטרפ): נפתחת מ"צפו בסרטון" שמעל.
-                     בוטסטרפ סוגר אותה באיקס, ב-Esc או בלחיצה בחוץ, ומחזיר את הפוקוס לכפתור. הסרטון מתחיל להיטען רק כשהחלונית נפתחת,
-                     והקוד עוצר אותו כשהחלונית נסגרת -->
                 <div class="modal fade" id="label-video-modal" tabindex="-1" aria-labelledby="label-video-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered">
                         <div class="modal-content video-modal">
@@ -272,23 +223,17 @@
         </section>
 
         <!-- Section 2: what to check. A video and a list of 3 checks -->
-        <!-- מקטע 2: מה בודקים – סרטון הסבר וצ'קליסט של 3 הבדיקות -->
         <section id="what-to-check" class="py-5 pt-lg-4 border-top border-3" aria-labelledby="what-to-check-title">
             <div class="container-fluid px-lg-5">
                 <h2 id="what-to-check-title">רגע, הכל תקין?</h2>
                 <p>לפני שמדווחים על קבלת הסחורה, צריך לוודא שלא פספסנו משהו בדרך. אז מה בדיוק בודקים?</p>
 
                 <!-- The column of the video and the list. It is narrower on large screens, so the whole video fits the screen -->
-                <!-- עמודה לסרטון ולצ'קליסט, בצד ימין בקו של הכותרת (הטבלה של בוטסטרפ: רוחב מלא במסך קטן, צרה יותר במסך גדול,
-                     כדי שכל הסרטון ייכנס במסך של מחשב נייד) -->
                 <div class="row">
                     <div class="col-lg-7">
 
                         <!-- The explanation video. It starts only when the learner presses play.
                              There are two players: a tall video for phones and a wide video for bigger screens. Only one of them is shown -->
-                        <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון.
-                             שני נגנים, לכל אחד סרטון ותמונת שער משלו (מוצגת עד שמפעילים): גרסת הטלפון רק בטלפון,
-                             והגרסה הרגילה מטאבלט ומעלה. הנגן המוסתר לא מוצג, לא נטען ולא מוקרא לקורא מסך -->
                         <video class="guide-video d-md-none" controls preload="none" poster="assets/images/cover/check-cover-mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
                             <source src="assets/videos/check-mobile.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
@@ -299,8 +244,6 @@
                         </video>
 
                         <!-- The list of 3 checks. It only helps the learner: the marks are not saved and not sent -->
-                        <!-- הצ'קליסט: 3 בדיקות, כל אחת תיבת סימון אמיתית עם התווית שלה (לחיצה על הריבוע או על הטקסט מסמנת; גם במקלדת).
-                             רק כלי עזר ללומד: מתחיל לא מסומן, לא נשמר ולא נשלח למערכת הלמידה -->
                         <h3 class="mt-5">הצ'קליסט שיציל את המשלוח</h3>
                         <ul class="checklist">
                             <li>
@@ -323,21 +266,15 @@
         </section>
 
         <!-- Section 3: how to report. A guide inside an example of a warehouse system. Nothing is really sent -->
-        <!-- מקטע 3: איך מדווחים – סיור מודרך בתוך מערכת מחסן לדוגמה (הדגמה ולא תרגול: הלומד לוחץ על כמה כפתורים, אבל לא מקליד ושום דבר לא נשלח) -->
         <section id="how-to-report" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="how-to-report-title">
             <div class="container-fluid px-lg-5">
 
                 <!-- Top row: the title on the right, and the progress on the left -->
-                <!-- השורה העליונה (פריסה גמישה של בוטסטרפ): הכותרת מימין וההתקדמות משמאל, בשורה אחת גם בטלפון
-                     (רק במסך צר מאוד ההתקדמות יורדת מתחת לכותרת). במסך גדול רווח גדול יותר מתחתיה -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center column-gap-2 column-gap-md-4 row-gap-2 mb-2 mb-lg-4">
                     <h2 id="how-to-report-title" class="mb-0">לא דיווחת? לא קרה!</h2>
 
                     <!-- Progress: 4 numbered circles. js/main.js fills them up to the current step.
                          Instead of the numbers, screen readers hear a sentence like "step 1 of 4" -->
-                    <!-- התקדמות: 4 עיגולים ממוספרים על פס בהיר (הקוד ממלא את העיגולים עד השלב הנוכחי).
-                         עבור קורא מסך העיגולים הם פס התקדמות אחד שאומר "שלב 1 מתוך 4" (הקוד מעדכן אותו);
-                         המספרים שבתוך העיגולים רק לעין -->
                     <div class="progress-strip">
                         <div class="guide-dots-numbered" id="guide-progress" role="progressbar" aria-label="התקדמות בהדגמה" aria-valuenow="1" aria-valuemin="0" aria-valuemax="4" aria-valuetext="שלב 1 מתוך 4">
                             <span class="guide-dot" aria-hidden="true">1</span>
@@ -349,26 +286,20 @@
                 </div>
 
                 <!-- A narrower column in the middle, so the guide is not too wide on large screens -->
-                <!-- עמודה צרה וממורכזת למדריך (הטבלה של בוטסטרפ: רוחב מלא עד מסך רחב, 9 מתוך 12 עמודות באמצע במסך רחב,
-                     8 מתוך 12 במסך רחב מאוד), כדי שלא יהיה רחב מדי -->
                 <div class="row justify-content-center">
                     <div class="col-xl-9 col-xxl-8">
 
                         <!-- The guide from top to bottom: the explanation, the example screen and the step buttons -->
-                        <!-- המדריך, מלמעלה למטה: כרטיס ההסבר, מסך המערכת לדוגמה, כפתורי השלבים וסוף המדריך -->
                         <div class="wms-guide">
 
                             <!-- The explanation: Tzachi's picture, and a speech bubble with the text of the step.
                                  aria-live = screen readers read the bubble every time the step changes -->
-                            <!-- כרטיס ההסבר: צחי מימין (קישוט, ולכן הטקסט החלופי ריק) ובועת דיבור עם כותרת השלב והטקסט שלו משמאל.
-                                 קורא המסך מקריא את הבועה מחדש בכל מעבר שלב -->
                             <div class="guide-card">
                                 <img src="assets/images/tzachi/natural.png" alt="" class="guide-host-image" width="416" height="556">
                                 <div class="guide-bubble" aria-live="polite">
                                     <h3 id="guide-bubble-title">שלב 1: איתור ההזמנה</h3>
                                     <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה: מקלידים את מספר ההזמנה מהמדבקה שעל הקרטון ולוחצים "חיפוש". כאן המספר כבר מופיע לדוגמה, אז רק לחצו על "חיפוש".</p>
                                     <!-- The finish message: shown only after "confirm report" in step 4 -->
-                                    <!-- הודעת הסיום: שורה נוספת בבועה, על רצועת סרט הדבקה, מוצגת רק אחרי "אישור דיווח" בשלב 4 (הקוד מציג אותה) -->
                                     <p id="guide-finish-message" class="guide-finish-message" hidden>את התיאוריה עברתם, עכשיו נראה אתכם בפעולה!</p>
                                 </div>
                             </div>
@@ -376,20 +307,13 @@
                             <!-- The example screen. The learner only presses "search", the exception types and "confirm report".
                                  The fields only show examples, so nobody types in them and the Tab key skips them.
                                  data-step = the step of each part. A part works only in its own step -->
-                            <!-- מסך המערכת לדוגמה (בלי תפריט צד, כדי לחסוך מקום), עם כפתורים ושדות אמיתיים (עם תוויות), אבל שום דבר לא נשלח:
-                                 הלומד רק לוחץ על "חיפוש", על סוגי החריגה ועל "אישור דיווח". השדות לקריאה בלבד (הם מראים דוגמה
-                                 בטקסט המקדים) ולא נמצאים בסדר המעבר במקלדת, כי אין מה לעשות בהם; קורא מסך עדיין מקריא אותם.
-                                 כל פקד פועל רק בשלב שלו (הקוד נועל את השאר). לכל אזור שאפשר להדגיש יש סימון עם מספר השלב שלו -->
                             <div class="wms-screen">
 
                                 <!-- The main part of the example screen -->
-                                <!-- האזור הראשי של המערכת לדוגמה -->
                                 <div class="wms-main">
                                     <p class="wms-title">קבלת סחורה</p>
 
                                     <!-- Step 1: the order number and the search button -->
-                                    <!-- שלב 1: מספר ההזמנה (כבר כתוב, לקריאה בלבד) וכפתור החיפוש.
-                                         השדה והכפתור נשארים יחד בשורה אחת (פריסה גמישה של בוטסטרפ); בטלפון התווית עולה מעליהם -->
                                     <div class="wms-area" data-step="1">
                                         <label for="wms-order-number" class="wms-label">מספר הזמנה</label>
                                         <div class="d-flex align-items-center gap-2">
@@ -399,8 +323,6 @@
                                     </div>
 
                                     <!-- Step 2: the order details. The text comes from js/guide-data.js, and is seen only after the search -->
-                                    <!-- שלב 2: פרטי ההזמנה (מק"ט, סוג המוצר, הכמות שהוזמנה). הקוד כותב אותם מקובץ נתוני המדריך כשהעמוד נטען,
-                                         אבל הם בלתי נראים עד החיפוש – כך שהטבלה שומרת על הגובה שלה ושום דבר לא קופץ -->
                                     <table class="table wms-table">
                                         <thead>
                                             <tr>
@@ -420,9 +342,6 @@
 
                                     <!-- Step 3: choosing an exception type, and under it the fields of that type.
                                          The fields of all the types sit in the same place, so the screen does not jump when another type is chosen -->
-                                    <!-- שלב 3: סוג החריגה (4 כפתורי בחירה בקבוצה עם שם) ומתחתיהם השדות של הסוג שנבחר.
-                                         קבוצות השדות נמצאות באותו תא, אחת על השנייה (עיצוב), כך שהאזור תמיד בגובה של הגבוהה מהן ולא קופץ.
-                                         קבוצה שלא נבחרה בלתי נראית (מחלקה של בוטסטרפ – מוסתרת גם מקורא מסך ומהמקלדת) -->
                                     <div class="wms-area d-flex flex-column align-items-stretch align-self-stretch" data-step="3">
                                         <div class="d-flex flex-wrap align-items-center column-gap-3" role="radiogroup" aria-labelledby="wms-exception-label">
                                             <span class="wms-label" id="wms-exception-label">סוג חריגה:</span>
@@ -445,8 +364,6 @@
                                         </div>
 
                                         <!-- The fields of each type. data-exception = the type they belong to ("no exception" has no fields) -->
-                                        <!-- השדות של כל סוג (הסימון = הערך של כפתור הבחירה שלו; ל"אין חריגה" אין שדות).
-                                             כל תווית נשארת בשורה אחת עם השדה שלה (גם בטלפון); שני השדות של "סוג ודגם" הם שני זוגות (פריסה גמישה של בוטסטרפ) -->
                                         <div class="wms-exception-details">
                                             <div class="wms-row invisible" data-exception="quantity">
                                                 <label for="wms-received-quantity" class="wms-label">הכמות שהתקבלה</label>
@@ -470,7 +387,6 @@
                                     </div>
 
                                     <!-- Step 4: the confirm button, and a message that is shown after pressing it -->
-                                    <!-- שלב 4: כפתור האישור, והודעת האישור (מוסתרת עד שלוחצים על הכפתור) -->
                                     <div class="wms-area" data-step="4">
                                         <button type="button" class="wms-button wms-button-primary" id="wms-confirm">אישור דיווח</button>
                                         <p class="wms-confirmation" id="wms-confirmation" hidden>הדיווח נשלח בהצלחה <span aria-hidden="true">✓</span></p>
@@ -480,9 +396,6 @@
 
                             <!-- The step buttons: previous and next. In steps 1 and 3, "next" is locked until the learner finishes the step.
                                  At the end, the button to the game comes in its place -->
-                            <!-- כפתורי השלבים, בשורה אחת מתחת למסך (פריסה גמישה של בוטסטרפ): הקודם (משני, נעול בשלב 1) והבא (הכפתור הכתום הראשי).
-                                 "הבא" נעול בשלב 1 עד "חיפוש", ובשלב 3 עד שבודקים את כל 4 סוגי החריגה.
-                                 בשלב 4 "הבא" מוסתר, ואחרי "אישור דיווח" הכפתור למשחק בא במקומו – הקוד מציג ומסתיר אותם -->
                             <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
                                 <button type="button" class="btn guide-nav-button" id="guide-prev" disabled>הקודם</button>
                                 <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="guide-next">הבא</button>
@@ -496,11 +409,9 @@
         </section>
 
         <!-- Section 4: the game. The learner checks packages and reports them. js/game.js shows the packages from js/game-data.js -->
-        <!-- מקטע 4: משחק – בודקים את החבילות על המסוע. החבילות מוצגות על ידי קובץ המשחק מתוך הנתונים שבקובץ נתוני המשחק -->
         <section id="game" class="py-5 pt-lg-4 border-top border-3" aria-labelledby="game-title">
             <div class="container-fluid px-lg-5">
                 <!-- The title of the game, and the line under it -->
-                <!-- הכותרת של המשחק: הכותרת והשורה שמתחתיה -->
                 <div class="mb-3">
                     <h2 id="game-title">משלוח חדש</h2>
                     <p class="decorative-line mb-0">בואו נראה מה דפקו הפעם.</p>
@@ -508,17 +419,10 @@
 
                 <!-- The top of the game: Tzachi, and next to him the progress. The current stage of the game comes under them.
                      On a phone every stage is one screen high, and Tzachi stays at the top while scrolling (css/style.css, part 9) -->
-                <!-- מעל השלב הנוכחי של המשחק (רשת של בוטסטרפ): צחי, ולידו ההתקדמות במשחק.
-                     במסך רחב צחי ברוחב של העמדה, וההתקדמות באמצע מעל הזמנת הרכש, כדי שרואים אותה יחד עם המשחק.
-                     בשלב הדיווח הקוד משנה את הרוחב: צחי ברוחב של מסך המערכת, וההתקדמות באמצע מעל המדבקה.
-                     בטאבלט צחי בא ראשון, ואחריו ההתקדמות והשלב, כדי שהבועה שלו תמיד תהיה מעל המשחק.
-                     בטלפון ההתקדמות מעל צחי (הסדר נקבע בעיצוב), כל שלב הוא בגובה של מסך אחד, וצחי נשאר מתחת לתפריט כשגוללים (קובץ העיצוב חלק 9) -->
                 <div class="row g-3 game-layout">
 
                     <!-- Tzachi: his picture and his speech bubble. His face changes with the feedback.
                          Screen readers read the bubble when its text changes -->
-                    <!-- צחי, המלווה של המשחק: התמונה שלו (הקוד מחליף את ההבעה: רגילה / שמחה / מבולבלת) ובועת הדיבור שלו.
-                         המשפטים שלו והמשוב של המשחק מוצגים בתוך הבועה, וקורא המסך מקריא אותם כשהם משתנים -->
                     <div class="col-lg-7" id="game-host-column">
                         <div class="game-host">
                             <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="416" height="556">
@@ -531,11 +435,6 @@
 
                     <!-- The progress of the game: one circle for each package or report, and the sound button.
                          In the report stage there is also a tag with the pile the package was sent to -->
-                    <!-- ההתקדמות במשחק, ליד צחי, על פס בהיר אחד (פריסה גמישה של בוטסטרפ):
-                         עיגולי ההתקדמות הממוספרים (עיגול לכל חבילה / דיווח – הקוד בונה אותם, אותם עיגולים כמו בסיור המודרך),
-                         ובסוף הפס כפתור הצליל (אייקון בלבד). בשלב הדיווח, הערמה שאליה החבילה מוינה מוצגת בשורה מתחת לפס
-                         (בטלפון הקוד מעביר אותה ליד הכפתור "צפייה בקרטון").
-                         עבור קורא מסך העיגולים הם פס התקדמות אחד שאומר "חבילה 2 מתוך 6" (הקוד מעדכן אותו) -->
                     <div class="col-lg-5 d-flex flex-column justify-content-center align-items-center gap-1" id="game-progress-column">
                         <div class="progress-strip d-flex align-items-center gap-2">
                             <div class="guide-dots-numbered" id="game-progress" role="progressbar" aria-label="התקדמות במשחק" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6"></div>
@@ -545,19 +444,13 @@
                     </div>
 
                     <!-- The stages of the game. Only one is shown at a time -->
-                    <!-- השלבים של המשחק: רק אחד מוצג בכל פעם (הקוד מחליף ביניהם).
-                         במסך רחב האזור שומר על אותו גובה בכל שלב (עמודה גמישה של בוטסטרפ, קובץ העיצוב חלק 9), כדי שהמקטע לא ישנה את הגודל שלו -->
                     <div class="col-12 game-stages d-flex flex-column">
 
                         <!-- ===== Stage 1: checking and sorting the packages ===== -->
-                        <!-- ===== שלב 1: בדיקה ומיון של החבילות ===== -->
                         <div id="game-sorting-stage" data-tab="carton">
 
                             <!-- Phone only: two buttons that choose what to check now, the carton or the data.
                                  On bigger screens everything is shown together -->
-                            <!-- רק בטלפון (מחלקה של בוטסטרפ): שני כפתורים שבוחרים מה בודקים עכשיו – הקרטון (סיבוב ופתיחה)
-                                 או הנתונים (הזמנת הרכש ומדבקת המשלוח) – ושורה קצרה מתחתיהם.
-                                 הקוד מסמן על השלב מה נבחר, והעיצוב מציג רק את החלקים של הבדיקה שנבחרה. במסך רחב יותר הכול מוצג יחד -->
                             <div class="d-md-none mb-2">
                                 <div class="btn-group w-100" role="group" aria-label="מה בודקים">
                                     <button type="button" class="btn guide-nav-button game-tab" data-tab="carton" aria-pressed="true">קרטון</button>
@@ -569,12 +462,10 @@
                             <div class="row g-3">
 
                                 <!-- The check station: the carton on the conveyor, and its buttons under it -->
-                                <!-- עמדת הבדיקה: הקרטון על המסוע, ומתחתיו פס כפתורים (פתיחה, הגדלת המדבקה, סיבוב) -->
                                 <div class="col-md-8 col-lg-7 game-station-column">
                                     <div class="game-station-frame">
                                         <div class="game-station" id="game-station">
                                             <!-- Background drawing: a shelf with boxes -->
-                                            <!-- רקע: מדף חלש עם קופסאות (ציור לקישוט) -->
                                             <svg class="game-rack" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
                                                 <rect x="8" y="0" width="10" height="200"></rect>
                                                 <rect x="222" y="0" width="10" height="200"></rect>
@@ -592,11 +483,9 @@
                                             </svg>
 
                                             <!-- Empty place: js/game.js puts the current carton here -->
-                                            <!-- מקום ריק – הקוד מכניס לכאן את הקרטון הנוכחי -->
                                             <div id="game-carton"></div>
 
                                             <!-- Drawing of the conveyor: the belt, the rail with the wheels, and two legs -->
-                                            <!-- המסוע (קישוט): משטח הרצועה, המסילה עם הגלגלות, ושתי רגליים -->
                                             <div class="game-belt" aria-hidden="true">
                                                 <div class="game-belt-surface"></div>
                                                 <div class="game-belt-rail"></div>
@@ -607,9 +496,6 @@
 
                                         <!-- The buttons of the station: open the carton, enlarge the label, and four arrows that turn the carton.
                                              data-turn-x and data-turn-y = how many degrees to turn. The text between the arrows is the side we see now -->
-                                        <!-- פס הכפתורים (פריסה גמישה של בוטסטרפ): פתיחת הקרטון (סכין חיתוך חותך את סרט ההדבקה והדשים נפתחים) והגדלת המדבקה בצד אחד,
-                                             וסיבוב הקרטון בצד השני: ארבעה כפתורי חצים (המאפיינים אומרים בכמה מעלות לסובב)
-                                             ושם הצד שמול הלומדת (קורא המסך מקריא אותו כשהוא משתנה) -->
                                         <div class="game-controls d-flex flex-wrap justify-content-between align-items-center gap-2">
                                             <div class="game-carton-actions d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn guide-nav-button guide-nav-button-primary" id="game-open-button"><span aria-hidden="true">✂</span> פתיחת הקרטון</button>
@@ -628,9 +514,6 @@
 
                                 <!-- The work desk: the purchase order at the top, and the two piles at the bottom.
                                      The title of the desk is only for screen readers -->
-                                <!-- שולחן הבדיקה: הזמנת הרכש למעלה (כדי להשוות למדבקה; בטלפון רק בבדיקת הנתונים), ושתי הערמות למטה
-                                     (עמודה גמישה של בוטסטרפ: ליד העמדה, ההזמנה מתחילה בקו העליון שלה והערמות נגמרות בקו התחתון שלה, עם רווח ביניהן).
-                                     הכותרת של השולחן רק לקורא מסך, כדי שהכותרות יישארו בסדר הנכון -->
                                 <div class="col-md-4 col-lg-5 d-flex flex-column game-desk-column">
                                     <div class="game-desk">
                                         <h3 class="visually-hidden">שולחן הבדיקה</h3>
@@ -638,12 +521,9 @@
                                     </div>
 
                                     <!-- Phone only: the shipping label, to compare it with the purchase order -->
-                                    <!-- רק בטלפון: מדבקת המשלוח של הקרטון מתחת להזמנת הרכש, כדי להשוות ביניהן (הקוד ממלא אותה) -->
                                     <div class="game-mobile-label compact-note d-md-none" id="game-mobile-label"></div>
 
                                     <!-- The two piles: each one has a button, and under it the cartons that were sent there -->
-                                    <!-- שתי הערמות מתחת להזמנת הרכש (רשת של בוטסטרפ), מתחת לשאלה: כפתור שלט מעל משטח; הקרטונים שמוינו נערמים על המשטח.
-                                         המחלקה של הרווח האוטומטי דוחפת אותן לתחתית העמודה -->
                                     <div class="mt-auto">
                                         <h3 class="game-pile-question">לאיזו ערמה הקרטון שייך?</h3>
                                         <div class="row g-3">
@@ -668,7 +548,6 @@
                         </div>
 
                         <!-- ===== Between the stages: a message after the last package ===== -->
-                        <!-- ===== בין השלבים: המסוע נעצר (מוצג אחרי החבילה האחרונה) ===== -->
                         <div class="game-message-card" id="game-transition" tabindex="-1" hidden>
                             <h3 class="game-message-title">המסוע נעצר. הניירת מתחילה.</h3>
                             <p>מיינתם את כל החבילות, אבל המערכת עוד לא שמעה עליהן. הגיע הזמן לדווח!</p>
@@ -676,21 +555,12 @@
                         </div>
 
                         <!-- ===== Stage 2: the report. It looks like the example screen in section 3, but here the learner fills in real fields (js/game-report.js) ===== -->
-                        <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). אותו מסך ואותם שלבים כמו הדוגמה של מקטע 3
-                             (אותן מחלקות), אבל עם שדות אמיתיים. הקובץ של הדיווח בונה ובודק אותו ===== -->
                         <div class="game-report" id="game-report-stage" hidden>
                             <!-- Two columns: the label and the system screen -->
-                            <!-- במסך רחב מסך המערכת באמצע הגובה של המדבקה (יישור של בוטסטרפ).
-                                 העמודה של המדבקה קצת רחבה יותר עד 1200 פיקסלים, כדי שפס ההתקדמות שמעליה ייכנס בשורה אחת -->
                             <div class="row g-3 align-items-lg-center">
 
                                 <!-- The label of the package to report, and a button to look at its carton again.
                                      On a phone the label stays on the screen while scrolling, and the pile tag moves next to the button -->
-                                <!-- מדבקת המשלוח של החבילה לדיווח (הערמה שאליה היא מוינה נמצאת מתחת לפס ההתקדמות למעלה),
-                                     ומתחתיה כפתור שפותח שוב את הקרטון של החבילה, כדי לבדוק מה לא היה בסדר בו (למשל צד קרוע).
-                                     ראשונה בעמוד (נקראת קודם); במסך רחב מסך המערכת בא לפניה (סדר של בוטסטרפ), כך שהמדבקה בצד שמאל.
-                                     בטלפון המדבקה נמוכה ונשארת על המסך כשגוללים, מתחת לצחי; הכפתור נגלל עם הדף,
-                                     והקוד מעביר את תגית הערמה לשורה של הכפתור, כדי שהטופס יתחיל גבוה יותר במסך -->
                                 <div class="col-lg-5 col-xl-4 text-center report-label">
                                     <div id="report-package" class="text-start compact-note"></div>
                                     <div class="d-flex justify-content-center align-items-center gap-2 mt-md-2" id="report-carton-row">
@@ -699,17 +569,14 @@
                                 </div>
 
                                 <!-- The system screen. novalidate = we show our own messages instead of the browser's -->
-                                <!-- מסך המערכת, כמו המסך לדוגמה (בלי תפריט צד). ביטול הבדיקה של הדפדפן = המשוב שלנו במקום של הדפדפן -->
                                 <div class="col-lg-7 col-xl-8 order-lg-first">
                                     <form class="wms-screen" id="report-form" novalidate aria-labelledby="report-title">
                                         <div class="wms-main">
                                             <h3 class="wms-title" id="report-title" tabindex="-1">קבלת סחורה</h3>
 
                                             <!-- Every step is an area (wms-area), so the guide of the first report can mark it -->
-                                            <!-- השלבים הם אזורים כמו בדוגמה של מקטע 3, כדי שההדרכה של הדיווח הראשון תדגיש אותם באותה צורה -->
 
                                             <!-- Step 1: typing the order number and searching -->
-                                            <!-- שלב 1: מספר ההזמנה (מוקלד מהמדבקה) וכפתור החיפוש. השדה והכפתור נשארים יחד בשורה אחת (פריסה גמישה של בוטסטרפ) -->
                                             <div class="wms-area">
                                                 <label for="report-order" class="wms-label">מספר הזמנה</label>
                                                 <div class="d-flex align-items-center gap-2">
@@ -719,7 +586,6 @@
                                             </div>
 
                                             <!-- Step 2: the details of the order that was found ("—" until a search) -->
-                                            <!-- שלב 2: הפרטים של ההזמנה שהחיפוש מצא (לקריאה בלבד – הקוד ממלא אותם; קו עד שמחפשים) -->
                                             <table class="table wms-table">
                                                 <thead>
                                                     <tr>
@@ -739,9 +605,6 @@
 
                                             <!-- Step 3: choosing exception types (a package can have two), and filling in the fields of each type.
                                                  The fields of types that were not chosen are hidden -->
-                                            <!-- שלב 3: סוג החריגה (תיבות סימון – לחבילה יכולות להיות 2 בעיות) ומתחתיהן השדות של כל סוג שסומן.
-                                                 לסוג שלא סומן השדות בלתי נראים (מחלקה של בוטסטרפ – מוסתרים גם מקורא מסך ומהמקלדת),
-                                                 אבל הם שומרים על המקום שלהם, כדי שהמסך לא יקפוץ -->
                                             <div class="wms-area d-flex flex-column align-items-stretch align-self-stretch">
                                                 <div class="d-flex flex-wrap align-items-center column-gap-3" id="report-problems" role="group" aria-labelledby="report-problems-label">
                                                     <span class="wms-label" id="report-problems-label">סוג חריגה:</span>
@@ -764,7 +627,6 @@
                                                 </div>
 
                                                 <!-- The fields of each type. data-exception = the type they belong to ("no exception" has no fields) -->
-                                                <!-- השדות של כל סוג (הסימון = הערך של תיבת הסימון שלו; ל"אין חריגה" אין שדות) -->
                                                 <div class="wms-exception-details">
                                                     <div class="wms-row invisible" data-exception="quantity">
                                                         <label for="report-quantity" class="wms-label">הכמות שהתקבלה</label>
@@ -788,7 +650,6 @@
                                             </div>
 
                                             <!-- Step 4: the confirm button, and a hint button (from the second report on) -->
-                                            <!-- שלב 4: אישור, וכפתור הרמז (מהדיווח השני) -->
                                             <div class="wms-area">
                                                 <button type="submit" class="wms-button wms-button-primary" id="report-submit">אישור דיווח</button>
                                                 <button type="button" class="wms-button" id="report-hint" hidden>צריכים רמז?</button>
@@ -800,13 +661,11 @@
                         </div>
 
                         <!-- ===== The end screen: a summary of the shift ===== -->
-                        <!-- ===== מסך הסיום: סיכום המשמרת ===== -->
                         <div class="game-message-card" id="game-end" tabindex="-1" hidden>
                             <h3 class="game-message-title">המשמרת הסתיימה. היידה אלופים!</h3>
                             <p>הצלחתם לבדוק, למיין ולדווח על המשלוחים.</p>
 
                             <!-- The results: 4 cards. js/game-report.js fills in the numbers -->
-                            <!-- התוצאות (רשת של בוטסטרפ): 4 כרטיסים מוחתמים. הקוד ממלא את המספרים -->
                             <div class="row g-3 justify-content-center my-3">
                                 <div class="col-6 col-md-3">
                                     <div class="game-stat"><span class="game-stat-number" id="stat-packages"></span><span class="game-stat-label">חבילות נבדקו</span></div>
@@ -828,8 +687,6 @@
                 </div>
 
                 <!-- Window with the big label, next to the purchase order, so the learner can compare them -->
-                <!-- מדבקה מוגדלת (חלונית גדולה של בוטסטרפ): נפתחת בלחיצה על המדבקה שעל הקרטון, או מהכפתור "הגדלת מדבקה".
-                     הזמנת הרכש מוצגת לידה (רשת של בוטסטרפ), כדי שהלומדת עדיין תוכל להשוות ביניהן. הקוד ממלא את שתיהן -->
                 <div class="modal fade" id="game-label-modal" tabindex="-1" aria-labelledby="game-label-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered">
                         <div class="modal-content game-label-modal">
@@ -848,8 +705,6 @@
                 </div>
 
                 <!-- Window for looking at the carton again during the report. The check station moves into it while it is open -->
-                <!-- חלונית הקרטון של הדיווח (חלונית גדולה של בוטסטרפ): הקוד מעביר אליה את עמדת הבדיקה כל עוד היא פתוחה
-                     (עם הקרטון של החבילה שמדווחים עליה), ומחזיר אותה כשהיא נסגרת – כך שהקרטון מסתובב בדיוק כמו במיון -->
                 <div class="modal fade" id="game-carton-modal" tabindex="-1" aria-labelledby="game-carton-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
                         <div class="modal-content game-label-modal game-carton-modal">
@@ -866,37 +721,29 @@
         </section>
 
         <!-- Section 5: the summary quiz. js/quiz.js builds the questions from js/quiz-data.js -->
-        <!-- מקטע 5: טופס מסכם – השאלות נבנות על ידי קובץ הבוחן מתוך הנתונים שבקובץ נתוני הבוחן -->
         <section id="summary-quiz" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
             <div class="container-fluid px-lg-5">
                 <h2 id="summary-quiz-title">טופס מסכם</h2>
 
                 <!-- Phone only: the delivery note of question 3. It stays at the top while scrolling.
                      One button opens and closes it, and the other shows it on the full screen. js/quiz-note.js fills it and moves it into question 3 -->
-                <!-- רק בטלפון (מחלקה של בוטסטרפ): תעודת המשלוח המרחפת של שאלה 3 – פס, ומתחתיו התעודה. היא נשארת מתחת לתפריט כשגוללים.
-                     הפס פותח וסוגר את התעודה (רכיב הקיפול של בוטסטרפ), והכפתור השני שבו מציג אותה במסך מלא (חלונית של בוטסטרפ).
-                     הקוד בונה את השאלות, ולכן הקוד של התעודה ממלא אותה ומעביר את הכול מכאן לתוך שאלה 3 -->
                 <div class="quiz-note d-md-none" id="quiz-note">
                     <div class="quiz-note-bar">
                         <button type="button" class="quiz-note-button quiz-note-toggle" data-bs-toggle="collapse" data-bs-target="#quiz-note-panel" aria-expanded="true" aria-controls="quiz-note-panel">
                             <!-- Icon: a document -->
-                            <!-- אייקון: מסמך -->
                             <svg class="quiz-note-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"></path>
                             </svg>
                             <!-- Only one of the two texts is shown: "hide" when the note is open, "show" when it is closed -->
-                            <!-- רק אחד משני הטקסטים מוצג: "הסתרת" כשהתעודה פתוחה, "הצגת" כשהיא סגורה (בקובץ העיצוב, לפי מאפיין הפתיחה) -->
                             <span class="quiz-note-text-open">הסתרת תעודת המשלוח</span>
                             <span class="quiz-note-text-closed">הצגת תעודת המשלוח</span>
                             <!-- Icon: an arrow (turns up when the note is open) -->
-                            <!-- אייקון: חץ (מתהפך למעלה כשהתעודה פתוחה) -->
                             <svg class="quiz-note-icon quiz-note-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M5 9l7 7 7-7"></path>
                             </svg>
                         </button>
                         <button type="button" class="quiz-note-button quiz-note-enlarge" data-bs-toggle="modal" data-bs-target="#quiz-note-modal" aria-label="הגדלת תעודת המשלוח למסך מלא">
                             <!-- Icon: full screen -->
-                            <!-- אייקון: ארבע הפינות של מסך מלא -->
                             <svg class="quiz-note-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
                             </svg>
@@ -906,7 +753,6 @@
                 </div>
 
                 <!-- The full screen window of the delivery note. js/quiz-note.js fills it -->
-                <!-- חלונית המסך המלא של תעודת המשלוח (חלונית של בוטסטרפ): נפתחת מכפתור ההגדלה שבפס. הקוד מכניס לתוכה את התעודה -->
                 <div class="modal fade" id="quiz-note-modal" tabindex="-1" aria-labelledby="quiz-note-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-fullscreen">
                         <div class="modal-content quiz-note-modal">
@@ -920,41 +766,31 @@
                 </div>
 
                 <!-- The form. novalidate = we show our own messages instead of the browser's -->
-                <!-- הטופס. הדפדפן לא מציג את ההודעות האוטומטיות שלו, אנחנו מציגות הודעות משלנו -->
                 <form id="quiz-form" novalidate>
 
                     <!-- Empty place: js/quiz.js puts the questions here -->
-                    <!-- מקום ריק – הקוד ממלא אותו בשאלות -->
                     <div id="quiz-questions"></div>
 
                     <!-- The buttons, side by side -->
-                    <!-- הכפתורים זה לצד זה (פריסה גמישה של בוטסטרפ), ויורדים שורה במסך צר -->
                     <div class="d-flex flex-wrap gap-3">
 
                         <!-- "Check answers" button (its text comes from js/quiz-data.js) -->
-                        <!-- כפתור בדיקת התשובות (הטקסט מגיע מקובץ הנתונים) -->
                         <button type="submit" class="btn btn-lg btn-beam" id="quiz-submit">בדיקת תשובות</button>
 
                         <!-- "Submit" button. It is locked until the answers were checked and none of them is missing or invalid.
                              type="button" = a click does not run the check again -->
-                        <!-- כפתור ההגשה: מסוג כפתור רגיל כדי שלא יפעיל את הבדיקה. נעול עד בדיקה שבה כל השדות מולאו (קובץ ההגשה) -->
                         <button type="button" class="btn btn-lg btn-beam" id="quiz-final-submit" aria-describedby="quiz-final-hint" disabled>הגשה</button>
                     </div>
 
                     <!-- Explains why the submit button is locked -->
-                    <!-- מסביר למה כפתור ההגשה נעול (קורא המסך מקריא אותו יחד עם הכפתור) -->
                     <p class="small mt-2" id="quiz-final-hint">כפתור ההגשה ייפתח אחרי בדיקה שבה כל השדות מולאו.</p>
 
                     <!-- The message after submitting. It is empty until then.
                          tabindex="-1" = the code can move the focus here -->
-                    <!-- ההודעה אחרי ההגשה – ריקה עד ההגשה, ואז מקבלת צבע של הודעת בוטסטרפ.
-                         אפשר להעביר אליה את הפוקוס מהקוד (היא לא נוספת לסדר המעבר במקלדת) -->
                     <div id="quiz-final-message" role="status" tabindex="-1"></div>
                 </form>
 
                 <!-- "Download summary": shown only after submitting. It opens the print window, where the learner can save a PDF -->
-                <!-- הורדת סיכום: מוסתר עד ההגשה. מחוץ לטופס, כדי שנעילת הטופס לא תנעל אותו.
-                     הכפתור פותח את חלון ההדפסה, ושם הלומד שומר את הסיכום כקובץ -->
                 <div class="mt-3" id="quiz-summary-actions" hidden>
                     <button type="button" class="btn btn-lg btn-beam" id="quiz-summary-download" aria-describedby="quiz-summary-hint">הורדת סיכום (PDF)</button>
                     <p class="small mt-2" id="quiz-summary-hint">ייפתח חלון ההדפסה. בחרו בו "שמירה כ-PDF".</p>
@@ -966,52 +802,40 @@
 
     <!-- The summary for printing. It is never seen on the screen: js/quiz-summary.js fills it before printing.
          It is outside main, because everything else is hidden while printing -->
-    <!-- הסיכום להדפסה: ריק ולא מוצג אף פעם במסך. הקוד ממלא אותו לפני ההדפסה.
-         מחוץ לתוכן הראשי, כי בהדפסת הסיכום כל השאר בעמוד מוסתר (קובץ העיצוב, חלק 10) -->
     <div class="print-summary" id="quiz-print-summary"></div>
 
     <!-- Bootstrap code: makes the menu, the windows and the opening parts work -->
-    <!-- הקוד של בוטסטרפ (נדרש לתפריט המתקפל, למעקב הגלילה, לפתיחת ההסברים של המדבקה ולחלוניות) -->
     <script src="js/bootstrap.bundle.min.js"></script>
 
     <!-- The connection to the course system (LMS): first a ready-made library, then our code -->
-    <!-- חיבור למערכת הלמידה: קודם ספריית העזר, ואחריה הקוד שלנו שמשתמש בה -->
     <script src="js/SCORM_API_wrapper.js"></script>
     <script src="js/scorm.js"></script>
 
     <!-- First the texts of the guide, then the code of the menu, the label, the guide and the videos -->
-    <!-- קובץ הקוד שלנו: קודם הטקסטים של המדריך במקטע 3, ואחריהם הקוד (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
     <script src="js/guide-data.js"></script>
     <script src="js/main.js"></script>
 
     <!-- The quiz: first the questions, then the code that builds and checks them -->
-    <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
     <script src="js/quiz-data.js"></script>
     <script src="js/quiz.js"></script>
 
     <!-- The delivery note of question 3 on a phone (must come after quiz.js) -->
-    <!-- תעודת המשלוח המרחפת של שאלה 3 בטלפון (אחרי קובץ הבוחן, כי הוא משתמש בפונקציה שבונה ממנו מסמך) -->
     <script src="js/quiz-note.js"></script>
 
     <!-- Submitting the quiz to the LMS (must come after quiz.js) -->
-    <!-- כפתור ההגשה ושליחת התשובות למערכת הלמידה (אחרי קובץ הבוחן, כי הוא קורא את תוצאת הבדיקה שלו) -->
     <script src="js/quiz-submit.js"></script>
 
     <!-- Saving the answers, so they stay after a refresh (must come after quiz-submit.js) -->
-    <!-- שמירת התשובות אחרי רענון (אחרי קובץ ההגשה, כי הוא משתמש ברשימת השאלות שלו) -->
     <script src="js/quiz-storage.js"></script>
 
     <!-- The summary for download. It comes last, because it uses all the quiz files -->
-    <!-- הסיכום להורדה (דרך חלון ההדפסה). אחרון מקבצי הבוחן, כי הוא משתמש בכולם -->
     <script src="js/quiz-summary.js"></script>
 
     <!-- The game: first the packages, then the code (must come after quiz.js) -->
-    <!-- המשחק: קודם הנתונים (החבילות), ואחר כך הקוד. הוא בא אחרי קובץ הבוחן כי הוא משתמש בפונקציה שבונה ממנו מסמך -->
     <script src="js/game-data.js"></script>
     <script src="js/game.js"></script>
 
     <!-- The report stage and the end screen of the game (must come after game.js) -->
-    <!-- שלב הדיווח ומסך הסיום של המשחק (משתמש בתוצאות של שלב המיון מקובץ המשחק) -->
     <script src="js/game-report.js"></script>
 </body>
 

@@ -16,19 +16,11 @@
    partial = partly right
    partialExtra = all the right answers, and also a wrong one (it still counts as partly right)
    wrong   = wrong
-
-   תוכן הבוחן: השאלות, התשובות וטקסטי המשוב.
-   קוד הבוחן בונה את הטופס מהקובץ הזה.
-   כדי לשנות שאלה, תשובה או טקסט, משנים רק כאן.
-
-   סוגי השאלות, לפי הסדר: רב-ברירה, חד-ברירה, הקלדת מספר, הקלדת טקסט.
-   סוגי המשוב, לפי הסדר: לא נענתה, לא תקינה, נכונה, חלקית, חלקית עם תשובה מיותרת, שגויה
    ========================================================================== */
 
 const quizQuestions = [
 
   /* ----- Question 1: what to write in a report ----- */
-  /* ----- שאלה 1: אילו פרטים לכלול בדיווח ----- */
   {
     id: "q1",
     type: "checkbox",
@@ -36,7 +28,6 @@ const quizQuestions = [
     instructions: "אילו פרטים צריכים להיכלל בדיווח? סמנו את כל הפרטים הנדרשים.",
 
     // correct: true = a right answer, which must be chosen
-    // correct: true = פרט שחייב להיות מסומן
     options: [
       { value: "po",       text: "מספר הזמנה",     correct: true },
       { value: "name",     text: "שם הפריט",       correct: true },
@@ -61,7 +52,6 @@ const quizQuestions = [
   },
 
   /* ----- Question 2: a common case ----- */
-  /* ----- שאלה 2: מקרה שכיח (דוגמה שנלמדה) ----- */
   {
     id: "q2",
     type: "radio",
@@ -71,7 +61,6 @@ const quizQuestions = [
     question: "מה מצאתם בבדיקה? בחרו תשובה אחת.",
 
     // Each answer has its own message
-    // לכל תשובה יש הודעה משלה
     options: [
       { value: "missing", text: "חסרות 2 חבילות נייר A4.",
         correct: true,
@@ -90,7 +79,6 @@ const quizQuestions = [
   },
 
   /* ----- Question 3: a less common case, with a delivery note ----- */
-  /* ----- שאלה 3: מקרה פחות שכיח (תעודת משלוח) ----- */
   {
     id: "q3",
     type: "group",
@@ -99,9 +87,6 @@ const quizQuestions = [
 
     // The fields of the delivery note.
     // wide = takes a full row, english = screen readers read it in English, barcode = the field with the barcode
-    // תעודת המשלוח: מסמך מלא עם אותם שדות ואותו מבנה כמו המדבקה במקטע 1 (ערכים אחרים).
-    // שדה רחב = תופס שורה שלמה | טקסט באנגלית = קורא המסך מקריא אותו באנגלית |
-    // ברקוד = שדה הברקוד (הפסים מצוירים, הכותרת רק לקורא מסך)
     deliveryNote: {
       title: "תעודת משלוח",
       rows: [
@@ -118,7 +103,7 @@ const quizQuestions = [
 
     parts: [
 
-      // Number field / שדה מספר
+      // Number field
       {
         id: "q3-count",
         type: "number",
@@ -132,9 +117,8 @@ const quizQuestions = [
         }
       },
 
-      // Text field / שדה טקסט
+      // Text field
       // Checking ignores spaces, dashes and upper/lower case
-      // הבדיקה מתעלמת מרווחים, מקפים ואותיות גדולות/קטנות
       {
         id: "q3-sku",
         type: "text",
@@ -148,7 +132,6 @@ const quizQuestions = [
       },
 
       // The exception types. Two of them are right
-      // תיבות סימון: סוגי החריגות (2 נכונות: פער בכמות ופריט שגוי)
       {
         id: "q3-types",
         type: "checkbox",
@@ -170,7 +153,6 @@ const quizQuestions = [
       },
 
       // The description of the exception. Each answer has its own message
-      // בחירה אחת: תיאור החריגה. לכל תשובה יש הודעה משלה
       {
         id: "q3-description",
         type: "radio",
@@ -198,12 +180,10 @@ const quizQuestions = [
 ];
 
 /* ----- Texts for the whole quiz ----- */
-/* ----- הודעות כלליות ----- */
 const quizMessages = {
   submitButton: "בדיקת תשובות",
 
   // The tag at the start of each feedback. It has a symbol and a word, so the result is clear without the color too
-  // התגית שמופיעה בתחילת כל משוב (סמל ומילה, כדי שהתוצאה לא תוצג רק בצבע)
   statusLabels: {
     correct: "✓ נכון",
     partial: "◐ חלקית",

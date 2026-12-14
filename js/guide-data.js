@@ -2,14 +2,9 @@
    Guide content: the texts of the guide in section 3 ("how to report").
    main.js (part 3) shows them in Tzachi's speech bubble.
    To change a text, change it only here.
-
-   תוכן המדריך: הטקסטים של המדריך במקטע 3 ("איך מדווחים").
-   קוד המדריך מציג אותם בבועה של צחי.
-   כדי לשנות טקסט, משנים רק כאן.
    ========================================================================== */
 
 /* ----- The 4 steps. instruction = what to do now. It is shown after the text, marked ----- */
-/* ----- 4 השלבים: כותרת וטקסט לבועת ההסבר. השדה השלישי (רק איפה שצריך) = מה לעשות עכשיו, ומוצג מודגש אחרי הטקסט ----- */
 const guideSteps = [
     {
         title: "איתור ההזמנה",
@@ -31,7 +26,6 @@ const guideSteps = [
 ];
 
 /* ----- Step 3: what the bubble says about each exception type ----- */
-/* ----- שלב 3: הטקסט בבועה לכל סוג חריגה (המפתח = הערך של כפתור הבחירה שלו בקובץ העמוד, אותם שמות כמו במשחק) ----- */
 const guideExceptionTexts = {
     none: "אין חריגה: הכל תואם להזמנה? בוחרים \"אין חריגה\", ולא צריך למלא שום דבר נוסף.",
     quantity: "כמות: הגיעו יותר או פחות יחידות ממה שהוזמן? בוחרים \"כמות\" ומזינים את הכמות שהתקבלה בפועל, לא את מה שכתוב בהזמנה.",
@@ -40,7 +34,6 @@ const guideExceptionTexts = {
 };
 
 /* ----- Step 2: the order that the search finds ----- */
-/* ----- שלב 2: ההזמנה שהחיפוש מוצא (מוצגת בטבלה) ----- */
 const guideOrder = {
     sku: "PEN-BL-025",
     product: "עטים כדוריים כחולים 0.7 מ\"מ",
