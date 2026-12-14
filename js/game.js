@@ -39,9 +39,9 @@ function buildPackageLabel(label) {
     });
 }
 
-// The purchase order: what we ordered (always shown on the inspection desk, to compare).
+// The purchase order: what we ordered (on the inspection desk, to compare with the label; on a phone it is shown in the data check).
 // It looks like an office form on a clipboard – a header with the order number and a Bootstrap table – so it is not confused with the shipping label
-// הזמנת הרכש: מה הזמנו (תמיד מוצגת על שולחן הבדיקה, כדי להשוות).
+// הזמנת הרכש: מה הזמנו (על שולחן הבדיקה, כדי להשוות למדבקה; בטלפון היא מוצגת בבדיקת הנתונים).
 // היא נראית כמו טופס משרדי על לוח כתיבה – כותרת עם מספר ההזמנה וטבלה של בוטסטרפ – כדי שלא יתבלבלו בינה לבין מדבקת המשלוח
 function buildPurchaseOrder(order) {
     return `

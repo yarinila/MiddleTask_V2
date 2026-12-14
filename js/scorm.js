@@ -1,8 +1,8 @@
 // Connection to the LMS (SCORM 1.2): connecting, the learner name, working outside the LMS,
-// and the helper functions that the submit (quiz-submit.js) uses to write data and close the connection.
+// and the helper functions that the submit (quiz-submit.js) and the saved answers (quiz-storage.js) use to read and write data and close the connection.
 // Uses the helper library in SCORM_API_wrapper.js (pipwerks), which must be loaded before this file.
 // חיבור למערכת הלמידה: פתיחת קשר, שם הלומד, עבודה מחוץ למערכת,
-// ופונקציות העזר שההגשה משתמשת בהן כדי לכתוב נתונים ולסגור את החיבור.
+// ופונקציות העזר שההגשה ושמירת התשובות משתמשות בהן כדי לקרוא ולכתוב נתונים ולסגור את החיבור.
 // משתמש בספריית העזר שבקובץ העזר של סקורם, שחייבת להיטען לפני הקובץ הזה.
 
 
@@ -176,9 +176,9 @@ function showConnectionNotice() {
 
 
 // =========================================================
-// 6. Reading and writing data – used by the submit (quiz-submit.js).
+// 6. Reading and writing data – used by the submit (quiz-submit.js) and by the saved answers (quiz-storage.js).
 //    Every function checks the connection first, so nothing breaks outside the LMS.
-// 6. קריאה וכתיבה של נתונים – משמש את ההגשה (קובץ ההגשה).
+// 6. קריאה וכתיבה של נתונים – משמש את ההגשה ואת שמירת התשובות.
 //    כל פונקציה בודקת קודם את החיבור, כדי ששום דבר לא יישבר מחוץ למערכת.
 // =========================================================
 

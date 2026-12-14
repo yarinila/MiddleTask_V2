@@ -266,12 +266,28 @@ function showFeedback(id, status, message) {
     feedbackBox.innerHTML = `<span class="quiz-feedback-label">${quizMessages.statusLabels[status]}</span> ${message}`;
 }
 
+// Does the answer have a problem that must be fixed: missing or invalid (not a wrong answer)
+// האם יש בתשובה בעיה שצריך לתקן: חסרה או לא תקינה (לא תשובה שגויה)
+function isMissingOrInvalid(status) {
+    return status === "missing" || status === "invalid";
+}
+
 // Remember the first field with a problem (missing or invalid), so we can move the focus to it
 // זוכרים את השדה הראשון שיש בו בעיה (חסרה או לא תקינה), כדי להעביר אליו את הפוקוס
 function rememberProblem(status, field) {
-    if ((status === "missing" || status === "invalid") && firstProblemField === null) {
+    if (isMissingOrInvalid(status) && firstProblemField === null) {
         firstProblemField = field;
     }
+}
+
+// The end of checking a typed field (number or text): mark a missing or invalid answer for screen readers (aria-invalid),
+// show the feedback, and remember the field if it has a problem
+// הסוף של בדיקת שדה הקלדה (מספר או טקסט): מסמנים לקורא המסך תשובה חסרה או לא תקינה,
+// מציגים את המשוב, וזוכרים את השדה אם יש בו בעיה
+function showTypedFieldResult(part, input, status) {
+    input.setAttribute("aria-invalid", isMissingOrInvalid(status));
+    showFeedback(part.id, status, part.feedback[status]);
+    rememberProblem(status, input);
 }
 
 
@@ -380,12 +396,7 @@ function checkNumberField(part) {
         status = "wrong";
     }
 
-    // Mark the field as having a problem for screen readers (aria-invalid)
-    // מסמנים לקורא המסך שיש בשדה בעיה
-    input.setAttribute("aria-invalid", status === "missing" || status === "invalid");
-
-    showFeedback(part.id, status, part.feedback[status]);
-    rememberProblem(status, input);
+    showTypedFieldResult(part, input, status);
 }
 
 // Text field (question 3): empty = missing. The check ignores spaces, dashes and upper/lower case
@@ -407,10 +418,7 @@ function checkTextField(part) {
         status = "wrong";
     }
 
-    input.setAttribute("aria-invalid", status === "missing");
-
-    showFeedback(part.id, status, part.feedback[status]);
-    rememberProblem(status, input);
+    showTypedFieldResult(part, input, status);
 }
 
 

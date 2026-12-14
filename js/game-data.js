@@ -126,8 +126,8 @@ const gameMessages = {
   // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "חבילה {current} מתוך {total}",
 
-  // The 6 sides of the carton (name = the value used in "damagedSide"; title = shown above the carton when this side faces the learner)
-  // 6 הצדדים של הקרטון (השם = הערך של צד הנזק בחבילות; הכותרת = מוצגת מעל הקרטון כשהצד הזה מול הלומדת)
+  // The 6 sides of the carton (name = the value used in "damagedSide"; title = the name of the side, shown when it faces the learner: between the turning arrows, and on a phone above the carton)
+  // 6 הצדדים של הקרטון (השם = הערך של צד הנזק בחבילות; הכותרת = שם הצד, שמוצג כשהוא מול הלומדת: בין חצי הסיבוב, ובטלפון מעל הקרטון)
   cartonSides: [
     { name: "front",     title: "חזית" },
     { name: "side",      title: "צד ימין" },
@@ -137,8 +137,8 @@ const gameMessages = {
     { name: "bottom",    title: "תחתית" }
   ],
 
-  // The text for a damaged side (heard by screen readers)
-  // הטקסט לצד פגום (נשמע בקורא מסך)
+  // The text for a damaged side: shown after the name of the side, and it is also what screen readers say for the drawing of the tear
+  // הטקסט לצד פגום: מוצג אחרי שם הצד, וזה גם מה שקורא המסך אומר על הציור של הקרע
   damageText: "קרע בקרטון",
 
   // Feedback texts that are the same for all packages

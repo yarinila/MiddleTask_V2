@@ -122,18 +122,14 @@ function isFieldShown(field) {
     return field.closest(".invisible") === null;
 }
 
-// The order numbers that were already reported (their count is shown on the end screen)
-// מספרי ההזמנה שכבר דווחו (הכמות שלהם מוצגת במסך הסיום)
-const reportedOrders = [];
-
 
 // =========================================================
 // 2. Showing the current report
 // 2. הצגת הדיווח הנוכחי
 // =========================================================
 
-// The place of the current report in the sorted packages list
-// המקום של הדיווח הנוכחי ברשימת החבילות שמוינו
+// The place of the current report in the sorted packages list. It is also the number of reports that were accepted (shown on the end screen)
+// המקום של הדיווח הנוכחי ברשימת החבילות שמוינו. זה גם מספר הדיווחים שנקלטו (מוצג במסך הסיום)
 let currentReportIndex = 0;
 
 // Show the package to report: the progress circles, its pile, its shipping label, an empty form, and the guide (only in the first report)
@@ -498,13 +494,11 @@ reportForm.addEventListener("submit", function (event) {
     focusTarget.focus();
 });
 
-// The report was accepted: mark the order as reported, stop the guide (it was only for the first report),
+// The report was accepted: stop the guide (it was only for the first report),
 // and move to the next report – or to the end screen after the last one
-// הדיווח נקלט: מסמנים את ההזמנה כמדווחת, עוצרים את ההדרכה (היא הייתה רק לדיווח הראשון),
+// הדיווח נקלט: עוצרים את ההדרכה (היא הייתה רק לדיווח הראשון),
 // ועוברים לדיווח הבא – או למסך הסיום אחרי האחרון
 function reportAccepted() {
-    reportedOrders.push(gameSortedPackages[currentReportIndex].label.orderNumber);
-
     if (isGuideOn) {
         isGuideOn = false;
         hideGameGuideStep();
@@ -549,7 +543,7 @@ function showEndScreen() {
 
     document.getElementById("stat-packages").textContent = gamePackages.length;
     document.getElementById("stat-problems").textContent = gameFirstTryProblems;
-    document.getElementById("stat-reports").textContent = reportedOrders.length;
+    document.getElementById("stat-reports").textContent = currentReportIndex;
     document.getElementById("stat-mistakes").textContent = gameMistakes;
 
     gameEndCard.hidden = false;
@@ -563,8 +557,6 @@ function showEndScreen() {
 // ומתחילים את שלב המיון מההתחלה (קובץ המשחק). הפוקוס עובר לכפתור הפתיחה של הקרטון הראשון
 document.getElementById("game-replay").addEventListener("click", function () {
     gameEndCard.hidden = true;
-    reportedOrders.length = 0;
-    currentReportIndex = 0;
     isGuideOn = true;
     reportHintButton.hidden = true;
     setReportLayout(false);

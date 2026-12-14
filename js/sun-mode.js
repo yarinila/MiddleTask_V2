@@ -14,7 +14,7 @@ const sunModeKey = "tzomet-sun-mode";
 function readSunMode() {
     try {
         return localStorage.getItem(sunModeKey) === "on";
-    } catch (error) {
+    } catch {
         return false;
     }
 }
@@ -24,7 +24,7 @@ function readSunMode() {
 function saveSunMode(isOn) {
     try {
         localStorage.setItem(sunModeKey, isOn ? "on" : "off");
-    } catch (error) {
+    } catch {
         // Nothing to do: the display changes anyway
         // אין מה לעשות: התצוגה משתנה בכל מקרה
     }

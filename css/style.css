@@ -149,6 +149,8 @@
 
     /* Font weights */
     /* עובי הטקסט */
+    --font-weight-regular: 400;        /* headings (their font has one weight), and small names and digits */
+                                       /* כותרות (לפונט שלהן יש עובי אחד), ושמות וספרות קטנים */
     --font-weight-strong: 600;         /* names, values and buttons */
                                        /* שמות, ערכים וכפתורים */
     --font-weight-bold: 700;           /* the number of the current step, results and what is marked now */
@@ -208,6 +210,10 @@
     /* Height of Tzachi's speech bubble on a wide screen, in the guide and in the game (fits 2 rows of feedback) */
     /* גובה בועת הדיבור של צחי במסך רחב, במדריך ובמשחק (מתאים ל-2 שורות של משוב) */
     --bubble-height: 6.25rem;
+
+    /* Height of Tzachi's picture on a phone, in the guide and in the game */
+    /* הגובה של התמונה של צחי בטלפון, במדריך ובמשחק */
+    --host-height-phone: 4.5rem;
 
     /* Height of buttons that are easy to press: regular (48 pixels) and compact (44 pixels) */
     /* גובה של כפתורים שקל ללחוץ עליהם: רגיל (48 פיקסלים) וקומפקטי (44 פיקסלים) */
@@ -286,7 +292,6 @@ body {
 
     .navbar-brand img {
         height: 3rem;
-        width: auto;
     }
 }
 
@@ -296,16 +301,12 @@ h1,
 h2,
 h3 {
     font-family: var(--font-heading);
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
     line-height: var(--line-height-heading);
 }
 
-/* Heading sizes from the type scale */
-/* גדלי הכותרות לפי סולם הגדלים */
-h1 {
-    font-size: var(--font-size-xl);
-}
-
+/* Heading sizes from the type scale (the size of the page title, h1, is in part 4b) */
+/* גדלי הכותרות לפי סולם הגדלים (הגודל של כותרת העמוד נמצא בחלק של הפתיח) */
 h2 {
     font-size: var(--font-size-lg);
 }
@@ -364,7 +365,6 @@ h3 {
    כאן כל מה שמשותף להם, ומתחת מה ששונה בכל אחד */
 .btn-beam,
 .guide-nav-button {
-    --bs-btn-color: var(--color-ink);
     --bs-btn-border-color: var(--color-ink);
     --bs-btn-border-radius: var(--radius-pill);
     --bs-btn-font-weight: var(--font-weight-strong);
@@ -499,7 +499,6 @@ h3 {
     max-width: 100%;
     padding: 0.3em 1.3em;
     border-image: url("../assets/images/tape.svg") 0 72 fill / 0 1em / 0 stretch;
-    color: var(--color-ink);
     font-family: var(--font-data);
     transform: rotate(-1deg);
 }
@@ -510,8 +509,8 @@ h3 {
     font-size: var(--font-size-base-large);
 }
 
-/* No motion on the main button and on the menu line for users who asked for less motion */
-/* בלי תנועה בכפתור הראשי ובקו של התפריט למי שביקש פחות תנועה */
+/* No motion on the buttons, the checkboxes, the answers of the quiz, the exception types and the menu links, for users who asked for less motion */
+/* בלי תנועה בכפתורים, בתיבות הסימון, בתשובות של הטופס, בסוגי החריגה ובקישורי התפריט, למי שביקש פחות תנועה */
 @media (prefers-reduced-motion: reduce) {
     .btn-beam,
     .guide-nav-button,
@@ -572,7 +571,6 @@ h3 {
     .hero .row {
         display: grid;
         grid-template-columns: 1fr 45%;
-        align-items: center;
         gap: clamp(0.75rem, 4vh, 2rem) 1rem;
         margin: 0;
         line-height: 1.5;
@@ -624,7 +622,6 @@ h3 {
     }
 
     .hero .btn {
-        width: 100%;
         min-height: var(--button-height);
     }
 }
@@ -694,7 +691,7 @@ h3 {
 /* בלי הדגשה (הדפדפן מדגיש את שני אלה) */
 .label-field dt,
 .wms-table th {
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
 }
 
 /* Field value with its number circle next to it */
@@ -729,7 +726,7 @@ h3 {
 .label-barcode dd {
     justify-content: center;
     font-family: var(--font-data);
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
     letter-spacing: 0.15em;
 }
 
@@ -758,8 +755,6 @@ h3 {
     height: 1.75rem;
     background-color: var(--color-tape);
     font-size: var(--font-size-sm);
-    font-weight: 400;
-    letter-spacing: 0;
 }
 
 /* Hotspot button on the label: bigger, beam orange (primary action color), hard shadow, lifts on hover, pushes into the shadow on press */
@@ -772,7 +767,6 @@ h3 {
     font-size: var(--font-size-base-small);
     padding: 0;
     box-shadow: var(--shadow-small);
-    cursor: pointer;
 }
 
 /* Hover on a closed number: the same lighter orange as the other orange buttons (the lift is in part 4) */
@@ -839,7 +833,6 @@ h3 {
     border: var(--border-small);
     border-radius: var(--radius-card);
     background-color: var(--color-paper);
-    color: var(--color-ink);
     box-shadow: var(--shadow-small);
 }
 
@@ -854,7 +847,7 @@ h3 {
 /* כותרת ההסבר: פונט נתונים בכחול מדף (קריא על נייר), בשורה נפרדת */
 .label-explanations strong {
     font-family: var(--font-data);
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
     color: var(--color-rack-blue);
 }
 
@@ -898,7 +891,6 @@ h3 {
     /* The label fields in the diagram: 6 rows of equal height */
     /* שדות המדבקה שבתרשים: 6 שורות בגובה שווה */
     .label-diagram .shipping-label dl {
-        height: 100%;
         grid-template-rows: repeat(6, minmax(0, 1fr));
     }
 
@@ -1119,7 +1111,6 @@ h3 {
 /* השדות והכפתורים של מסך המערכת: בצבע הקיר עם קו מתאר בצבע דיו */
 .wms-field,
 .wms-button {
-    display: inline-block;
     border: var(--border-small);
     background-color: var(--color-wall);
     color: var(--color-ink);
@@ -1178,10 +1169,9 @@ h3 {
     margin: 0;
 }
 
-/* The table of the system: the full width of the main area, small text */
-/* הטבלה של המערכת: כל הרוחב של האזור הראשי, טקסט קטן */
+/* The table of the system: small text */
+/* הטבלה של המערכת: טקסט קטן */
 .wms-table {
-    width: 100%;
     font-size: var(--font-size-compact);
 }
 
@@ -1482,7 +1472,7 @@ h3 {
     }
 
     .guide-host-image {
-        height: 4.5rem;
+        height: var(--host-height-phone);
     }
 
     .guide-bubble {
@@ -1584,8 +1574,8 @@ h3 {
     line-height: var(--line-height-heading);
 }
 
-/* Phone: the same size as the bubble text, so the tape takes fewer lines */
-/* טלפון: באותו גודל כמו טקסט הבועה, כדי שהסלוטייפ יתפוס פחות שורות */
+/* Phone: a little smaller, so the tape takes fewer lines */
+/* טלפון: קצת קטנה יותר, כדי שהסלוטייפ יתפוס פחות שורות */
 @media (max-width: 767.98px) {
     .guide-bubble .guide-finish-message {
         font-size: 1rem;
@@ -1792,7 +1782,6 @@ h3 {
 .quiz-question .form-control {
     max-width: 20rem;
     border: var(--border-small);
-    background-color: var(--color-wall);
 }
 
 /* Focus on quiz fields: replace Bootstrap's blue glow with our dashed outline (Bootstrap removes the outline on focus) */
@@ -2871,8 +2860,8 @@ html:has(.quiz-note-panel.collapsing) {
             var(--color-box-interior) 1.2rem 1.5rem);
 }
 
-/* The pile sign buttons: small on a narrow phone, so they fit the piles */
-/* כפתורי השלט של הערמות: קטנים בטלפון צר, כדי שייכנסו בערמות */
+/* The pile sign buttons: little space at the sides of the text, so it stays on one line inside the pile (they are bigger on a wide screen, below) */
+/* כפתורי השלט של הערמות: מעט רווח בצדי הטקסט, כדי שיישאר בשורה אחת בתוך הערמה (במסך רחב הם גדולים יותר, בהמשך) */
 .game-pile-button {
     --bs-btn-padding-x: 0.75rem;
     white-space: nowrap;
@@ -2912,9 +2901,10 @@ html:has(.quiz-note-panel.collapsing) {
 /* The line under the check buttons */
 /* השורה מתחת לכפתורי הבדיקה */
 .game-tab-hint {
-    margin: 0.35rem 0 0;
+    margin: 0.6rem 0 0;
     font-size: var(--font-size-compact);
     font-weight: var(--font-weight-strong);
+    line-height: var(--line-height-compact);
 }
 
 /* What each check hides (data-tab on the stage, from the JS): the data check shows only the purchase order and the label;
@@ -2953,7 +2943,6 @@ html:has(.quiz-note-panel.collapsing) {
 
     .game-pile-button {
         width: 100%;
-        min-height: var(--button-height);
     }
 
     /* The purchase order in the data check: the columns by their content (the fixed widths are for the wider screens),
@@ -3184,12 +3173,10 @@ html:has(.quiz-note-panel.collapsing) {
     text-align: center;
 }
 
-/* The title of a message card: the heading font, in the size of a section title */
-/* הכותרת של כרטיס הודעה: פונט הכותרות, בגודל של כותרת מקטע */
+/* The title of a message card: in the size of a section title (the font comes from the headings rule in part 4) */
+/* הכותרת של כרטיס הודעה: בגודל של כותרת מקטע (הפונט מגיע מהכלל של הכותרות בחלק 4) */
 .game-message-title {
-    font-family: var(--font-heading);
     font-size: var(--font-size-lg);
-    line-height: var(--line-height-heading);
 }
 
 /* One result on the end screen: like a stamped card – a big number in stamp green and a small title */
@@ -3327,7 +3314,7 @@ html:has(.quiz-note-panel.collapsing) {
     }
 
     .game-host-image {
-        height: 4.5rem;
+        height: var(--host-height-phone);
     }
 
     .game-host-bubble {
@@ -3347,20 +3334,17 @@ html:has(.quiz-note-panel.collapsing) {
         padding-top: 0.35rem;
     }
 
-    /* The buttons above and below the check are a little lower (44 pixels) */
-    /* הכפתורים שמעל ומתחת לבדיקה קצת נמוכים יותר (44 פיקסלים) */
+    /* The progress strip has no space above and below, so it is only as high as the sound button in it */
+    /* לפס ההתקדמות אין רווח מלמעלה ומלמטה, כדי שיהיה רק בגובה של כפתור הצליל שבתוכו */
     #game-progress-column .progress-strip {
         padding-block: 0;
     }
 
+    /* The sound button above the check and the pile buttons below it are a little lower (44 pixels) */
+    /* כפתור הצליל שמעל הבדיקה וכפתורי הערמות שמתחתיה קצת נמוכים יותר (44 פיקסלים) */
     #game-progress-column .game-sound-button,
     .game-pile .game-pile-button {
         min-height: var(--button-height-compact);
-    }
-
-    .game-tab-hint {
-        margin-top: 0.6rem;
-        line-height: var(--line-height-compact);
     }
 
     /* The carton check: the scene takes the free height. The carton is smaller on a low screen, and full size on a high one */
@@ -3747,7 +3731,6 @@ html:has(.quiz-note-panel.collapsing) {
 /* הכפתור בתפריט העליון: לפחות 44 פיקסלים, ושחור כשהתצוגה דולקת */
 .sun-button {
     --bs-btn-padding-x: 0.6rem;
-    --bs-btn-font-size: 1rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;

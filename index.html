@@ -113,8 +113,8 @@
                              ירידת השורה = "יש חבילה בשבילך!" תמיד מתחיל בשורה חדשה, ביחד -->
                         <h1><span id="learner-name">עובד/ת יקר/ה</span>,<br>יש חבילה בשבילך!</h1>
 
-                        <!-- Subtitle in the decorative font -->
-                        <!-- תת-כותרת בפונט הדקורטיבי -->
+                        <!-- Subtitle in the data font, on a strip of packing tape -->
+                        <!-- תת-כותרת בפונט הנתונים, על רצועת סלוטייפ -->
                         <p class="decorative-line">ועוד כמה דברים שכדאי לדעת. . .</p>
 
                         <!-- Intro text, a little bigger (Bootstrap lead) -->
@@ -656,10 +656,10 @@
                                     </div>
                                 </div>
 
-                                <!-- Inspection desk: the purchase order at the top (always shown, to compare), and the two piles at the bottom
+                                <!-- Inspection desk: the purchase order at the top (to compare with the label; on a phone only in the data check), and the two piles at the bottom
                                      (Bootstrap flex column: next to the station, the order starts at its top and the piles end at its bottom, with space between them).
                                      The desk title is for screen readers only (Bootstrap visually-hidden), so the headings keep their order -->
-                                <!-- שולחן הבדיקה: הזמנת הרכש למעלה (תמיד מוצגת, כדי להשוות), ושתי הערמות למטה
+                                <!-- שולחן הבדיקה: הזמנת הרכש למעלה (כדי להשוות למדבקה; בטלפון רק בבדיקת הנתונים), ושתי הערמות למטה
                                      (עמודה גמישה של בוטסטרפ: ליד העמדה, ההזמנה מתחילה בקו העליון שלה והערמות נגמרות בקו התחתון שלה, עם רווח ביניהן).
                                      הכותרת של השולחן רק לקורא מסך, כדי שהכותרות יישארו בסדר הנכון -->
                                 <div class="col-md-4 col-lg-5 d-flex flex-column game-desk-column">
@@ -865,9 +865,9 @@
                     </div>
                 </div>
 
-                <!-- Enlarged label (Bootstrap modal, large): opens when the label on the carton is clicked.
+                <!-- Enlarged label (Bootstrap modal, large): opens by a click on the label on the carton, or by the "enlarge label" button.
                      The purchase order is shown next to it (Bootstrap grid), so the learner can still compare the two. The JS fills both -->
-                <!-- מדבקה מוגדלת (חלונית גדולה של בוטסטרפ): נפתחת בלחיצה על המדבקה שעל הקרטון.
+                <!-- מדבקה מוגדלת (חלונית גדולה של בוטסטרפ): נפתחת בלחיצה על המדבקה שעל הקרטון, או מהכפתור "הגדלת מדבקה".
                      הזמנת הרכש מוצגת לידה (רשת של בוטסטרפ), כדי שהלומדת עדיין תוכל להשוות ביניהן. הקוד ממלא את שתיהן -->
                 <div class="modal fade" id="game-label-modal" tabindex="-1" aria-labelledby="game-label-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered">
