@@ -490,7 +490,7 @@ document.getElementById("game-zoom-label-button").addEventListener("click", open
 // 4. פתיחת הקרטון: מסובבים אותו למכסה, סכין החיתוך חותך את סרט ההדבקה, והדשים נפתחים
 // =========================================================
 
-// How long the turn to the top takes, and how long the cutting takes – the same as --duration-base and the cutting animation in the CSS
+// How long the turn to the top takes, and how long the cutting takes – the same as --duration-base and --duration-cut in the CSS
 // כמה זמן לוקח הסיבוב למכסה, וכמה זמן לוקח החיתוך – אותם זמנים כמו בעיצוב
 const TURN_TIME = 280;
 const CUT_TIME = 900;
