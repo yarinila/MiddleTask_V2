@@ -1,6 +1,6 @@
 // The game (section 4), stage 1 – checking packages on the conveyor and sorting them into two piles: "OK" and "not OK"
 // The packages are NOT written in the HTML – this file shows them from the data in gameData.js.
-// Part 2: showing the current package (a 3D carton arrives on the conveyor), and the two check buttons of the phone. Part 3: turning the carton to all directions
+// Part 1: helper functions that build the documents and the carton. Part 2: showing the current package (a 3D carton arrives on the conveyor), and the two check buttons of the phone. Part 3: turning the carton to all directions
 // (dragging or arrow buttons) and enlarging the label. Part 4: opening the carton. Part 5: sounds.
 // Part 6: Tzachi, the game host. Part 7: the growing piles. Part 8: the pile buttons, feedback, the next package and the end of the sorting.
 // Stage 2 (the report) and the end screen are in gameReport.js – they use the results that are saved here.
@@ -8,7 +8,7 @@
 // look exactly like in the rest of the site.
 // המשחק (מקטע 4), שלב 1 – בדיקת חבילות על המסוע ומיון שלהן לשתי ערמות: "תקין" ו"לא תקין"
 // החבילות לא כתובות בקובץ העמוד – הקובץ הזה מציג אותן מהנתונים שבקובץ נתוני המשחק.
-// חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע), ושני כפתורי הבדיקה של הטלפון. חלק 3: סיבוב הקרטון לכל הכיוונים
+// חלק 1: פונקציות עזר שבונות את המסמכים ואת הקרטון. חלק 2: הצגת החבילה הנוכחית (קרטון תלת־ממדי מגיע על המסוע), ושני כפתורי הבדיקה של הטלפון. חלק 3: סיבוב הקרטון לכל הכיוונים
 // (גרירה או כפתורי חצים) והגדלת המדבקה. חלק 4: פתיחת הקרטון. חלק 5: צלילים.
 // חלק 6: צחי, המלווה של המשחק. חלק 7: הערמות שגדלות. חלק 8: כפתורי הערמות, משוב, החבילה הבאה וסוף המיון.
 // שלב 2 (הדיווח) ומסך הסיום נמצאים בקובץ הדיווח – הם משתמשים בתוצאות שנשמרות כאן.
@@ -495,6 +495,8 @@ document.getElementById("game-zoom-label-button").addEventListener("click", open
 const TURN_TIME = 280;
 const CUT_TIME = 900;
 
+// Opening takes 3 steps, one after the other. Nothing happens if the carton is moving or already open
+// הפתיחה היא ב-3 שלבים, אחד אחרי השני. לא קורה כלום אם הקרטון בתנועה או כבר פתוח
 function openCarton() {
     if (isCartonBusy || isCartonOpen) {
         return;
@@ -545,9 +547,13 @@ const GAME_SOUNDS = {
     open:    [[520, 0, 0.1], [700, 0.08, 0.12]]
 };
 
+// Are the sounds on (the sound button changes it), and the browser's audio (created on the first sound)
+// האם הצלילים פועלים (כפתור הצליל משנה את זה), והשמע של הדפדפן (נוצר בצליל הראשון)
 let isSoundOn = true;
 let gameAudio = null;
 
+// Play one sound from the list, note after note. When the sounds are off, nothing is played
+// השמעת צליל אחד מהרשימה, תו אחרי תו. כשהצלילים כבויים לא מושמע כלום
 function playSound(soundName) {
     if (!isSoundOn) {
         return;
@@ -797,9 +803,9 @@ function showTransition() {
     tzachiSays(null, gameMessages.toReport);
 }
 
-// Start (or start again) the sorting stage: empty piles, no results, the sound button shown again (the report stage hides it), Tzachi's welcome, and the first package.
+// Start (or start again) the sorting stage: empty piles, no results, Tzachi's welcome, and the first package.
 // gameReport.js calls it from the "play again" button
-// התחלה (או התחלה מחדש) של שלב המיון: ערמות ריקות, בלי תוצאות, כפתור הצליל מוצג שוב (שלב הדיווח מסתיר אותו), הפתיחה של צחי, והחבילה הראשונה.
+// התחלה (או התחלה מחדש) של שלב המיון: ערמות ריקות, בלי תוצאות, הפתיחה של צחי, והחבילה הראשונה.
 // קובץ הדיווח קורא לה מכפתור "משחק חוזר"
 function startSorting() {
     currentPackageIndex = 0;
@@ -810,7 +816,6 @@ function startSorting() {
         stack.innerHTML = "";
     });
     document.getElementById("game-sorting-stage").hidden = false;
-    gameSoundButton.hidden = false;
     tzachiSays(null, gameMessages.welcome);
     showPackage();
 }

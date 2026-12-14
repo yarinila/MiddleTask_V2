@@ -47,6 +47,7 @@
       <file href="js/gameData.js"/>
       <file href="js/game.js"/>
       <file href="js/gameReport.js"/>
+      <file href="assets/images/favicon.png"/>
       <file href="assets/images/logo.png"/>
       <file href="assets/images/tape.svg"/>
       <file href="assets/images/cover/check_cover_mobile.png"/>
@@ -62,9 +63,9 @@
       <file href="assets/videos/shippingLabel_mobile.mp4"/>
       <file href="assets/videos/shippingLabel_optional.mp4"/>
       <file href="assets/fonts/Reisinger-Michal-Regular.otf"/>
-      <file href="assets/fonts/NotoSansHebrew-Regular.ttf"/>      <file href="assets/fonts/NotoSansHebrew-SemiBold.ttf"/>
-      <file href="assets/fonts/CascadiaCode-Regular.ttf"/>
-      <file href="assets/fonts/CascadiaCode-Bold.ttf"/>
+      <file href="assets/fonts/NotoSansHebrew-Regular.ttf"/>
+      <file href="assets/fonts/NotoSansHebrew-SemiBold.ttf"/>
+      <file href="assets/fonts/noto-sans-mono.woff2"/>
     </resource>
   </resources>
 

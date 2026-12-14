@@ -32,8 +32,8 @@ function buildOptions(groupId, inputType, options) {
     return html;
 }
 
-// An empty place for the feedback of a question (filled in the next stage). aria-live = read by screen readers when it changes
-// מקום ריק למשוב של שאלה (יתמלא בשלב הבא). קורא המסך מקריא אותו כשהוא משתנה
+// An empty place for the feedback of a question (showFeedback in part 5 fills it). aria-live = read by screen readers when it changes
+// מקום ריק למשוב של שאלה (מתמלא אחרי הבדיקה, בחלק 5). קורא המסך מקריא אותו כשהוא משתנה
 function buildFeedback(id) {
     return `<div class="quiz-feedback" id="${id}-feedback" aria-live="polite"></div>`;
 }
@@ -411,6 +411,8 @@ function checkTextField(part) {
 // 7. "בדיקת תשובות": בודקים את כל השאלות ומעבירים את הפוקוס
 // =========================================================
 
+// The form of the summary quiz
+// הטופס המסכם
 const quizForm = document.getElementById("quiz-form");
 
 quizForm.addEventListener("submit", function (event) {

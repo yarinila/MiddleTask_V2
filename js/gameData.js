@@ -183,8 +183,8 @@ const reportMessages = {
   // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "דיווח {current} מתוך {total}",
 
-  // The tag in the progress strip that shows to which pile the package was sorted ("{pile}" = the pile name)
-  // התגית בפס ההתקדמות שמראה לאיזו ערמה החבילה מוינה (במקום "{pile}" יופיע שם הערמה)
+  // The tag that shows to which pile the package was sorted ("{pile}" = the pile name)
+  // התגית שמראה לאיזו ערמה החבילה מוינה (במקום "{pile}" יופיע שם הערמה)
   sortedTo: "מוין לערמת: {pile}",
   pileNames: { ok: "תקין", problem: "לא תקין" },
 

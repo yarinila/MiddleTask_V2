@@ -36,22 +36,18 @@
     font-display: swap;
 }
 
-/* Data font (codes, tags, small labels) – regular */
-/* פונט לנתונים (קודים, תגיות, כותרות קטנות) – משקל רגיל */
+/* Data font (codes, tags, small labels): one file with all the weights.
+   unicode-range = only English letters, digits and the hyphen come from this font. Hebrew, spaces and punctuation marks come
+   from the next font in the list (--font-data), because the wide space of this font would pull the Hebrew words apart */
+/* פונט הנתונים (קודים, תגיות, תוויות קטנות): קובץ אחד עם כל המשקלים.
+   טווח התווים = רק אותיות באנגלית, ספרות ומקף מגיעים מהפונט הזה. עברית, רווחים וסימני פיסוק מגיעים
+   מהפונט הבא ברשימה, כי הרווח הרחב של הפונט הזה היה מרחיק בין המילים בעברית */
 @font-face {
-    font-family: "Cascadia Code";
-    src: url("../assets/fonts/CascadiaCode-Regular.ttf") format("truetype");
-    font-weight: 400;
+    font-family: "Noto Sans Mono";
+    src: url("../assets/fonts/noto-sans-mono.woff2") format("woff2");
+    font-weight: 400 700;
     font-display: swap;
-}
-
-/* The same font – bold (used for the headings, and for bold data such as the game results) */
-/* אותו פונט – מודגש (משמש לכותרות, ולנתונים מודגשים כמו תוצאות המשחק) */
-@font-face {
-    font-family: "Cascadia Code";
-    src: url("../assets/fonts/CascadiaCode-Bold.ttf") format("truetype");
-    font-weight: 700;
-    font-display: swap;
+    unicode-range: U+2D, U+30-39, U+41-5A, U+61-7A;
 }
 
 
@@ -120,7 +116,7 @@
     /* משפחות פונטים */
     --font-heading: "Reisinger Michal", "Noto Sans Hebrew", sans-serif;
     --font-body: "Noto Sans Hebrew", Arial, sans-serif;
-    --font-data: "Cascadia Code", Consolas, monospace;
+    --font-data: "Noto Sans Mono", "Noto Sans Hebrew", Consolas, monospace;
 
     /* Font sizes – golden ratio scale, shrinks on small screens */
     /* גדלי טקסט – סולם יחס הזהב, קטן יותר במסכים קטנים */
@@ -1036,13 +1032,12 @@ h3 {
 }
 
 /* Column widths by their content, in percent of the table, so the table never gets wider than its area
-   (when a table has fewer columns, the extra width is shared between its columns by these sizes) */
+   (the rest of the width, up to 100%, is shared between the columns by these sizes) */
 /* רוחב העמודות לפי התוכן שלהן, באחוזים מהטבלה, כדי שהטבלה אף פעם לא תהיה רחבה יותר מהאזור שלה
-   (כשיש בטבלה פחות עמודות, הרוחב הנוסף מתחלק בין העמודות שלה לפי הגדלים האלה) */
+   (שאר הרוחב, עד 100%, מתחלק בין העמודות לפי הגדלים האלה) */
 .wms-table th:nth-child(1) { width: 24%; }   /* item code / מק"ט */
 .wms-table th:nth-child(2) { width: 44%; }   /* description / תיאור */
 .wms-table th:nth-child(3) { width: 16%; }   /* ordered / הוזמן */
-.wms-table th:nth-child(4) { width: 16%; }   /* received / התקבל */
 
 /* A highlighted table cell: the frame is inside the cell (negative offset), so two highlighted cells side by side do not touch */
 /* תא מודגש בטבלה: המסגרת בתוך התא (מרחק שלילי), כך ששני תאים מודגשים זה לצד זה לא נוגעים */
@@ -1107,10 +1102,10 @@ h3 {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231F1C19' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='m10 10 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Summary and confirmation message: soft green with a check. In the same row as the button (it fills the rest of the row),
-   so showing it on step 5 does not make the screen taller */
-/* הסיכום והודעת האישור: ירוק עדין עם סימן וי. באותה שורה עם הכפתור (ממלא את שאר השורה),
-   כך שההצגה שלו בשלב 5 לא מגביהה את המסך */
+/* The confirmation message: soft green with a check. In the same row as the button (it fills the rest of the row),
+   so showing it on step 4 does not make the screen taller */
+/* הודעת האישור: ירוק עדין עם סימן וי. באותה שורה עם הכפתור (ממלאת את שאר השורה),
+   כך שההצגה שלה בשלב 4 לא מגביהה את המסך */
 .wms-confirmation {
     flex: 1;
     margin: 0;
@@ -1119,12 +1114,6 @@ h3 {
     border-radius: var(--radius-small);
     background-color: var(--color-success-soft);
     font-weight: 600;
-}
-
-/* The order number in the message stays on one line (does not break at the hyphens) */
-/* מספר ההזמנה בהודעה נשאר בשורה אחת (לא נשבר במקפים) */
-.wms-confirmation [lang="en"] {
-    white-space: nowrap;
 }
 
 /* Phone: a smaller font, so the message fits in one line next to the button */
@@ -1209,9 +1198,9 @@ h3 {
 }
 
 /* "Burst" lines at the top left corner of the highlighted area, like a comic drawing that calls the eye (decoration only).
-   Only on the last highlighted area of the step (in the table 2 cells are highlighted, so not between them) */
+   Only on the last highlighted area of the step (in the table 3 cells are highlighted, so not between them) */
 /* קווי "פיצוץ" בפינה השמאלית העליונה של האזור המודגש, כמו ציור קומיקס שמושך את העין (קישוט בלבד).
-   רק על האזור המודגש האחרון של השלב (בטבלה מודגשים 2 תאים, כדי שלא יופיעו ביניהם) */
+   רק על האזור המודגש האחרון של השלב (בטבלה מודגשים 3 תאים, כדי שלא יופיעו ביניהם) */
 .wms-area.is-highlighted:not(:has(+ .is-highlighted))::after {
     content: "" / "";
     position: absolute;
@@ -1233,16 +1222,14 @@ h3 {
     opacity: var(--guide-dim, 0.4);
 }
 
-/* In the table steps (2 and 3) the table headers are not dimmed, so it is clear which column is highlighted */
-/* בשלבים של הטבלה (2 ו-3) כותרות הטבלה לא מעומעמות, כדי שיהיה ברור איזו עמודה מודגשת */
+/* In the table step (step 2) the table headers are not dimmed, so it is clear what each highlighted value is */
+/* בשלב של הטבלה (שלב 2) כותרות הטבלה לא מעומעמות, כדי שיהיה ברור מה כל ערך מודגש */
 .wms-table:has(.is-highlighted) thead {
     opacity: 1;
 }
 
-/* Explanation bubble: a comic speech bubble with a tail pointing up toward the screen.
-   Fixed minimum height (fits the longest text), so the buttons under it do not jump between steps */
-/* בועת ההסבר: בועת דיבור מצוירת עם זנב שמצביע למעלה, לכיוון המסך.
-   גובה מינימלי קבוע (מתאים לטקסט הארוך ביותר), כדי שהכפתורים שמתחתיה לא יקפצו בין השלבים */
+/* Explanation bubble: a comic speech bubble with a tail pointing at Tzachi, on its right. It is as high as the explanation card (below) */
+/* בועת ההסבר: בועת דיבור מצוירת עם זנב שמצביע על צחי, מימין לה. היא בגובה של כרטיס ההסבר (בהמשך) */
 .guide-bubble {
     position: relative;
     flex: 1;
@@ -1358,69 +1345,55 @@ h3 {
     }
 }
 
-/* Progress: 5 circles in a row, with an ink line behind them that connects them (a thin background stripe in the middle) */
-/* ההתקדמות: 5 עיגולים בשורה, עם קו בצבע דיו מאחוריהם שמחבר ביניהם (פס רקע דק באמצע) */
-.guide-dots {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-    background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 2px no-repeat;
-}
-
-/* One circle: paper with an ink outline */
-/* עיגול אחד: נייר עם קו מתאר בצבע דיו */
-.guide-dot {
-    width: 1.2rem;
-    height: 1.2rem;
-    border: var(--border-small);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-paper);
-}
-
-/* A done step (and the current one): filled orange */
-/* שלב שהושלם (והשלב הנוכחי): ממולא בכתום */
-.guide-dot.is-done {
-    background-color: var(--color-beam-orange);
-}
-
-/* The current step: a little bigger, with a small hard shadow */
-/* השלב הנוכחי: קצת גדול יותר, עם צל קשה קטן */
-.guide-dot.is-current {
-    width: 1.6rem;
-    height: 1.6rem;
-    box-shadow: var(--shadow-small);
-}
-
-/* Numbered circles (the guide of section 3 and the game): bigger, with the step number in the middle, in the data font,
-   and closer together, so 6 circles and the pile tag fit in one row above the label of the game report */
-/* עיגולים ממוספרים (המדריך של מקטע 3 והמשחק): גדולים יותר, עם מספר השלב באמצע, בפונט הנתונים,
-   וקרובים יותר זה לזה, כדי ש־6 עיגולים ותגית הערמה ייכנסו בשורה אחת מעל המדבקה של הדיווח במשחק */
+/* Progress: numbered circles in a row (4 in the guide of section 3, 6 in the game), with an ink line behind them that connects them
+   (a thin background stripe in the middle). They are close together, so 6 circles, the pile tag and the sound button fit in one row in the game report.
+   The sizes are variables, because a phone and the game report change them below */
+/* ההתקדמות: עיגולים ממוספרים בשורה (4 במדריך של מקטע 3, 6 במשחק), עם קו בצבע דיו מאחוריהם שמחבר ביניהם
+   (פס רקע דק באמצע). הם קרובים זה לזה, כדי ש־6 עיגולים, תגית הערמה וכפתור הצליל ייכנסו בשורה אחת בדיווח במשחק.
+   הגדלים הם משתנים, כי הטלפון והדיווח במשחק משנים אותם בהמשך */
 .guide-dots-numbered {
     --dots-gap: 0.6rem;
     --dot-size: 1.75rem;
     --dot-font-size: 1rem;
     --dot-current-size: 2.25rem;
     --dot-current-font-size: 1.2rem;
+    display: flex;
+    align-items: center;
     gap: var(--dots-gap);
+    background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 2px no-repeat;
 }
 
+/* One circle: paper with an ink outline, and the step number in the middle, in the data font */
+/* עיגול אחד: נייר עם קו מתאר בצבע דיו, ומספר השלב באמצע, בפונט הנתונים */
 .guide-dots-numbered .guide-dot {
     display: flex;
     align-items: center;
     justify-content: center;
     width: var(--dot-size);
     height: var(--dot-size);
+    border: var(--border-small);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-data);
     font-size: var(--dot-font-size);
     line-height: 1;
 }
 
+/* A done step (and the current one): filled orange */
+/* שלב שהושלם (והשלב הנוכחי): ממולא בכתום */
+.guide-dots-numbered .guide-dot.is-done {
+    background-color: var(--color-beam-orange);
+}
+
+/* The current step: a little bigger, with a bold number and a small hard shadow */
+/* השלב הנוכחי: קצת גדול יותר, עם מספר מודגש וצל קשה קטן */
 .guide-dots-numbered .guide-dot.is-current {
     width: var(--dot-current-size);
     height: var(--dot-current-size);
     font-size: var(--dot-current-font-size);
     font-weight: 700;
+    box-shadow: var(--shadow-small);
 }
 
 /* Phone: smaller circles closer together, so they fit in one row with the title */
@@ -1435,18 +1408,8 @@ h3 {
     }
 }
 
-/* The same small circles also in the report stage of the game, when the pile tag is shown next to them (so they fit in one row with it) */
-/* אותם עיגולים קטנים גם בשלב הדיווח במשחק, כשתגית הערמה מוצגת לידם (כדי שייכנסו איתה בשורה אחת) */
-.progress-strip:has(.wms-sorted-tag:not([hidden])) .guide-dots-numbered {
-    --dots-gap: 0.25rem;
-    --dot-size: 1.35rem;
-    --dot-font-size: 0.8rem;
-    --dot-current-size: 1.75rem;
-    --dot-current-font-size: 1rem;
-}
-
-/* The progress strip: a light pill behind the circles (and in the game also the sound button or the pile tag), so they look like one area */
-/* פס ההתקדמות: גלולה בהירה מאחורי העיגולים (ובמשחק גם כפתור הצליל או תגית הערמה), כדי שייראו כמו אזור אחד */
+/* The progress strip: a light pill behind the circles (and in the game also the sound button), so they look like one area */
+/* פס ההתקדמות: גלולה בהירה מאחורי העיגולים (ובמשחק גם כפתור הצליל), כדי שייראו כמו אזור אחד */
 .progress-strip {
     padding: 0.35rem 0.9rem;
     border-radius: var(--radius-pill);
@@ -1497,8 +1460,8 @@ h3 {
     --bs-btn-active-bg: var(--color-beam-orange);
 }
 
-/* Finish message: a second line in the bubble on step 5, on a strip of tape (shared rule above), in the heading font instead of the data font */
-/* הודעת הסיום: שורה שנייה בבועה בשלב 5, על רצועת סרט הדבקה (הכלל המשותף למעלה), בפונט הכותרות במקום פונט הנתונים */
+/* Finish message: a second line in the bubble on step 4, on a strip of tape (shared rule above), in the heading font instead of the data font */
+/* הודעת הסיום: שורה שנייה בבועה בשלב 4, על רצועת סרט הדבקה (הכלל המשותף למעלה), בפונט הכותרות במקום פונט הנתונים */
 .guide-bubble .guide-finish-message {
     margin-top: 0.25rem;
     font-family: var(--font-heading);
@@ -1855,6 +1818,8 @@ h3 {
     }
 }
 
+/* The bar: the open / close button and the enlarge button side by side, on the tape color */
+/* הפס: כפתור הפתיחה והסגירה וכפתור ההגדלה זה ליד זה, על צבע סרט ההדבקה */
 .quiz-note-bar {
     display: flex;
     background-color: var(--color-tape);
@@ -1875,11 +1840,15 @@ h3 {
     white-space: nowrap;
 }
 
+/* The open / close button takes all the free width of the bar */
+/* כפתור הפתיחה והסגירה תופס את כל הרוחב הפנוי בפס */
 .quiz-note-toggle {
     flex-grow: 1;
     gap: 0.5rem;
 }
 
+/* A line between the two buttons */
+/* קו בין שני הכפתורים */
 .quiz-note-enlarge {
     border-inline-start: var(--border-small);
 }
@@ -2216,6 +2185,8 @@ html:has(.quiz-note-panel.collapsing) {
     min-width: 3rem;
 }
 
+/* The name of the side that faces the learner, between the arrows. A minimum width, so the arrows do not move when the name changes */
+/* השם של הצד שמול הלומד, בין החצים. רוחב מינימלי, כדי שהחצים לא יזוזו כשהשם מתחלף */
 .game-side-name {
     min-width: 6rem;
     margin: 0;
@@ -2604,8 +2575,8 @@ html:has(.quiz-note-panel.collapsing) {
     margin-top: 0;
 }
 
-/* The title of the inspection desk: small, in the data font */
-/* הכותרת של שולחן הבדיקה: קטנה, בפונט הנתונים */
+/* The title of the two game windows (the enlarged label and the carton): small, in the data font */
+/* הכותרת של שתי החלוניות במשחק (המדבקה המוגדלת והקרטון): קטנה, בפונט הנתונים */
 .game-desk-title {
     font-size: var(--font-size-base);
     font-family: var(--font-data);
@@ -2714,6 +2685,8 @@ html:has(.quiz-note-panel.collapsing) {
     gap: 1.25rem;
 }
 
+/* Tzachi's picture: a fixed height, and it does not shrink when the text in the bubble is long */
+/* התמונה של צחי: גובה קבוע, והיא לא מתכווצת כשהטקסט בבועה ארוך */
 .game-host-image {
     flex-shrink: 0;
     width: auto;
@@ -2756,6 +2729,8 @@ html:has(.quiz-note-panel.collapsing) {
     display: none !important;
 }
 
+/* The tail of Tzachi's bubble: a turned square, pointing at him */
+/* הזנב של הבועה של צחי: ריבוע מסובב שמצביע עליו */
 .game-host-bubble::before {
     content: "";
     position: absolute;
@@ -2784,8 +2759,8 @@ html:has(.quiz-note-panel.collapsing) {
     padding: 0.3rem 0.75rem;
 }
 
-/* The question above the piles: heading font, body size */
-/* השאלה מעל הערמות: פונט כותרות, בגודל הטקסט */
+/* The question above the piles: heading font, a little bigger than the text */
+/* השאלה מעל הערמות: פונט כותרות, קצת יותר גדולה מהטקסט */
 .game-pile-question {
     margin-block: 0.75rem 0.5rem;
     font-size: 1.25rem;
@@ -3161,6 +3136,8 @@ html:has(.quiz-note-panel.collapsing) {
     box-shadow: var(--shadow-card);
 }
 
+/* The title of a message card: the heading font, in the size of a section title */
+/* הכותרת של כרטיס הודעה: פונט הכותרות, בגודל של כותרת מקטע */
 .game-message-title {
     font-family: var(--font-heading);
     font-size: var(--font-size-lg);
@@ -3233,14 +3210,17 @@ html:has(.quiz-note-panel.collapsing) {
     border-radius: var(--radius-small);
 }
 
-/* The tag of the pile the package was sorted to (in the progress strip of the report stage): a little smaller text, always in one row.
+/* The tag of the pile the package was sorted to (in the report stage: under the progress strip, and on a phone next to the carton button): a little smaller text, always in one row.
+   The width fits the longer text ("not OK"), so the frame is the same size for every package.
    Green for the OK pile and red for the not-OK pile (data-pile, from the JS) – the same colors as the feedback */
-/* התגית של הערמה שאליה החבילה מוינה (בפס ההתקדמות של שלב הדיווח): טקסט קצת קטן יותר, תמיד בשורה אחת.
+/* התגית של הערמה שאליה החבילה מוינה (בשלב הדיווח: מתחת לפס ההתקדמות, ובטלפון ליד כפתור הקרטון): טקסט קצת קטן יותר, תמיד בשורה אחת.
+   הרוחב מתאים לטקסט הארוך ("לא תקין"), כדי שהמסגרת תהיה באותו גודל לכל חבילה.
    ירוקה לערמת התקין ואדומה לערמת הלא תקין (הסימון מהקוד) – אותם צבעים של המשוב */
 .wms-sorted-tag {
-    display: inline-block;
+    min-width: 10.75em;
     padding: 0.1rem 0.5rem;
     font-size: 0.85rem;
+    text-align: center;
     white-space: nowrap;
     border: var(--border-small);
     border-radius: var(--radius-small);
@@ -3335,17 +3315,11 @@ html:has(.quiz-note-panel.collapsing) {
         padding-block: 0;
     }
 
-    /* The progress (and the sound button, or the pile tag) is above Tzachi */
-    /* ההתקדמות (וכפתור הצליל, או תגית הערמה) מעל צחי */
+    /* The progress (with the sound button) is above Tzachi */
+    /* ההתקדמות (עם כפתור הצליל) מעל צחי */
     #game-progress-column {
         order: -1;
         padding-top: 0.35rem;
-    }
-
-    /* The end screen has no progress, so the empty strip is hidden (!important: the Bootstrap d-flex class has it too) */
-    /* במסך הסיום אין התקדמות, ולכן הפס הריק מוסתר (הסימון החזק נדרש כי גם למחלקה של בוטסטרפ יש אותו) */
-    #game:has(#game-end:not([hidden])) #game-progress-column {
-        display: none !important;
     }
 
     /* The buttons above and below the check are a little lower (44 pixels) */
@@ -3480,11 +3454,11 @@ html:has(.quiz-note-panel.collapsing) {
         white-space: nowrap;
     }
 
-    /* The report: the label stays under Tzachi when scrolling, so it is seen while typing. The carton button is a separate button under it,
+    /* The report: the label stays under Tzachi when scrolling, so it is seen while typing. The carton button (with the pile tag) is a separate row under it,
        and it scrolls with the page: the column of both takes no part in the layout (contents), so only the label floats.
        The wall-colored shadow hides the form around the label when it passes under it */
-    /* הדיווח: המדבקה נשארת מתחת לצחי כשגוללים, כדי שיראו אותה בזמן ההקלדה. כפתור הקרטון הוא כפתור נפרד מתחתיה,
-       והוא נגלל עם הדף: העמודה של שניהם לא משתתפת בפריסה, ולכן רק המדבקה מרחפת.
+    /* הדיווח: המדבקה נשארת מתחת לצחי כשגוללים, כדי שיראו אותה בזמן ההקלדה. כפתור הקרטון (עם תגית הערמה) הוא שורה נפרדת מתחתיה,
+       והיא נגללת עם הדף: העמודה של שניהם לא משתתפת בפריסה, ולכן רק המדבקה מרחפת.
        הצל בצבע הקיר מסתיר את הטופס מסביב למדבקה כשהוא עובר מתחתיה */
     .report-label {
         display: contents;
@@ -3503,9 +3477,7 @@ html:has(.quiz-note-panel.collapsing) {
     }
 
     #report-carton-button {
-        align-self: center;
         min-height: 2.75rem;
-        margin: 0 !important;
     }
 
     /* While typing: Tzachi scrolls with the page, and the label moves up to the menu (the class is-typing, from the JS) */
@@ -3562,8 +3534,8 @@ html:has(.quiz-note-panel.collapsing) {
     }
 }
 
-/* A very narrow phone: Tzachi's lines need one more row, and the order field and the pile tag are smaller, so each fits in its row */
-/* טלפון צר מאוד: המשפטים של צחי צריכים עוד שורה, ושדה מספר ההזמנה ותגית הערמה קטנים יותר, כדי שכל אחד ייכנס בשורה שלו */
+/* A very narrow phone: Tzachi's lines need one more row, and the order field is smaller, so it fits in its row */
+/* טלפון צר מאוד: המשפטים של צחי צריכים עוד שורה, ושדה מספר ההזמנה קטן יותר, כדי שייכנס בשורה שלו */
 @media (max-width: 359.98px) {
     .game-layout {
         --game-host-height: 7.9rem;
@@ -3571,11 +3543,6 @@ html:has(.quiz-note-panel.collapsing) {
 
     #report-order {
         width: 10rem;
-    }
-
-    .wms-sorted-tag {
-        padding-inline: 0.25rem;
-        font-size: 0.75rem;
     }
 }
 

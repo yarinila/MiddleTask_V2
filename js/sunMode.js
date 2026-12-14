@@ -7,7 +7,7 @@
 
 // The name of the saved choice in the browser's storage
 // השם של הבחירה השמורה באחסון של הדפדפן
-const sunModeKey = "tsomet-sun-mode";
+const sunModeKey = "tzomet-sun-mode";
 
 // Read the saved choice. When the storage is blocked, the page starts with the regular display
 // קריאת הבחירה השמורה. כשהאחסון חסום, הדף מתחיל בתצוגה הרגילה

@@ -149,6 +149,8 @@ let lastCheckResults = null;
 // אמת אחרי שהלומד הגיש – ואז הכפתור לא נפתח שוב (הגשה אחת בלבד)
 let hasSubmitted = false;
 
+// The "Submit" button, and the place of the message under it
+// כפתור "הגשה", והמקום של ההודעה שמתחתיו
 const quizFinalSubmitButton = document.getElementById("quiz-final-submit");
 const quizFinalMessage = document.getElementById("quiz-final-message");
 
@@ -366,10 +368,9 @@ function submitQuiz() {
 // אחרי "בדיקת תשובות" – המאזין הזה רץ אחרי הבדיקה בקובץ הבוחן (כי הוא נוסף אחריו)
 quizForm.addEventListener("submit", saveCheckResults);
 
-// Typing, choosing or resetting – the check is no longer valid
-// הקלדה, בחירה או איפוס – הבדיקה כבר לא תקפה
+// Typing or choosing – the check is no longer valid
+// הקלדה או בחירה – הבדיקה כבר לא תקפה
 quizForm.addEventListener("input", cancelCheckResults);
 quizForm.addEventListener("change", cancelCheckResults);
-quizForm.addEventListener("reset", cancelCheckResults);
 
 quizFinalSubmitButton.addEventListener("click", submitQuiz);

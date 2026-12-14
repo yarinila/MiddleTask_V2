@@ -7,13 +7,17 @@
 
 
 // =========================================================
-// 1. Connection state – the next milestones use these variables
-// 1. מצב החיבור – אבני הדרך הבאות משתמשות במשתנים האלה
+// 1. Connection state – the submit, the saved answers and the summary use these variables too
+// 1. מצב החיבור – גם ההגשה, שמירת התשובות והסיכום משתמשים במשתנים האלה
 // =========================================================
 
 // Shortcut to the library's SCORM object
 // קיצור לאובייקט של הספרייה
 const scorm = pipwerks.SCORM;
+
+// Turn off the library's debug mode, so it does not write every action in the console (our own warnings still work)
+// מכבים את מצב הדיבאג של הספרייה, כדי שלא תרשום כל פעולה בקונסול (האזהרות שלנו ממשיכות לעבוד)
+pipwerks.debug.isActive = false;
 
 // true only when the connection to the LMS was opened successfully
 // אמת רק כשהחיבור למערכת הלמידה נפתח בהצלחה

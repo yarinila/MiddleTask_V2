@@ -241,6 +241,21 @@ function setReportLayout(isReport) {
     progressColumn.classList.toggle("col-xl-4", isReport);
 }
 
+// The place of the pile tag: under the progress strip, and on a phone in the row of the "view the carton" button (before it),
+// so the form starts higher on the screen. It is checked when the page loads and when the screen changes its size (a turned phone)
+// המקום של תגית הערמה: מתחת לפס ההתקדמות, ובטלפון בשורה של הכפתור "צפייה בקרטון" (לפניו),
+// כדי שהטופס יתחיל גבוה יותר במסך. נבדק כשהדף נטען וכשגודל המסך משתנה (טלפון שסובבו)
+function placeSortedTag() {
+    if (phoneScreen.matches) {
+        document.getElementById("report-carton-row").prepend(reportSortedTag);
+    } else {
+        document.getElementById("game-progress-column").append(reportSortedTag);
+    }
+}
+
+placeSortedTag();
+phoneScreen.addEventListener("change", placeSortedTag);
+
 // "View the carton": the carton of the reported package in a window (Bootstrap modal), to check again what was wrong with it.
 // The inspection station of the sorting (hidden in this stage) moves into the window with a new closed carton of the package (game.js),
 // so it turns exactly like in the sorting; when the window closes the station goes back to its place
@@ -261,16 +276,15 @@ cartonModalElement.addEventListener("hidden.bs.modal", function () {
     document.querySelector(".game-station-column").appendChild(stationFrame);
 });
 
-// The button between the stages: show the report stage and the first report. In the progress strip the sound button is hidden
-// (the report has no sounds) and the pile tag is shown in its place. The page scrolls to the top of the game (Tzachi and the progress),
+// The button between the stages: show the report stage and the first report. The pile tag is shown too
+// (the sound button in the strip is the same button as in the sorting, so the sounds stay on or off). The page scrolls to the top of the game (Tzachi and the progress),
 // and the focus moves to the system title without scrolling again (so the page does not jump down past the label on a phone)
-// הכפתור שבין השלבים: מציגים את שלב הדיווח ואת הדיווח הראשון. בפס ההתקדמות כפתור הצליל מוסתר
-// (בדיווח אין צלילים) ותגית הערמה מוצגת במקומו. הדף נגלל לראש המשחק (צחי וההתקדמות),
+// הכפתור שבין השלבים: מציגים את שלב הדיווח ואת הדיווח הראשון. גם תגית הערמה מוצגת
+// (כפתור הצליל שבפס הוא אותו כפתור כמו במיון, ולכן הצלילים נשארים פועלים או כבויים). הדף נגלל לראש המשחק (צחי וההתקדמות),
 // והפוקוס עובר לכותרת המערכת בלי לגלול שוב (כדי שבטלפון הדף לא יקפוץ למטה אחרי המדבקה)
 document.getElementById("game-to-report").addEventListener("click", function () {
     document.getElementById("game-transition").hidden = true;
     reportStage.hidden = false;
-    gameSoundButton.hidden = true;
     reportSortedTag.hidden = false;
     setReportLayout(true);
     currentReportIndex = 0;
@@ -515,6 +529,8 @@ function reportAccepted() {
 // 5. מסך הסיום ו"משחק חוזר"
 // =========================================================
 
+// The card of the end screen
+// הכרטיס של מסך הסיום
 const gameEndCard = document.getElementById("game-end");
 
 // Tzachi with his bubble, and the progress next to him: hidden on the end screen (Bootstrap d-none), so only the summary is seen
