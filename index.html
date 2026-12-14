@@ -452,12 +452,12 @@
                                                 <label class="form-check-label" for="wms-exception-quantity">כמות</label>
                                             </div>
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-model" value="model">
-                                                <label class="form-check-label" for="wms-exception-model">סוג ודגם</label>
+                                                <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-sku" value="sku">
+                                                <label class="form-check-label" for="wms-exception-sku">סוג ודגם</label>
                                             </div>
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-packaging" value="packaging">
-                                                <label class="form-check-label" for="wms-exception-packaging">אריזה</label>
+                                                <input class="form-check-input" type="radio" name="wms-exception" id="wms-exception-damage" value="damage">
+                                                <label class="form-check-label" for="wms-exception-damage">אריזה</label>
                                             </div>
                                         </div>
 
@@ -470,7 +470,7 @@
                                                 <label for="wms-received-quantity" class="wms-label">הכמות שהתקבלה</label>
                                                 <input type="text" class="wms-field" id="wms-received-quantity" placeholder="למשל: 98" readonly tabindex="-1">
                                             </div>
-                                            <div class="wms-row invisible" data-exception="model">
+                                            <div class="wms-row invisible" data-exception="sku">
                                                 <div class="wms-field-pair d-flex align-items-center gap-2">
                                                     <label for="wms-received-sku" class="wms-label">המק"ט שהתקבל</label>
                                                     <input type="text" class="wms-field" id="wms-received-sku" size="16" placeholder="למשל: PEN-RD-025" readonly tabindex="-1">
@@ -480,7 +480,7 @@
                                                     <input type="text" class="wms-field flex-grow-1" id="wms-received-product" placeholder="למשל: עט אדום" readonly tabindex="-1">
                                                 </div>
                                             </div>
-                                            <div class="wms-row invisible" data-exception="packaging">
+                                            <div class="wms-row invisible" data-exception="damage">
                                                 <label for="wms-damage-description" class="wms-label">תיאור הפגם</label>
                                                 <textarea class="wms-field flex-grow-1" id="wms-damage-description" rows="1" placeholder="למשל: קרע בתחתית האריזה" readonly tabindex="-1"></textarea>
                                             </div>

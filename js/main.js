@@ -129,7 +129,7 @@ const guideBubbleText = document.getElementById("guide-bubble-text");
 // שלב 1: כפתור החיפוש. שלב 3: 4 כפתורי הבחירה של סוג החריגה וקבוצות השדות שלהם. שלב 4: כפתור האישור וההודעה שלו
 const wmsSearchButton = document.getElementById("wms-search");
 const wmsExceptionRadios = document.querySelectorAll('input[name="wms-exception"]');
-const wmsExceptionDetails = document.querySelectorAll("[data-exception]");
+const wmsExceptionDetails = document.querySelectorAll("#how-to-report [data-exception]");
 const wmsConfirmButton = document.getElementById("wms-confirm");
 const wmsConfirmation = document.getElementById("wms-confirmation");
 

@@ -83,42 +83,60 @@ quizQuestions.forEach(function (question) {
     }
 });
 
-// The letter of an option by its place in the list: the first = a, the second = b...
-// האות של אפשרות לפי המקום שלה ברשימה: הראשונה = a, השנייה = b...
-function getOptionLetter(index) {
-    return String.fromCharCode(97 + index);
+// The answer of a question or a part, as it is in the form now: the typed text, or a list of the values that were chosen.
+// Used for the submit here, and for saving the answers in quizStorage.js
+// התשובה של שאלה או חלק, כמו שהיא עכשיו בטופס: הטקסט שהוקלד, או רשימה של הערכים שנבחרו.
+// משמש להגשה כאן, ולשמירת התשובות בקובץ השמירה
+function readAnswer(item) {
+    if (isTypedAnswer(item)) {
+        return document.getElementById(item.id).value;
+    }
+
+    const chosenValues = [];
+    item.options.forEach(function (option) {
+        if (document.getElementById(item.id + "-" + option.value).checked) {
+            chosenValues.push(option.value);
+        }
+    });
+    return chosenValues;
+}
+
+// The letters of some of the options, by their place in the list: the first = a, the second = b... (for example "a,c")
+// האותיות של חלק מהאפשרויות, לפי המקום שלהן ברשימה: הראשונה = a, השנייה = b... (למשל "a,c")
+function getOptionLetters(options, values) {
+    const letters = [];
+    options.forEach(function (option, index) {
+        if (values.includes(option.value)) {
+            letters.push(String.fromCharCode(97 + index));
+        }
+    });
+    return letters.join(",");
 }
 
 // The correct answer in the LMS format: letters of the correct options, or the answer from the data
 // התשובה הנכונה בפורמט של המערכת: האותיות של האפשרויות הנכונות, או התשובה מקובץ הנתונים
 function getCorrectPattern(item) {
-    if (item.type === "number" || item.type === "text") {
+    if (isTypedAnswer(item)) {
         return String(item.answer);
     }
 
-    const letters = [];
-    item.options.forEach(function (option, index) {
+    const correctValues = [];
+    item.options.forEach(function (option) {
         if (option.correct) {
-            letters.push(getOptionLetter(index));
+            correctValues.push(option.value);
         }
     });
-    return letters.join(",");
+    return getOptionLetters(item.options, correctValues);
 }
 
 // What the learner answered, in the LMS format: the letters that were chosen, or the typed text
 // מה הלומד ענה, בפורמט של המערכת: האותיות שנבחרו, או הטקסט שהוקלד
 function getLearnerResponse(item) {
-    if (item.type === "number" || item.type === "text") {
-        return document.getElementById(item.id).value;
+    const answer = readAnswer(item);
+    if (isTypedAnswer(item)) {
+        return answer;
     }
-
-    const letters = [];
-    item.options.forEach(function (option, index) {
-        if (document.getElementById(item.id + "-" + option.value).checked) {
-            letters.push(getOptionLetter(index));
-        }
-    });
-    return letters.join(",");
+    return getOptionLetters(item.options, answer);
 }
 
 // The status the last check left on the feedback box (for example "quiz-feedback-partial" = "partial")
@@ -269,15 +287,11 @@ function getSavedMessage(allSaved, score) {
     return submitMessages.savedFailed;
 }
 
-// The current time in the LMS format HH:MM:SS
-// השעה הנוכחית בפורמט של המערכת: שעות:דקות:שניות
+// The current time in the LMS format (formatTime is in scorm.js)
+// השעה הנוכחית בפורמט של המערכת (פונקציית העיצוב של הזמן נמצאת בקובץ הסקורם)
 function getCurrentTime() {
     const now = new Date();
-    const parts = [now.getHours(), now.getMinutes(), now.getSeconds()];
-
-    return parts.map(function (number) {
-        return String(number).padStart(2, "0");
-    }).join(":");
+    return formatTime(now.getHours(), now.getMinutes(), now.getSeconds());
 }
 
 // Write one interaction at place n. Returns true only if every field was written

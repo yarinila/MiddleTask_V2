@@ -1,10 +1,10 @@
 // The summary of the quiz for download: after the submit a button appears, it fills the summary and opens the print window,
 // where the learner saves it as PDF (the CSS prints only the summary). Nothing is sent to the LMS or saved.
 // Uses what already exists: the questions (quizData.js), the answers (collectAnswers in quizStorage.js),
-// the score and the check results (quizSubmit.js), and the feedback that the check showed (quiz.js).
+// the score and the check results (quizSubmit.js), the feedback that the check showed (quiz.js), and the learner name (scorm.js).
 // הסיכום של הטופס להורדה: אחרי ההגשה מופיע כפתור, שממלא את הסיכום ופותח את חלון ההדפסה,
 // ושם הלומד שומר אותו כקובץ (העיצוב מדפיס רק את הסיכום). שום דבר לא נשלח למערכת ולא נשמר.
-// משתמש במה שכבר קיים: השאלות, התשובות, הציון ותוצאות הבדיקה, והמשוב שהבדיקה הציגה.
+// משתמש במה שכבר קיים: השאלות, התשובות, הציון ותוצאות הבדיקה, המשוב שהבדיקה הציגה, ושם הלומד.
 
 
 // =========================================================
@@ -18,12 +18,6 @@ const summaryContainer = document.getElementById("quiz-print-summary");
 // The page title, so it can come back after printing (while printing, the title is the name of the PDF file)
 // כותרת העמוד, כדי שתחזור אחרי ההדפסה (בזמן ההדפסה הכותרת היא שם קובץ ההורדה)
 const pageTitle = document.title;
-
-// The real learner name, read now while the connection is still open (after the submit it is closed).
-// Empty outside the LMS or when there is no name – then the name line is not shown
-// השם האמיתי של הלומד, נקרא עכשיו כשהחיבור עוד פתוח (אחרי ההגשה הוא נסגר).
-// ריק מחוץ למערכת או כשאין שם – ואז שורת השם לא מוצגת
-const summaryLearnerName = isLmsConnected ? formatLearnerName(scorm.get("cmi.core.student_name")) : "";
 
 // Add an element with plain text (textContent = typed text is shown as text, never as code)
 // הוספת אלמנט עם טקסט רגיל (טקסט שהוקלד מוצג כטקסט ולא כקוד)
@@ -40,7 +34,7 @@ function addSummaryElement(parent, tagName, text, className) {
 // The answer as text: number / text = what was typed; choices = the texts of the chosen options (not values or letters)
 // התשובה כטקסט: מספר או טקסט = מה שהוקלד; בחירה = הטקסטים של האפשרויות שנבחרו (לא ערכים ולא אותיות)
 function getAnswerText(item, answer) {
-    if (item.type === "number" || item.type === "text") {
+    if (isTypedAnswer(item)) {
         return answer;
     }
     const chosenValues = item.type === "radio" ? [answer] : answer;
@@ -91,8 +85,8 @@ function buildSummary() {
     addSummaryElement(summaryContainer, "h1", "סיכום הטופס המסכם: בודקים משלוח ומדווחים על אי־התאמה");
 
     const infoBox = addSummaryElement(summaryContainer, "div", "", "print-summary-info");
-    if (summaryLearnerName !== "") {
-        addTitledLine(infoBox, "שם:", summaryLearnerName);
+    if (learnerName !== "") {
+        addTitledLine(infoBox, "שם:", learnerName);
     }
     addTitledLine(infoBox, "תאריך ושעה:", dateText);
     addTitledLine(infoBox, "ציון:", score + ", " + (hasPassed ? "עבר" : "לא עבר") + " (ציון המעבר: " + passingScore + ")",
@@ -133,7 +127,7 @@ quizFinalSubmitButton.addEventListener("click", function () {
 // מסמנים שהעמוד מדפיס את הסיכום (העיצוב מסתיר את כל השאר), ופותחים את חלון ההדפסה
 document.getElementById("quiz-summary-download").addEventListener("click", function () {
     buildSummary();
-    document.title = summaryLearnerName !== "" ? "סיכום - " + summaryLearnerName : "סיכום";
+    document.title = learnerName !== "" ? "סיכום - " + learnerName : "סיכום";
     document.body.classList.add("is-printing-summary");
     window.print();
 });

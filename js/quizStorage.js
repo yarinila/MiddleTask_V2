@@ -1,12 +1,12 @@
 // Keeping the answers of the summary quiz after a refresh, or after leaving and coming back.
 // Inside the LMS the answers are kept in cmi.suspend_data, outside it in the browser's localStorage.
 // Only the answers are kept (not the feedback). The saved data is deleted on submit.
-// Loaded after quizSubmit.js: it uses the form, the flat list of questions (submitItems) and hasSubmitted,
+// Loaded after quizSubmit.js: it uses the form, the flat list of questions (submitItems), readAnswer and hasSubmitted,
 // and the helper functions in scorm.js (isLmsConnected, setLmsValue, saveLmsData, endLmsConnection).
 // שמירת התשובות של הטופס המסכם אחרי רענון, או אחרי יציאה וחזרה.
 // בתוך מערכת הלמידה התשובות נשמרות בשדה השמירה של המערכת, ומחוץ לה באחסון המקומי של הדפדפן.
 // נשמרות רק התשובות (לא המשוב). המידע השמור נמחק בהגשה.
-// נטען אחרי קובץ ההגשה: משתמש בטופס, ברשימה השטוחה של השאלות ובדגל ההגשה,
+// נטען אחרי קובץ ההגשה: משתמש בטופס, ברשימה השטוחה של השאלות, בקריאת התשובה ובדגל ההגשה,
 // ובפונקציות העזר שבקובץ הסקורם.
 
 
@@ -39,22 +39,12 @@ function collectAnswers() {
     const answers = {};
 
     submitItems.forEach(function (item) {
-        if (item.type === "number" || item.type === "text") {
-            answers[item.id] = document.getElementById(item.id).value;
-            return;
-        }
-
-        const checkedValues = [];
-        item.options.forEach(function (option) {
-            if (document.getElementById(item.id + "-" + option.value).checked) {
-                checkedValues.push(option.value);
-            }
-        });
+        const answer = readAnswer(item);
 
         if (item.type === "radio") {
-            answers[item.id] = checkedValues[0] || "";
+            answers[item.id] = answer[0] || "";
         } else {
-            answers[item.id] = checkedValues;
+            answers[item.id] = answer;
         }
     });
 
@@ -69,7 +59,7 @@ function restoreAnswers(answers) {
     submitItems.forEach(function (item) {
         const savedValue = answers[item.id];
 
-        if (item.type === "number" || item.type === "text") {
+        if (isTypedAnswer(item)) {
             if (typeof savedValue === "string") {
                 document.getElementById(item.id).value = savedValue;
             }

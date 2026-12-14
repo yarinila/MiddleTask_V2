@@ -29,6 +29,12 @@ const reportDamageInput = document.getElementById("report-damage-description");
 const reportExceptionRows = reportForm.querySelectorAll("[data-exception]");
 const reportHintButton = document.getElementById("report-hint");
 const reportSortedTag = document.getElementById("report-sorted-tag");
+const reportLabel = document.getElementById("report-package");
+
+// What is above the stages: the column of Tzachi, and the column of the progress circles
+// מה שנמצא מעל השלבים: העמודה של צחי, והעמודה של עיגולי ההתקדמות
+const gameHostColumn = document.getElementById("game-host-column");
+const gameProgressColumn = document.getElementById("game-progress-column");
 
 // The 6 report fields, in the order of the screen
 // 6 שדות הדיווח, לפי הסדר במסך
@@ -136,14 +142,11 @@ function showReport() {
     const gamePackage = gameSortedPackages[currentReportIndex];
     const pileName = gamePackage.problems.length > 0 ? "problem" : "ok";
 
-    const counterText = reportMessages.counter
-        .replace("{current}", currentReportIndex + 1)
-        .replace("{total}", gameSortedPackages.length);
-    showGameProgress(currentReportIndex + 1, gameSortedPackages.length, counterText);
+    showGameProgress(currentReportIndex + 1, gameSortedPackages.length, reportMessages.counter);
     reportSortedTag.dataset.pile = pileName;
     reportSortedTag.textContent = reportMessages.sortedTo
         .replace("{pile}", reportMessages.pileNames[pileName]);
-    document.getElementById("report-package").innerHTML = buildPackageLabel(gamePackage.label);
+    reportLabel.innerHTML = buildPackageLabel(gamePackage.label);
 
     reportForm.reset();
     isReportOrderFound = false;
@@ -163,8 +166,6 @@ function showReport() {
 // רק בטלפון (כשהמדבקה מרחפת, לפי העיצוב): אסור ששדה יסתתר מתחת למדבקה המרחפת.
 // כשהשדה שבפוקוס מוסתר מתחתיה, או כשהמקלדת של הטלפון פתוחה ומקלידים,
 // הדף נגלל כך שהשדה נמצא בדיוק מתחת למדבקה
-const gameLayout = document.querySelector(".game-layout");
-const reportLabel = document.getElementById("report-package");
 const FIELD_NAME_SPACE = 36;
 
 // The keyboard is open when the visible part of the screen is much lower than the page area (and the page is not zoomed)
@@ -235,10 +236,8 @@ window.visualViewport.addEventListener("resize", function () {
 // הרוחב של מה שמעל השלב (רשת של בוטסטרפ): בשלב המיון צחי ברוחב של העמדה וההתקדמות מעל הזמנת הרכש;
 // בשלב הדיווח צחי ברוחב של מסך המערכת וההתקדמות מעל המדבקה (מ־1200 פיקסלים העמודות של הדיווח הן 8 ו־4)
 function setReportLayout(isReport) {
-    const hostColumn = document.getElementById("game-host-column");
-    const progressColumn = document.getElementById("game-progress-column");
-    hostColumn.classList.toggle("col-xl-8", isReport);
-    progressColumn.classList.toggle("col-xl-4", isReport);
+    gameHostColumn.classList.toggle("col-xl-8", isReport);
+    gameProgressColumn.classList.toggle("col-xl-4", isReport);
 }
 
 // The place of the pile tag: under the progress strip, and on a phone in the row of the "view the carton" button (before it),
@@ -249,7 +248,7 @@ function placeSortedTag() {
     if (phoneScreen.matches) {
         document.getElementById("report-carton-row").prepend(reportSortedTag);
     } else {
-        document.getElementById("game-progress-column").append(reportSortedTag);
+        gameProgressColumn.append(reportSortedTag);
     }
 }
 
@@ -283,7 +282,7 @@ cartonModalElement.addEventListener("hidden.bs.modal", function () {
 // (כפתור הצליל שבפס הוא אותו כפתור כמו במיון, ולכן הצלילים נשארים פועלים או כבויים). הדף נגלל לראש המשחק (צחי וההתקדמות),
 // והפוקוס עובר לכותרת המערכת בלי לגלול שוב (כדי שבטלפון הדף לא יקפוץ למטה אחרי המדבקה)
 document.getElementById("game-to-report").addEventListener("click", function () {
-    document.getElementById("game-transition").hidden = true;
+    gameTransitionCard.hidden = true;
     reportStage.hidden = false;
     reportSortedTag.hidden = false;
     setReportLayout(true);
@@ -536,8 +535,8 @@ const gameEndCard = document.getElementById("game-end");
 // Tzachi with his bubble, and the progress next to him: hidden on the end screen (Bootstrap d-none), so only the summary is seen
 // צחי עם הבועה שלו, וההתקדמות שלידו: מוסתרים במסך הסיום (מחלקה של בוטסטרפ), כדי שיראו רק את הסיכום
 function setGameHostHidden(isHidden) {
-    document.getElementById("game-host-column").classList.toggle("d-none", isHidden);
-    document.getElementById("game-progress-column").classList.toggle("d-none", isHidden);
+    gameHostColumn.classList.toggle("d-none", isHidden);
+    gameProgressColumn.classList.toggle("d-none", isHidden);
 }
 
 // Hide the report stage (and its pile tag) and show the summary of the shift. The focus moves to the summary, so screen readers read it
@@ -571,6 +570,6 @@ document.getElementById("game-replay").addEventListener("click", function () {
     setReportLayout(false);
     setGameHostHidden(false);
     startSorting();
-    document.getElementById("game-open-button").focus({ preventScroll: phoneScreen.matches });
+    gameOpenButton.focus({ preventScroll: phoneScreen.matches });
     scrollToGameTop();
 });

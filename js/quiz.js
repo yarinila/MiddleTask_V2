@@ -13,6 +13,14 @@
 //    (היא לא מכניסה אותה לעמוד, רק מחזירה את הקוד שלה כטקסט; חלק 4 מכניס הכל לעמוד)
 // =========================================================
 
+// true when the answer is typed (a number or a text field), and not chosen from options.
+// Used in the whole quiz: building, submitting, saving and the summary
+// אמת כשהתשובה מוקלדת (שדה מספר או טקסט), ולא נבחרת מתוך אפשרויות.
+// משמש בכל הטופס: בנייה, הגשה, שמירה וסיכום
+function isTypedAnswer(item) {
+    return item.type === "number" || item.type === "text";
+}
+
 // Answer options (checkboxes or radio buttons) with Bootstrap form-check.
 // groupId = the name that connects the options of the same question
 // אפשרויות תשובה (תיבות סימון או כפתורי בחירה) בעיצוב של בוטסטרפ.
@@ -97,7 +105,7 @@ function buildPart(part) {
     // maxlength 255 = the most the LMS keeps in an answer, so a long answer is never cut silently (works on text fields only)
     // שדה מספר או טקסט: תווית שמחוברת לשדה, והמשוב מחובר לשדה (כדי שקורא המסך יקריא אותו עם השדה).
     // מגבלת 255 תווים = המקסימום שהמערכת שומרת בתשובה, כדי שתשובה ארוכה לא תיחתך בשקט (פועל רק על שדות טקסט)
-    if (part.type === "number" || part.type === "text") {
+    if (isTypedAnswer(part)) {
         return `
             <div class="quiz-part">
                 <label class="form-label" for="${part.id}">${part.label}</label>
@@ -182,7 +190,7 @@ function buildQuestion(question) {
     let fieldParts = "";
     let choiceParts = "";
     question.parts.forEach(function (part) {
-        if (part.type === "number" || part.type === "text") {
+        if (isTypedAnswer(part)) {
             fieldParts += `<div class="col-sm-6">${buildPart(part)}</div>`;
         } else {
             choiceParts += buildPart(part);
@@ -215,10 +223,10 @@ function buildQuestion(question) {
 // 4. בניית הטופס כולו כשהעמוד נטען
 // =========================================================
 
-// Find the empty place for the questions and the submit button
-// מוצאים את המקום הריק לשאלות ואת כפתור השליחה
+// Find the empty place for the questions and the "check answers" button
+// מוצאים את המקום הריק לשאלות ואת כפתור "בדיקת תשובות"
 const quizQuestionsContainer = document.getElementById("quiz-questions");
-const quizSubmitButton = document.getElementById("quiz-submit");
+const quizCheckButton = document.getElementById("quiz-submit");
 
 // Build all the questions, one after the other, and put them in the empty place
 // בונים את כל השאלות אחת אחרי השנייה, ומכניסים אותן למקום הריק
@@ -230,7 +238,7 @@ quizQuestionsContainer.innerHTML = quizHtml;
 
 // The button text comes from the data file
 // הטקסט של הכפתור מגיע מקובץ הנתונים
-quizSubmitButton.textContent = quizMessages.submitButton;
+quizCheckButton.textContent = quizMessages.submitButton;
 
 
 // =========================================================

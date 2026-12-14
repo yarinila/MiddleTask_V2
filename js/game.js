@@ -158,8 +158,11 @@ function buildCarton(gamePackage) {
 // המקום של החבילה הנוכחית ברשימה (הרשימה מתחילה מ-0, ולכן חבילה 1 נמצאת במקום 0)
 let currentPackageIndex = 0;
 
-// The places in the HTML that the JS uses
-// המקומות בקובץ העמוד שהקוד משתמש בהם
+// The places in the HTML that the JS uses (gameReport.js uses them too)
+// המקומות בקובץ העמוד שהקוד משתמש בהם (גם קובץ הדיווח משתמש בהם)
+const gameLayout = document.querySelector(".game-layout");
+const gameSortingStage = document.getElementById("game-sorting-stage");
+const gameTransitionCard = document.getElementById("game-transition");
 const gameStation = document.getElementById("game-station");
 const gameCartonPlace = document.getElementById("game-carton");
 const gameOrderPlace = document.getElementById("game-order");
@@ -168,13 +171,15 @@ const gameProgress = document.getElementById("game-progress");
 
 // The numbered progress circles (the same design as the guided walkthrough): one circle for each package or report, with its number inside.
 // The circles up to the current one are full, and the current one is bigger. total = 0 removes the circles (the end screen).
-// counterText ("package 2 of 6") is what screen readers say; the numbers in the circles are only for the eye.
+// counterTemplate is the text for screen readers, from the data file: {current} and {total} are replaced here with the numbers
+// ("package 2 of 6"); the numbers in the circles are only for the eye.
 // gameReport.js calls it too, for the reports
 // עיגולי ההתקדמות הממוספרים (אותו עיצוב כמו בסיור המודרך): עיגול לכל חבילה או דיווח, עם המספר שלו בפנים.
 // העיגולים עד הנוכחי מלאים, והנוכחי גדול יותר. סך הכול 0 מוחק את העיגולים (מסך הסיום).
-// טקסט המונה ("חבילה 2 מתוך 6") הוא מה שקורא המסך אומר; המספרים בעיגולים רק לעין.
+// תבנית המונה היא הטקסט של קורא המסך, מקובץ הנתונים: כאן מחליפים את המקומות של הנוכחי ושל הסך הכול במספרים
+// ("חבילה 2 מתוך 6"); המספרים בעיגולים רק לעין.
 // גם קובץ הדיווח קורא לה, בשביל הדיווחים
-function showGameProgress(current, total, counterText) {
+function showGameProgress(current, total, counterTemplate) {
     let dots = "";
     for (let dotNumber = 1; dotNumber <= total; dotNumber++) {
         const doneClass = dotNumber <= current ? " is-done" : "";
@@ -185,7 +190,9 @@ function showGameProgress(current, total, counterText) {
     gameProgress.hidden = total === 0;
     gameProgress.setAttribute("aria-valuenow", current);
     gameProgress.setAttribute("aria-valuemax", total);
-    gameProgress.setAttribute("aria-valuetext", counterText);
+    gameProgress.setAttribute("aria-valuetext", counterTemplate
+        .replace("{current}", current)
+        .replace("{total}", total));
 }
 
 // How long a carton move takes (arriving, flying to a pile, shaking) – the same as --duration-slow in the CSS
@@ -244,13 +251,7 @@ function placeCarton(gamePackage) {
 function showPackage() {
     const gamePackage = gamePackages[currentPackageIndex];
 
-    // The progress circles, and the counter text from the data file for screen readers (replace {current} and {total} with numbers)
-    // עיגולי ההתקדמות, וטקסט המונה מקובץ הנתונים בשביל קורא המסך (מחליפים את המקומות של החבילה הנוכחית ושל הסך הכול במספרים)
-    const counterText = gameMessages.counter
-        .replace("{current}", currentPackageIndex + 1)
-        .replace("{total}", gamePackages.length);
-    showGameProgress(currentPackageIndex + 1, gamePackages.length, counterText);
-
+    showGameProgress(currentPackageIndex + 1, gamePackages.length, gameMessages.counter);
     placeCarton(gamePackage);
     gameOrderPlace.innerHTML = buildPurchaseOrder(gamePackage.order);
     document.getElementById("game-mobile-label").innerHTML = buildPackageLabel(gamePackage.label);
@@ -280,7 +281,7 @@ function showPackage() {
 const gameTabButtons = document.querySelectorAll(".game-tab");
 
 function showMobileTab(tabName) {
-    document.getElementById("game-sorting-stage").dataset.tab = tabName;
+    gameSortingStage.dataset.tab = tabName;
     gameTabButtons.forEach(function (button) {
         button.setAttribute("aria-pressed", button.dataset.tab === tabName);
     });
@@ -786,7 +787,7 @@ const phoneScreen = window.matchMedia("(max-width: 767.98px)");
 
 function scrollToGameTop() {
     if (phoneScreen.matches) {
-        document.querySelector(".game-layout").scrollIntoView({ block: "start" });
+        gameLayout.scrollIntoView({ block: "start" });
     }
 }
 
@@ -795,10 +796,9 @@ function scrollToGameTop() {
 // בין השלבים: מסתירים את שלב המיון, מציגים את ההודעה "המסוע נעצר", וצחי אומר את המשפט שלו.
 // הפוקוס עובר להודעה, כדי שקורא המסך יקריא אותה
 function showTransition() {
-    document.getElementById("game-sorting-stage").hidden = true;
-    const transitionCard = document.getElementById("game-transition");
-    transitionCard.hidden = false;
-    transitionCard.focus({ preventScroll: phoneScreen.matches });
+    gameSortingStage.hidden = true;
+    gameTransitionCard.hidden = false;
+    gameTransitionCard.focus({ preventScroll: phoneScreen.matches });
     scrollToGameTop();
     tzachiSays(null, gameMessages.toReport);
 }
@@ -815,7 +815,7 @@ function startSorting() {
     document.querySelectorAll(".game-pile-stack").forEach(function (stack) {
         stack.innerHTML = "";
     });
-    document.getElementById("game-sorting-stage").hidden = false;
+    gameSortingStage.hidden = false;
     tzachiSays(null, gameMessages.welcome);
     showPackage();
 }

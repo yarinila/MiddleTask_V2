@@ -35,6 +35,12 @@ let wasAlreadyPassed = false;
 // מתי נפתח החיבור (באלפיות שנייה) – משמש לחישוב זמן הסשן
 let sessionStartTime = 0;
 
+// The real learner name, read once when the page loads (after the submit the connection is closed). The summary uses it too.
+// Empty outside the LMS, or when the LMS has no name
+// השם האמיתי של הלומד, נקרא פעם אחת כשהעמוד נטען (אחרי ההגשה החיבור נסגר). גם הסיכום משתמש בו.
+// ריק מחוץ למערכת, או כשאין שם במערכת
+let learnerName = "";
+
 
 // =========================================================
 // 2. Opening and closing the connection
@@ -131,15 +137,15 @@ function formatLearnerName(rawName) {
     return (firstName + " " + lastName).trim();
 }
 
-// Put the name in the page title. Without a name the default text from the HTML stays.
+// Read the name, keep it, and put it in the page title. Without a name the default text from the HTML stays.
 // textContent = the name is shown as plain text, never as code.
-// מכניסים את השם לכותרת העמוד. בלי שם נשאר טקסט ברירת המחדל מהעמוד.
+// קוראים את השם, שומרים אותו, ומכניסים אותו לכותרת העמוד. בלי שם נשאר טקסט ברירת המחדל מהעמוד.
 // השם מוצג כטקסט רגיל בלבד, ולא כקוד.
 function showLearnerName() {
     if (!isLmsConnected) {
         return;
     }
-    const learnerName = formatLearnerName(scorm.get("cmi.core.student_name"));
+    learnerName = formatLearnerName(scorm.get("cmi.core.student_name"));
 
     if (learnerName !== "") {
         document.getElementById("learner-name").textContent = learnerName;
@@ -217,19 +223,21 @@ function saveLmsData() {
     return success;
 }
 
-// The time since the connection was opened, in the SCORM 1.2 format HH:MM:SS
-// הזמן מאז שהחיבור נפתח, בפורמט של סקורם: שעות:דקות:שניות
-function getSessionTime() {
-    const totalSeconds = Math.floor((Date.now() - sessionStartTime) / 1000);
-    const parts = [
-        Math.floor(totalSeconds / 3600),
-        Math.floor((totalSeconds % 3600) / 60),
-        totalSeconds % 60
-    ];
-
-    return parts.map(function (number) {
+// Hours, minutes and seconds in the SCORM 1.2 format HH:MM:SS (for example 01:05:09).
+// Used for the session time here, and for the submit time in quizSubmit.js
+// שעות, דקות ושניות בפורמט של סקורם (למשל 01:05:09).
+// משמש לזמן הסשן כאן, ולשעת ההגשה בקובץ ההגשה
+function formatTime(hours, minutes, seconds) {
+    return [hours, minutes, seconds].map(function (number) {
         return String(number).padStart(2, "0");
     }).join(":");
+}
+
+// The time since the connection was opened
+// הזמן מאז שהחיבור נפתח
+function getSessionTime() {
+    const totalSeconds = Math.floor((Date.now() - sessionStartTime) / 1000);
+    return formatTime(Math.floor(totalSeconds / 3600), Math.floor((totalSeconds % 3600) / 60), totalSeconds % 60);
 }
 
 // Write the session time. Returns true when the write succeeded
