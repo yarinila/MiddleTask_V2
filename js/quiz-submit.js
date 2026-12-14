@@ -24,7 +24,7 @@ const interactionIds = {
     "q3-description": "Q3_4_exception_description"
 };
 
-// The interaction type in the LMS for each type of question in quizData.js
+// The interaction type in the LMS for each type of question in quiz-data.js
 // סוג האינטראקציה במערכת לכל סוג שאלה בקובץ נתוני הבוחן
 const interactionTypes = {
     checkbox: "choice",
@@ -84,7 +84,7 @@ quizQuestions.forEach(function (question) {
 });
 
 // The answer of a question or a part, as it is in the form now: the typed text, or a list of the values that were chosen.
-// Used for the submit here, and for saving the answers in quizStorage.js
+// Used for the submit here, and for saving the answers in quiz-storage.js
 // התשובה של שאלה או חלק, כמו שהיא עכשיו בטופס: הטקסט שהוקלד, או רשימה של הערכים שנבחרו.
 // משמש להגשה כאן, ולשמירת התשובות בקובץ השמירה
 function readAnswer(item) {
@@ -239,7 +239,7 @@ function calculateScore(results) {
 }
 
 // Lock the whole form after the submit: every field and both buttons (the feedback stays on screen).
-// The buttons of the floating delivery note (phone, js/quizNote.js) are not locked, so the note can be read together with the feedback
+// The buttons of the floating delivery note (phone, js/quiz-note.js) are not locked, so the note can be read together with the feedback
 // נעילת כל הטופס אחרי ההגשה: כל השדות ושני הכפתורים (המשוב נשאר על המסך).
 // הכפתורים של תעודת המשלוח המרחפת (בטלפון) לא ננעלים, כדי שאפשר יהיה לקרוא את התעודה יחד עם המשוב
 function lockQuizForm() {
@@ -327,7 +327,7 @@ function submitQuiz() {
     hasSubmitted = true;
     lockQuizForm();
 
-    // Delete the saved answers (quizStorage.js), so a new attempt starts empty
+    // Delete the saved answers (quiz-storage.js), so a new attempt starts empty
     // מחיקת התשובות השמורות, כדי שניסיון חדש יתחיל ריק
     clearSavedAnswers();
 

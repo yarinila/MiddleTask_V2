@@ -3,7 +3,7 @@
 ## 1. הקשר
 
 - האתר הוא יחידת לימוד קיימת עם שאלון. צריך לחבר אותה ל-Moodle כחבילת SCORM 1.2.
-- ספריית העזר נמצאת ב-js/SCORM_API_wrapper.js ועדיין לא נטענת. השאלות ב-js/quizData.js, והטופס נבנה ב-js/quiz.js. `imsmanifest.xml` נמצא בשורש הפרויקט.
+- ספריית העזר נמצאת ב-js/SCORM_API_wrapper.js ועדיין לא נטענת. השאלות ב-js/quiz-data.js, והטופס נבנה ב-js/quiz.js. `imsmanifest.xml` נמצא בשורש הפרויקט.
 - האתר צריך לעבוד גם מחוץ ל-LMS (פתיחה מקומית, GitHub Pages) עם חיווי מתאים.
 
 ## 2. אילוצים

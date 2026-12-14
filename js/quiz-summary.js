@@ -1,7 +1,7 @@
 // The summary of the quiz for download: after the submit a button appears, it fills the summary and opens the print window,
 // where the learner saves it as PDF (the CSS prints only the summary). Nothing is sent to the LMS or saved.
-// Uses what already exists: the questions (quizData.js), the answers (collectAnswers in quizStorage.js),
-// the score and the check results (quizSubmit.js), the feedback that the check showed (quiz.js), and the learner name (scorm.js).
+// Uses what already exists: the questions (quiz-data.js), the answers (collectAnswers in quiz-storage.js),
+// the score and the check results (quiz-submit.js), the feedback that the check showed (quiz.js), and the learner name (scorm.js).
 // הסיכום של הטופס להורדה: אחרי ההגשה מופיע כפתור, שממלא את הסיכום ופותח את חלון ההדפסה,
 // ושם הלומד שומר אותו כקובץ (העיצוב מדפיס רק את הסיכום). שום דבר לא נשלח למערכת ולא נשמר.
 // משתמש במה שכבר קיים: השאלות, התשובות, הציון ותוצאות הבדיקה, המשוב שהבדיקה הציגה, ושם הלומד.
@@ -111,7 +111,7 @@ function buildSummary() {
 // 2. אירועים
 // =========================================================
 
-// After "Submit" – this listener runs after the submit in quizSubmit.js (it was added after it).
+// After "Submit" – this listener runs after the submit in quiz-submit.js (it was added after it).
 // The button appears only if the submit really happened
 // אחרי "הגשה" – המאזין הזה רץ אחרי ההגשה בקובץ ההגשה (כי הוא נוסף אחריו).
 // הכפתור מופיע רק אם ההגשה באמת קרתה

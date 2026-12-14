@@ -1,5 +1,5 @@
 // The summary quiz (section 5)
-// The questions are NOT written in the HTML – this file builds them from the data in quizData.js.
+// The questions are NOT written in the HTML – this file builds them from the data in quiz-data.js.
 // Parts 1-4: building the form when the page loads. Parts 5-7: checking the answers and showing feedback.
 // הטופס המסכם (מקטע 5)
 // השאלות לא כתובות בקובץ העמוד – הקובץ הזה בונה אותן מהנתונים שבקובץ נתוני הבוחן.
@@ -180,7 +180,7 @@ function buildQuestion(question) {
     // Question 3 type: a group of parts, with the delivery note.
     // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note),
     // and the parts scroll inside their own area, so the whole note is always seen (css/style.css). On a tablet the note comes first, then the parts.
-    // On a phone this note is hidden (Bootstrap d-none d-md-block), and js/quizNote.js shows a floating note instead.
+    // On a phone this note is hidden (Bootstrap d-none d-md-block), and js/quiz-note.js shows a floating note instead.
     // The short fields (number and text) are side by side in a Bootstrap row, and the choice parts come after them, each in a full row
     // סוג שאלה 3: קבוצה של חלקים, עם תעודת המשלוח.
     // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה),

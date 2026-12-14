@@ -1,5 +1,5 @@
 // Connection to the LMS (SCORM 1.2): connecting, the learner name, working outside the LMS,
-// and the helper functions that the submit (quizSubmit.js) uses to write data and close the connection.
+// and the helper functions that the submit (quiz-submit.js) uses to write data and close the connection.
 // Uses the helper library in SCORM_API_wrapper.js (pipwerks), which must be loaded before this file.
 // חיבור למערכת הלמידה: פתיחת קשר, שם הלומד, עבודה מחוץ למערכת,
 // ופונקציות העזר שההגשה משתמשת בהן כדי לכתוב נתונים ולסגור את החיבור.
@@ -176,7 +176,7 @@ function showConnectionNotice() {
 
 
 // =========================================================
-// 6. Reading and writing data – used by the submit (quizSubmit.js).
+// 6. Reading and writing data – used by the submit (quiz-submit.js).
 //    Every function checks the connection first, so nothing breaks outside the LMS.
 // 6. קריאה וכתיבה של נתונים – משמש את ההגשה (קובץ ההגשה).
 //    כל פונקציה בודקת קודם את החיבור, כדי ששום דבר לא יישבר מחוץ למערכת.
@@ -224,7 +224,7 @@ function saveLmsData() {
 }
 
 // Hours, minutes and seconds in the SCORM 1.2 format HH:MM:SS (for example 01:05:09).
-// Used for the session time here, and for the submit time in quizSubmit.js
+// Used for the session time here, and for the submit time in quiz-submit.js
 // שעות, דקות ושניות בפורמט של סקורם (למשל 01:05:09).
 // משמש לזמן הסשן כאן, ולשעת ההגשה בקובץ ההגשה
 function formatTime(hours, minutes, seconds) {

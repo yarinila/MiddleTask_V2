@@ -99,7 +99,7 @@ smallScreenQuery.addEventListener("change", updateExplanationsForScreen);
 // =========================================================
 
 // The texts of the 4 steps (guideSteps), of the exception types (guideExceptionTexts) and the sample order (guideOrder)
-// are in js/guideData.js
+// are in js/guide-data.js
 // הטקסטים של 4 השלבים, של סוגי החריגה וההזמנה לדוגמה נמצאים בקובץ נתוני המדריך
 
 // The current step (starts at 1), and what the learner already did: searched the order, checked the exception types, confirmed the report

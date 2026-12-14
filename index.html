@@ -27,7 +27,7 @@
 
     <!-- The sun display (strong contrast): here and not at the end of the page, so the saved choice works before the page is drawn -->
     <!-- התצוגה לשמש (ניגודיות חזקה): כאן ולא בסוף העמוד, כדי שהבחירה השמורה תפעל לפני שהדף מצויר -->
-    <script src="js/sunMode.js"></script>
+    <script src="js/sun-mode.js"></script>
 </head>
 
 <!-- Scrollspy: Bootstrap marks the nav link of the section currently on screen.
@@ -56,7 +56,7 @@
 
                 <!-- The sun display button (strong contrast): always seen, also when the menu is closed. A sun icon with text on a large screen, and only the icon on a smaller one
                      (Bootstrap d-none d-lg-inline; aria-label = screen readers always hear the name). order-lg-last = at the end of the menu on a large screen.
-                     aria-pressed = on / off (js/sunMode.js) -->
+                     aria-pressed = on / off (js/sun-mode.js) -->
                 <!-- כפתור התצוגה לשמש (ניגודיות חזקה): נראה תמיד, גם כשהתפריט סגור. אייקון של שמש עם טקסט במסך גדול, ורק האייקון במסך קטן יותר
                      (מחלקות של בוטסטרפ; קורא מסך תמיד שומע את השם). במסך גדול הוא בסוף התפריט.
                      הסימון של לחוץ = דולק או כבוי (קובץ התצוגה לשמש) -->
@@ -248,8 +248,8 @@
 
                 <!-- Phone only (d-md-none): a video about the shipping label, instead of the interactive label. Browser controls, no autoplay, and a cover picture until played -->
                 <!-- רק בטלפון: סרטון על מדבקת המשלוח, במקום המדבקה האינטראקטיבית. פקדי הדפדפן, בלי הפעלה אוטומטית, ותמונת שער עד שמפעילים -->
-                <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/shipunglable_cover_mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
-                    <source src="assets/videos/shippingLabel_mobile.mp4" type="video/mp4">
+                <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/shipping-label-cover-mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                    <source src="assets/videos/shipping-label-mobile.mp4" type="video/mp4">
                     הדפדפן שלך לא תומך בהצגת סרטונים.
                 </video>
 
@@ -267,8 +267,8 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
                             </div>
                             <div class="modal-body">
-                                <video class="guide-video" id="label-video" controls preload="none" poster="assets/images/cover/shipunglable_cover_regular.png" aria-label="סרטון הסבר: מדבקת המשלוח">
-                                    <source src="assets/videos/shippingLabel_optional.mp4" type="video/mp4">
+                                <video class="guide-video" id="label-video" controls preload="none" poster="assets/images/cover/shipping-label-cover-regular.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                                    <source src="assets/videos/shipping-label-regular.mp4" type="video/mp4">
                                     הדפדפן שלך לא תומך בהצגת סרטונים.
                                 </video>
                             </div>
@@ -298,12 +298,12 @@
                         <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון.
                              שני נגנים, לכל אחד סרטון ותמונת שער משלו (מוצגת עד שמפעילים): גרסת הטלפון רק בטלפון,
                              והגרסה הרגילה מטאבלט ומעלה. הנגן המוסתר לא מוצג ולא מוקרא לקורא מסך -->
-                        <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/check_cover_mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
-                            <source src="assets/videos/check_mobile.mp4" type="video/mp4">
+                        <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/check-cover-mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                            <source src="assets/videos/check-mobile.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
                         </video>
-                        <video class="guide-video d-none d-md-block" controls preload="metadata" poster="assets/images/cover/check_cover_regular.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
-                            <source src="assets/videos/check_regular.mp4" type="video/mp4">
+                        <video class="guide-video d-none d-md-block" controls preload="metadata" poster="assets/images/cover/check-cover-regular.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                            <source src="assets/videos/check-regular.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
                         </video>
 
@@ -413,7 +413,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Step 2: the order details (item code, product type, ordered quantity). The JS writes them from js/guideData.js when the page loads,
+                                    <!-- Step 2: the order details (item code, product type, ordered quantity). The JS writes them from js/guide-data.js when the page loads,
                                          but they are invisible (Bootstrap invisible) until the search – so the table keeps its height and nothing jumps -->
                                     <!-- שלב 2: פרטי ההזמנה (מק"ט, סוג המוצר, הכמות שהוזמנה). הקוד כותב אותם מקובץ נתוני המדריך כשהעמוד נטען,
                                          אבל הם בלתי נראים עד החיפוש – כך שהטבלה שומרת על הגובה שלה ושום דבר לא קופץ -->
@@ -514,7 +514,7 @@
             </div>
         </section>
 
-        <!-- Section 4: game – inspect the packages on the conveyor. The packages are shown by js/game.js from the data in js/gameData.js -->
+        <!-- Section 4: game – inspect the packages on the conveyor. The packages are shown by js/game.js from the data in js/game-data.js -->
         <!-- מקטע 4: משחק – בודקים את החבילות על המסוע. החבילות מוצגות על ידי קובץ המשחק מתוך הנתונים שבקובץ נתוני המשחק -->
         <section id="game" class="py-5 pt-lg-4 border-top border-3" aria-labelledby="game-title">
             <!-- The full width of the screen, like the menu and all the sections (Bootstrap fluid container) -->
@@ -708,7 +708,7 @@
                         </div>
 
                         <!-- ===== Stage 2: reporting in the warehouse system (WMS simulation). The same screen and the same steps as the sample of section 3
-                             (the same wms classes), but with real fields. Built and checked by js/gameReport.js ===== -->
+                             (the same wms classes), but with real fields. Built and checked by js/game-report.js ===== -->
                         <!-- ===== שלב 2: דיווח במערכת המחסן (הדמיה). אותו מסך ואותם שלבים כמו הדוגמה של מקטע 3
                              (אותן מחלקות), אבל עם שדות אמיתיים. הקובץ של הדיווח בונה ובודק אותו ===== -->
                         <div class="game-report" id="game-report-stage" hidden>
@@ -905,7 +905,7 @@
             </div>
         </section>
 
-        <!-- Section 5: summary quiz – the questions are built by js/quiz.js from the data in js/quizData.js -->
+        <!-- Section 5: summary quiz – the questions are built by js/quiz.js from the data in js/quiz-data.js -->
         <!-- מקטע 5: טופס מסכם – השאלות נבנות על ידי קובץ הבוחן מתוך הנתונים שבקובץ נתוני הבוחן -->
         <section id="summary-quiz" class="py-5 pt-lg-4 border-top border-3 bg-body-tertiary" aria-labelledby="summary-quiz-title">
             <div class="container-fluid px-lg-5">
@@ -913,7 +913,7 @@
 
                 <!-- Phone only (Bootstrap d-md-none): the floating delivery note of question 3 – a bar, and the note under it. It stays under the menu when scrolling.
                      The bar opens and closes the note (Bootstrap collapse), and its second button shows the note in full screen (Bootstrap modal).
-                     The questions are built by the JS, so js/quizNote.js fills the note and moves it all from here into question 3 -->
+                     The questions are built by the JS, so js/quiz-note.js fills the note and moves it all from here into question 3 -->
                 <!-- רק בטלפון (מחלקה של בוטסטרפ): תעודת המשלוח המרחפת של שאלה 3 – פס, ומתחתיו התעודה. היא נשארת מתחת לתפריט כשגוללים.
                      הפס פותח וסוגר את התעודה (רכיב הקיפול של בוטסטרפ), והכפתור השני שבו מציג אותה במסך מלא (חלונית של בוטסטרפ).
                      הקוד בונה את השאלות, ולכן הקוד של התעודה ממלא אותה ומעביר את הכול מכאן לתוך שאלה 3 -->
@@ -976,7 +976,7 @@
                         <!-- כפתור בדיקת התשובות (הטקסט מגיע מקובץ הנתונים) -->
                         <button type="submit" class="btn btn-lg btn-beam" id="quiz-submit">בדיקת תשובות</button>
 
-                        <!-- Submit button: type="button" so it does not run the check. Locked until a check where all the fields were filled (js/quizSubmit.js) -->
+                        <!-- Submit button: type="button" so it does not run the check. Locked until a check where all the fields were filled (js/quiz-submit.js) -->
                         <!-- כפתור ההגשה: מסוג כפתור רגיל כדי שלא יפעיל את הבדיקה. נעול עד בדיקה שבה כל השדות מולאו (קובץ ההגשה) -->
                         <button type="button" class="btn btn-lg btn-beam" id="quiz-final-submit" aria-describedby="quiz-final-hint" disabled>הגשה</button>
                     </div>
@@ -992,7 +992,7 @@
                     <div id="quiz-final-message" role="status" tabindex="-1"></div>
                 </form>
 
-                <!-- Download summary: hidden until the submit (js/quizSummary.js). Outside the form, so locking the form does not lock it.
+                <!-- Download summary: hidden until the submit (js/quiz-summary.js). Outside the form, so locking the form does not lock it.
                      The button opens the print window, and there the learner saves as PDF -->
                 <!-- הורדת סיכום: מוסתר עד ההגשה. מחוץ לטופס, כדי שנעילת הטופס לא תנעל אותו.
                      הכפתור פותח את חלון ההדפסה, ושם הלומד שומר את הסיכום כקובץ -->
@@ -1005,7 +1005,7 @@
 
     </main>
 
-    <!-- The summary for printing: empty and never shown on screen. js/quizSummary.js fills it before printing.
+    <!-- The summary for printing: empty and never shown on screen. js/quiz-summary.js fills it before printing.
          Outside main, because when printing the summary everything else in the body is hidden (css/style.css, part 10) -->
     <!-- הסיכום להדפסה: ריק ולא מוצג אף פעם במסך. הקוד ממלא אותו לפני ההדפסה.
          מחוץ לתוכן הראשי, כי בהדפסת הסיכום כל השאר בעמוד מוסתר (קובץ העיצוב, חלק 10) -->
@@ -1022,38 +1022,38 @@
 
     <!-- Our site script: first the texts of the guide in section 3, then the code (must come after Bootstrap, because it uses it) -->
     <!-- קובץ הקוד שלנו: קודם הטקסטים של המדריך במקטע 3, ואחריהם הקוד (חייב לבוא אחרי בוטסטרפ, כי הוא משתמש בו) -->
-    <script src="js/guideData.js"></script>
+    <script src="js/guide-data.js"></script>
     <script src="js/main.js"></script>
 
     <!-- The quiz: first the data (questions, answers, feedback), then the code that builds and checks the form -->
     <!-- הבוחן: קודם הנתונים (שאלות, תשובות, משוב), ואחר כך הקוד שבונה ובודק את הטופס -->
-    <script src="js/quizData.js"></script>
+    <script src="js/quiz-data.js"></script>
     <script src="js/quiz.js"></script>
 
     <!-- The floating delivery note of question 3 on a phone (after quiz.js, because it uses its document builder) -->
     <!-- תעודת המשלוח המרחפת של שאלה 3 בטלפון (אחרי קובץ הבוחן, כי הוא משתמש בפונקציה שבונה ממנו מסמך) -->
-    <script src="js/quizNote.js"></script>
+    <script src="js/quiz-note.js"></script>
 
     <!-- The submit button and sending the answers to the LMS (after quiz.js, because it reads the result of its check) -->
     <!-- כפתור ההגשה ושליחת התשובות למערכת הלמידה (אחרי קובץ הבוחן, כי הוא קורא את תוצאת הבדיקה שלו) -->
-    <script src="js/quizSubmit.js"></script>
+    <script src="js/quiz-submit.js"></script>
 
-    <!-- Keeping the answers after a refresh (after quizSubmit.js, because it uses its list of questions) -->
+    <!-- Keeping the answers after a refresh (after quiz-submit.js, because it uses its list of questions) -->
     <!-- שמירת התשובות אחרי רענון (אחרי קובץ ההגשה, כי הוא משתמש ברשימת השאלות שלו) -->
-    <script src="js/quizStorage.js"></script>
+    <script src="js/quiz-storage.js"></script>
 
     <!-- The summary for download (PDF through the print window). Last of the quiz files, because it uses all of them -->
     <!-- הסיכום להורדה (דרך חלון ההדפסה). אחרון מקבצי הבוחן, כי הוא משתמש בכולם -->
-    <script src="js/quizSummary.js"></script>
+    <script src="js/quiz-summary.js"></script>
 
     <!-- The game: first the data (the packages), then the code. It comes after quiz.js because it uses its document builder -->
     <!-- המשחק: קודם הנתונים (החבילות), ואחר כך הקוד. הוא בא אחרי קובץ הבוחן כי הוא משתמש בפונקציה שבונה ממנו מסמך -->
-    <script src="js/gameData.js"></script>
+    <script src="js/game-data.js"></script>
     <script src="js/game.js"></script>
 
     <!-- The report stage and the end screen of the game (uses the results of the sorting stage from game.js) -->
     <!-- שלב הדיווח ומסך הסיום של המשחק (משתמש בתוצאות של שלב המיון מקובץ המשחק) -->
-    <script src="js/gameReport.js"></script>
+    <script src="js/game-report.js"></script>
 </body>
 
 </html>

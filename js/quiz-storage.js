@@ -1,7 +1,7 @@
 // Keeping the answers of the summary quiz after a refresh, or after leaving and coming back.
 // Inside the LMS the answers are kept in cmi.suspend_data, outside it in the browser's localStorage.
 // Only the answers are kept (not the feedback). The saved data is deleted on submit.
-// Loaded after quizSubmit.js: it uses the form, the flat list of questions (submitItems), readAnswer and hasSubmitted,
+// Loaded after quiz-submit.js: it uses the form, the flat list of questions (submitItems), readAnswer and hasSubmitted,
 // and the helper functions in scorm.js (isLmsConnected, setLmsValue, saveLmsData, endLmsConnection).
 // שמירת התשובות של הטופס המסכם אחרי רענון, או אחרי יציאה וחזרה.
 // בתוך מערכת הלמידה התשובות נשמרות בשדה השמירה של המערכת, ומחוץ לה באחסון המקומי של הדפדפן.
@@ -142,7 +142,7 @@ function loadSavedAnswers() {
     return null;
 }
 
-// Delete the saved answers – called by submitQuiz (quizSubmit.js).
+// Delete the saved answers – called by submitQuiz (quiz-submit.js).
 // Inside the LMS an empty field is written; the submit saves it together with everything else, before quit
 // מחיקת התשובות השמורות – נקרא מתוך פונקציית ההגשה.
 // בתוך המערכת נכתב שדה ריק; ההגשה שומרת אותו יחד עם כל השאר, לפני סגירת החיבור

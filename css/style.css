@@ -13,7 +13,7 @@
 /* פונט לכותרות */
 @font-face {
     font-family: "Reisinger Michal";
-    src: url("../assets/fonts/Reisinger-Michal-Regular.otf") format("opentype");
+    src: url("../assets/fonts/reisinger-michal-regular.otf") format("opentype");
     font-weight: 400;
     font-display: swap;
 }
@@ -22,7 +22,7 @@
 /* פונט לטקסט רגיל – משקל רגיל */
 @font-face {
     font-family: "Noto Sans Hebrew";
-    src: url("../assets/fonts/NotoSansHebrew-Regular.ttf") format("truetype");
+    src: url("../assets/fonts/noto-sans-hebrew-regular.ttf") format("truetype");
     font-weight: 400;
     font-display: swap;
 }
@@ -31,7 +31,7 @@
 /* פונט לטקסט רגיל – משקל חצי מודגש (להדגשות ולכפתורים) */
 @font-face {
     font-family: "Noto Sans Hebrew";
-    src: url("../assets/fonts/NotoSansHebrew-SemiBold.ttf") format("truetype");
+    src: url("../assets/fonts/noto-sans-hebrew-semibold.ttf") format("truetype");
     font-weight: 600;
     font-display: swap;
 }
@@ -1885,7 +1885,7 @@ h3 {
     }
 }
 
-/* Question 3 on a phone: the floating delivery note – a bar that opens and closes it, and the note under it (js/quizNote.js).
+/* Question 3 on a phone: the floating delivery note – a bar that opens and closes it, and the note under it (js/quiz-note.js).
    It is at the top of the parts, and when scrolling it sticks under the menu until the end of the question, so the note and the part
    the learner is in are seen together. It is lower than the menu in the layers, so the open menu covers it.
    From edge to edge of the card (the negative margin cancels the card's inner spacing) */
@@ -3602,7 +3602,7 @@ html:has(.quiz-note-panel.collapsing) {
 
 
 /* =========================================================
-   10. The quiz summary for printing (js/quizSummary.js)
+   10. The quiz summary for printing (js/quiz-summary.js)
    10. סיכום הטופס להדפסה
    ========================================================= */
 
@@ -3739,7 +3739,7 @@ html:has(.quiz-note-panel.collapsing) {
 
 
 /* =========================================================
-   11. The sun display (js/sunMode.js puts the class sun-mode on the html element)
+   11. The sun display (js/sun-mode.js puts the class sun-mode on the html element)
    11. תצוגה לשמש
    ========================================================= */
 

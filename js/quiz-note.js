@@ -3,7 +3,7 @@
 // Phone only – on a computer and a tablet the note is in its usual place (quiz.js builds it there, and Bootstrap hides it on a phone).
 // There is almost no code here: the floating is position: sticky (css/style.css part 8),
 // and Bootstrap opens and closes the note (collapse) and shows the full screen window (modal) by the data-bs attributes in the HTML.
-// This file only fills them with the note, from what already exists: the data of question 3 (quizData.js) and buildDeliveryNote (quiz.js).
+// This file only fills them with the note, from what already exists: the data of question 3 (quiz-data.js) and buildDeliveryNote (quiz.js).
 // It does not touch the answers or the check.
 // תעודת המשלוח של שאלה 3 בטלפון: היא מרחפת מתחת לתפריט יחד עם פס שפותח וסוגר אותה,
 // כך שרואים ביחד את התעודה ואת החלק שבו הלומד נמצא. היא מתחילה פתוחה.

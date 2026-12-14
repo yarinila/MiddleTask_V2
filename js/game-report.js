@@ -1,7 +1,7 @@
 // The game (section 4), stage 2 – reporting the sorted packages in the warehouse system (a WMS simulation), and the end screen.
 // The report has the same 4 steps as the sample of section 3: order number + search, the order details, the exception type and its fields, confirm.
 // It uses the results that game.js saved (gameSortedPackages, gameMistakes, gameFirstTryProblems) and Tzachi (tzachiSays),
-// and the texts from gameData.js (reportMessages).
+// and the texts from game-data.js (reportMessages).
 // Part 1: the fields, the search and the exception types. Part 2: showing the current report. Part 3: the guide of the first report
 // and the hint button. Part 4: checking the report. Part 5: the end screen and "play again".
 // המשחק (מקטע 4), שלב 2 – דיווח על החבילות שמוינו במערכת המחסן (הדמיה), ומסך הסיום.

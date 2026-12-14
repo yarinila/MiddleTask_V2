@@ -1,9 +1,9 @@
 // The game (section 4), stage 1 – checking packages on the conveyor and sorting them into two piles: "OK" and "not OK"
-// The packages are NOT written in the HTML – this file shows them from the data in gameData.js.
+// The packages are NOT written in the HTML – this file shows them from the data in game-data.js.
 // Part 1: helper functions that build the documents and the carton. Part 2: showing the current package (a 3D carton arrives on the conveyor), and the two check buttons of the phone. Part 3: turning the carton to all directions
 // (dragging or arrow buttons) and enlarging the label. Part 4: opening the carton. Part 5: sounds.
 // Part 6: Tzachi, the game host. Part 7: the growing piles. Part 8: the pile buttons, feedback, the next package and the end of the sorting.
-// Stage 2 (the report) and the end screen are in gameReport.js – they use the results that are saved here.
+// Stage 2 (the report) and the end screen are in game-report.js – they use the results that are saved here.
 // It uses functions from quiz.js (buildDeliveryNote, showFeedback), so the documents and the feedback
 // look exactly like in the rest of the site.
 // המשחק (מקטע 4), שלב 1 – בדיקת חבילות על המסוע ומיון שלהן לשתי ערמות: "תקין" ו"לא תקין"
@@ -158,7 +158,7 @@ function buildCarton(gamePackage) {
 // המקום של החבילה הנוכחית ברשימה (הרשימה מתחילה מ-0, ולכן חבילה 1 נמצאת במקום 0)
 let currentPackageIndex = 0;
 
-// The places in the HTML that the JS uses (gameReport.js uses them too)
+// The places in the HTML that the JS uses (game-report.js uses them too)
 // המקומות בקובץ העמוד שהקוד משתמש בהם (גם קובץ הדיווח משתמש בהם)
 const gameLayout = document.querySelector(".game-layout");
 const gameSortingStage = document.getElementById("game-sorting-stage");
@@ -173,7 +173,7 @@ const gameProgress = document.getElementById("game-progress");
 // The circles up to the current one are full, and the current one is bigger. total = 0 removes the circles (the end screen).
 // counterTemplate is the text for screen readers, from the data file: {current} and {total} are replaced here with the numbers
 // ("package 2 of 6"); the numbers in the circles are only for the eye.
-// gameReport.js calls it too, for the reports
+// game-report.js calls it too, for the reports
 // עיגולי ההתקדמות הממוספרים (אותו עיצוב כמו בסיור המודרך): עיגול לכל חבילה או דיווח, עם המספר שלו בפנים.
 // העיגולים עד הנוכחי מלאים, והנוכחי גדול יותר. סך הכול 0 מוחק את העיגולים (מסך הסיום).
 // תבנית המונה היא הטקסט של קורא המסך, מקובץ הנתונים: כאן מחליפים את המקומות של הנוכחי ושל הסך הכול במספרים
@@ -227,7 +227,7 @@ function getCartonBox() {
 let cartonPackage = null;
 
 // Put a new closed carton of a package in the station, with its front facing the learner.
-// gameReport.js calls it too, for the carton window of the report
+// game-report.js calls it too, for the carton window of the report
 // מכניסים לעמדה קרטון חדש וסגור של חבילה, עם החזית מול הלומדת.
 // גם קובץ הדיווח קורא לה, בשביל חלונית הקרטון של הדיווח
 function placeCarton(gamePackage) {
@@ -699,7 +699,7 @@ function addCartonToPile(pile) {
 // 8. כפתורי הערמות, משוב, החבילה הבאה וסוף המיון
 // =========================================================
 
-// The game results – saved for the report stage and the end screen (gameReport.js also adds its mistakes here).
+// The game results – saved for the report stage and the end screen (game-report.js also adds its mistakes here).
 // mistakes = all the mistakes in the game; first-try problems = packages with a problem that were sent to "not OK" with no mistake;
 // sorted packages = the packages in the order they were sorted
 // תוצאות המשחק – נשמרות לשלב הדיווח ולמסך הסיום (גם קובץ הדיווח מוסיף לכאן את הטעויות שלו).
@@ -780,7 +780,7 @@ function packageSorted(pileName) {
 }
 
 // Phone only: every stage starts from the same place – the top of the game (Tzachi and the progress), so the page does not jump
-// to a different place in every stage. gameReport.js calls it too
+// to a different place in every stage. game-report.js calls it too
 // רק בטלפון: כל שלב מתחיל מאותו מקום – ראש המשחק (צחי וההתקדמות), כדי שהדף לא יקפוץ למקום אחר בכל שלב.
 // גם קובץ הדיווח קורא לה
 const phoneScreen = window.matchMedia("(max-width: 767.98px)");
@@ -804,7 +804,7 @@ function showTransition() {
 }
 
 // Start (or start again) the sorting stage: empty piles, no results, Tzachi's welcome, and the first package.
-// gameReport.js calls it from the "play again" button
+// game-report.js calls it from the "play again" button
 // התחלה (או התחלה מחדש) של שלב המיון: ערמות ריקות, בלי תוצאות, הפתיחה של צחי, והחבילה הראשונה.
 // קובץ הדיווח קורא לה מכפתור "משחק חוזר"
 function startSorting() {
