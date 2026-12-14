@@ -1,31 +1,33 @@
 /* ==========================================================================
-   Quiz content – questions, answers and feedback texts
-   תוכן הבוחן – שאלות, תשובות וטקסטי משוב
+   Quiz content: the questions, the answers and the feedback texts.
+   quiz.js builds the quiz from this file.
+   To change a question, an answer or a text, change it only here.
 
-   The quiz code builds the form from this file.
-   To change a question, an answer or a message – change it here only.
+   Question types:
+   "checkbox" = a few answers can be right
+   "radio"    = only one answer is right
+   "number"   = typing a number
+   "text"     = typing a text
+
+   Feedback for each result:
+   missing = no answer
+   invalid = the answer is not in the right form (for example, letters instead of a number)
+   correct = right
+   partial = partly right
+   partialExtra = all the right answers, and also a wrong one (it still counts as partly right)
+   wrong   = wrong
+
+   תוכן הבוחן: השאלות, התשובות וטקסטי המשוב.
    קוד הבוחן בונה את הטופס מהקובץ הזה.
-   כדי לשנות שאלה, תשובה או הודעה – משנים רק כאן.
+   כדי לשנות שאלה, תשובה או טקסט, משנים רק כאן.
 
-   Question types / סוגי שאלות:
-   "checkbox" – multiple answers / רב-ברירה
-   "radio"    – one answer / חד-ברירה
-   "number"   – number field / שדה מספר
-   "text"     – text field / שדה טקסט
-
-   Feedback keys / סוגי משוב:
-   missing – no answer / לא נענתה
-   invalid – answer not in the right format / ולידציה
-   correct – right / נכונה
-   partial – partly right / חלקית
-   partialExtra – checkboxes only: all the correct ones + an extra one (still partial) /
-                  תיבות סימון בלבד: כל הנכונות ועוד אחת מיותרת (עדיין חלקית)
-   wrong   – wrong / שגויה
+   סוגי השאלות, לפי הסדר: רב-ברירה, חד-ברירה, הקלדת מספר, הקלדת טקסט.
+   סוגי המשוב, לפי הסדר: לא נענתה, לא תקינה, נכונה, חלקית, חלקית עם תשובה מיותרת, שגויה
    ========================================================================== */
 
 const quizQuestions = [
 
-  /* ----- Question 1: details to include in a report ----- */
+  /* ----- Question 1: what to write in a report ----- */
   /* ----- שאלה 1: אילו פרטים לכלול בדיווח ----- */
   {
     id: "q1",
@@ -33,7 +35,7 @@ const quizQuestions = [
     title: "שאלה 1",
     instructions: "אילו פרטים צריכים להיכלל בדיווח? סמנו את כל הפרטים הנדרשים.",
 
-    // correct: true = must be checked
+    // correct: true = a right answer, which must be chosen
     // correct: true = פרט שחייב להיות מסומן
     options: [
       { value: "po",       text: "מספר הזמנה",     correct: true },
@@ -58,7 +60,7 @@ const quizQuestions = [
     }
   },
 
-  /* ----- Question 2: a common case (learned example) ----- */
+  /* ----- Question 2: a common case ----- */
   /* ----- שאלה 2: מקרה שכיח (דוגמה שנלמדה) ----- */
   {
     id: "q2",
@@ -68,7 +70,7 @@ const quizQuestions = [
 
     question: "מה מצאתם בבדיקה? בחרו תשובה אחת.",
 
-    // Each option has its own message
+    // Each answer has its own message
     // לכל תשובה יש הודעה משלה
     options: [
       { value: "missing", text: "חסרות 2 חבילות נייר A4.",
@@ -87,7 +89,7 @@ const quizQuestions = [
     }
   },
 
-  /* ----- Question 3: a less common case (delivery note) ----- */
+  /* ----- Question 3: a less common case, with a delivery note ----- */
   /* ----- שאלה 3: מקרה פחות שכיח (תעודת משלוח) ----- */
   {
     id: "q3",
@@ -95,9 +97,8 @@ const quizQuestions = [
     title: "שאלה 3",
     scenario: "לפניכם תעודת משלוח. בפועל הגיעו 12 קלסרים חצי שקופים.",
 
-    // The delivery note: a full document with the same fields and structure as the label in section 1 (different values).
-    // wide: true = the field takes a full row | english: true = English text (read in English by screen readers) |
-    // barcode: true = the barcode field (bars are drawn, the title is for screen readers only)
+    // The fields of the delivery note.
+    // wide = takes a full row, english = screen readers read it in English, barcode = the field with the barcode
     // תעודת המשלוח: מסמך מלא עם אותם שדות ואותו מבנה כמו המדבקה במקטע 1 (ערכים אחרים).
     // שדה רחב = תופס שורה שלמה | טקסט באנגלית = קורא המסך מקריא אותו באנגלית |
     // ברקוד = שדה הברקוד (הפסים מצוירים, הכותרת רק לקורא מסך)
@@ -146,7 +147,7 @@ const quizQuestions = [
         }
       },
 
-      // Checkboxes: the exception types (2 are correct: quantity gap and wrong item)
+      // The exception types. Two of them are right
       // תיבות סימון: סוגי החריגות (2 נכונות: פער בכמות ופריט שגוי)
       {
         id: "q3-types",
@@ -168,7 +169,7 @@ const quizQuestions = [
         }
       },
 
-      // One choice: the exception description. Each option has its own message
+      // The description of the exception. Each answer has its own message
       // בחירה אחת: תיאור החריגה. לכל תשובה יש הודעה משלה
       {
         id: "q3-description",
@@ -196,12 +197,12 @@ const quizQuestions = [
   }
 ];
 
-/* ----- General messages ----- */
+/* ----- Texts for the whole quiz ----- */
 /* ----- הודעות כלליות ----- */
 const quizMessages = {
   submitButton: "בדיקת תשובות",
 
-  // The tag shown at the start of each feedback (a symbol + a word, so the result is not shown by color only)
+  // The tag at the start of each feedback. It has a symbol and a word, so the result is clear without the color too
   // התגית שמופיעה בתחילת כל משוב (סמל ומילה, כדי שהתוצאה לא תוצג רק בצבע)
   statusLabels: {
     correct: "✓ נכון",

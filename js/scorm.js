@@ -1,42 +1,41 @@
-// Connection to the LMS (SCORM 1.2): connecting, the learner name, working outside the LMS,
-// and the helper functions that the submit (quiz-submit.js) and the saved answers (quiz-storage.js) use to read and write data and close the connection.
-// Uses the helper library in SCORM_API_wrapper.js (pipwerks), which must be loaded before this file.
+// The connection to the course system (LMS), in a format called SCORM 1.2.
+// It opens and closes the connection, reads the learner's name, and has functions that read and write data.
+// It uses a ready-made library (SCORM_API_wrapper.js), which must load before it
 // חיבור למערכת הלמידה: פתיחת קשר, שם הלומד, עבודה מחוץ למערכת,
 // ופונקציות העזר שההגשה ושמירת התשובות משתמשות בהן כדי לקרוא ולכתוב נתונים ולסגור את החיבור.
 // משתמש בספריית העזר שבקובץ העזר של סקורם, שחייבת להיטען לפני הקובץ הזה.
 
 
 // =========================================================
-// 1. Connection state – the submit, the saved answers and the summary use these variables too
+// 1. What we know about the connection. The other quiz files use these variables too
 // 1. מצב החיבור – גם ההגשה, שמירת התשובות והסיכום משתמשים במשתנים האלה
 // =========================================================
 
-// Shortcut to the library's SCORM object
+// A short name for the library
 // קיצור לאובייקט של הספרייה
 const scorm = pipwerks.SCORM;
 
-// Turn off the library's debug mode, so it does not write every action in the console (our own warnings still work)
+// The library writes every action in the console. This turns it off
 // מכבים את מצב הדיבאג של הספרייה, כדי שלא תרשום כל פעולה בקונסול (האזהרות שלנו ממשיכות לעבוד)
 pipwerks.debug.isActive = false;
 
-// true only when the connection to the LMS was opened successfully
+// Are we connected to the LMS?
 // אמת רק כשהחיבור למערכת הלמידה נפתח בהצלחה
 let isLmsConnected = false;
 
-// true in review or browse mode – then nothing is sent to the LMS
+// Is the learner only looking at an old attempt? If so, nothing is sent
 // אמת במצב צפייה או תצוגה מקדימה – ואז לא שולחים כלום למערכת
 let isReviewOrBrowseMode = false;
 
-// true when the learner already passed in this attempt – then the status is never lowered to failed
+// Did the learner already pass before?
 // אמת כשהלומד כבר עבר בניסיון הזה – ואז לא מורידים את הסטטוס לנכשל
 let wasAlreadyPassed = false;
 
-// When the connection was opened (milliseconds) – used to calculate the session time
+// When the learner entered (in milliseconds). Used to calculate how long they stayed
 // מתי נפתח החיבור (באלפיות שנייה) – משמש לחישוב זמן הסשן
 let sessionStartTime = 0;
 
-// The real learner name, read once when the page loads (after the submit the connection is closed). The summary uses it too.
-// Empty outside the LMS, or when the LMS has no name
+// The learner's name from the LMS. It is empty outside the LMS
 // השם האמיתי של הלומד, נקרא פעם אחת כשהעמוד נטען (אחרי ההגשה החיבור נסגר). גם הסיכום משתמש בו.
 // ריק מחוץ למערכת, או כשאין שם במערכת
 let learnerName = "";
@@ -47,8 +46,8 @@ let learnerName = "";
 // 2. פתיחה וסגירה של החיבור
 // =========================================================
 
-// Open the connection. We use SCORM 1.2 only, so the library looks only for the 1.2 API.
-// On the first entry the library sets lesson_status to incomplete by itself.
+// Open the connection to the LMS.
+// On the first visit, the library marks the unit as "incomplete" by itself
 // פתיחת החיבור. משתמשים רק בגרסה 1.2, כך שהספרייה מחפשת רק את הממשק של הגרסה הזאת.
 // בכניסה הראשונה הספרייה קובעת לבד שהסטטוס הוא "לא הושלם".
 function startLmsConnection() {
@@ -57,8 +56,7 @@ function startLmsConnection() {
     isLmsConnected = scorm.init();
 }
 
-// Close the connection (quit). Used after the submit, and when leaving the page.
-// The flag is turned off, so quit is never called twice.
+// Close the connection. It is closed only once, also if this runs again
 // סגירת החיבור. משמש אחרי ההגשה, וביציאה מהעמוד.
 // מכבים את הדגל, כדי שהסגירה לא תיקרא פעמיים.
 function closeLmsConnection() {
@@ -71,10 +69,8 @@ function closeLmsConnection() {
     isLmsConnected = false;
 }
 
-// Leaving the page without submitting: save the session time, then close.
-// The status stays incomplete, and the library sets exit to suspend by itself.
-// In review or browse mode nothing is written – only close.
-// After a submit the connection is already closed, so nothing happens here.
+// When the learner leaves without submitting: save the time and close the connection.
+// After submitting the connection is already closed, so nothing happens here
 // יציאה מהעמוד בלי הגשה: שומרים את זמן הסשן, ואז סוגרים.
 // הסטטוס נשאר "לא הושלם", והספרייה קובעת לבד יציאה במצב השהיה.
 // במצב צפייה או תצוגה מקדימה לא כותבים כלום – רק סוגרים.
@@ -91,11 +87,11 @@ function endLmsConnection() {
 
 
 // =========================================================
-// 3. Lesson mode (normal / review / browse)
+// 3. Regular attempt, or only looking at an old one
 // 3. מצב השיעור (רגיל / צפייה / תצוגה מקדימה)
 // =========================================================
 
-// Read the mode once on load, and remember if it is review or browse
+// Ask the LMS if this is a regular attempt, or only looking (review / browse)
 // קוראים את המצב פעם אחת בטעינה, וזוכרים אם זה מצב צפייה או תצוגה מקדימה
 function readLessonMode() {
     if (!isLmsConnected) {
@@ -105,7 +101,7 @@ function readLessonMode() {
     isReviewOrBrowseMode = (lessonMode === "review" || lessonMode === "browse");
 }
 
-// Read the status once on load, and remember if the learner already passed (a return to the same attempt)
+// Ask the LMS if the learner already passed
 // קוראים את הסטטוס פעם אחת בטעינה, וזוכרים אם הלומד כבר עבר (חזרה לאותו ניסיון)
 function readLessonStatus() {
     if (!isLmsConnected) {
@@ -120,8 +116,7 @@ function readLessonStatus() {
 // 4. שם הלומד
 // =========================================================
 
-// The LMS returns "Last, First" – turn it into "First Last".
-// No comma = keep the name as it is. Empty name = return an empty text.
+// The LMS writes the name as "Last, First". Turn it into "First Last"
 // המערכת מחזירה "משפחה, פרטי" – הופכים ל"פרטי משפחה".
 // אין פסיק = משאירים את השם כמו שהוא. שם ריק = מחזירים טקסט ריק.
 function formatLearnerName(rawName) {
@@ -137,8 +132,7 @@ function formatLearnerName(rawName) {
     return (firstName + " " + lastName).trim();
 }
 
-// Read the name, keep it, and put it in the page title. Without a name the default text from the HTML stays.
-// textContent = the name is shown as plain text, never as code.
+// Show the learner's name in the page title. Without a name, the regular text stays
 // קוראים את השם, שומרים אותו, ומכניסים אותו לכותרת העמוד. בלי שם נשאר טקסט ברירת המחדל מהעמוד.
 // השם מוצג כטקסט רגיל בלבד, ולא כקוד.
 function showLearnerName() {
@@ -154,17 +148,17 @@ function showLearnerName() {
 
 
 // =========================================================
-// 5. Notices to the learner
+// 5. Messages to the learner about the connection
 // 5. הודעות ללומד
 // =========================================================
 
-// Show a hidden notice (the notices are written in the HTML and hidden with d-none)
+// Show a hidden message
 // הצגת הודעה מוסתרת (ההודעות כתובות בעמוד ומוסתרות כברירת מחדל)
 function showNotice(noticeId) {
     document.getElementById(noticeId).classList.remove("d-none");
 }
 
-// Outside the LMS – the offline notice. In review or browse mode – the "not saved" notice.
+// Choose the right message: there is no connection, or nothing is saved now
 // מחוץ למערכת – הודעת העבודה ללא מערכת. במצב צפייה או תצוגה מקדימה – הודעה שהתשובות לא יישמרו.
 function showConnectionNotice() {
     if (!isLmsConnected) {
@@ -176,13 +170,13 @@ function showConnectionNotice() {
 
 
 // =========================================================
-// 6. Reading and writing data – used by the submit (quiz-submit.js) and by the saved answers (quiz-storage.js).
-//    Every function checks the connection first, so nothing breaks outside the LMS.
+// 6. Reading and writing data. quiz-submit.js and quiz-storage.js use these functions.
+//    They check the connection first, so nothing breaks outside the LMS
 // 6. קריאה וכתיבה של נתונים – משמש את ההגשה ואת שמירת התשובות.
 //    כל פונקציה בודקת קודם את החיבור, כדי ששום דבר לא יישבר מחוץ למערכת.
 // =========================================================
 
-// How many interactions the LMS already has (new ones are added after them). Empty or not a number = 0
+// How many answers the LMS already has
 // כמה אינטראקציות כבר יש במערכת (החדשות נוספות אחריהן). ריק או לא מספר = 0
 function getInteractionCount() {
     if (!isLmsConnected) {
@@ -195,8 +189,7 @@ function getInteractionCount() {
     return count;
 }
 
-// Write one field. If it fails – write the field name and the error code in the console.
-// Returns true when the write succeeded
+// Write one value in the LMS. If it fails, the console shows why. Returns true if it worked
 // כתיבת שדה אחד. אם הכתיבה נכשלת – רושמים בקונסול את שם השדה ואת קוד השגיאה.
 // מחזירה אמת כשהכתיבה הצליחה
 function setLmsValue(field, value) {
@@ -210,7 +203,7 @@ function setLmsValue(field, value) {
     return success;
 }
 
-// Ask the LMS to save everything that was written (commit). Returns true when it succeeded
+// Ask the LMS to save everything that was written. Returns true if it worked
 // מבקשים מהמערכת לשמור את כל מה שנכתב. מחזירה אמת כשהשמירה הצליחה
 function saveLmsData() {
     if (!isLmsConnected) {
@@ -223,8 +216,7 @@ function saveLmsData() {
     return success;
 }
 
-// Hours, minutes and seconds in the SCORM 1.2 format HH:MM:SS (for example 01:05:09).
-// Used for the session time here, and for the submit time in quiz-submit.js
+// Write a time in the form that the LMS needs, for example 01:05:09. quiz-submit.js uses it too
 // שעות, דקות ושניות בפורמט של סקורם (למשל 01:05:09).
 // משמש לזמן הסשן כאן, ולשעת ההגשה בקובץ ההגשה
 function formatTime(hours, minutes, seconds) {
@@ -233,21 +225,21 @@ function formatTime(hours, minutes, seconds) {
     }).join(":");
 }
 
-// The time since the connection was opened
+// How long the learner has been in the unit
 // הזמן מאז שהחיבור נפתח
 function getSessionTime() {
     const totalSeconds = Math.floor((Date.now() - sessionStartTime) / 1000);
     return formatTime(Math.floor(totalSeconds / 3600), Math.floor((totalSeconds % 3600) / 60), totalSeconds % 60);
 }
 
-// Write the session time. Returns true when the write succeeded
+// Save the time in the LMS. Returns true if it worked
 // כתיבת זמן הסשן. מחזירה אמת כשהכתיבה הצליחה
 function saveSessionTime() {
     return setLmsValue("cmi.core.session_time", getSessionTime());
 }
 
-// Exit after a submit: a normal exit ("") and not suspend, also when the status is failed.
-// The library would write suspend for failed by itself on quit, so its automatic exit is turned off first.
+// Tell the LMS that the learner finished, also when they failed.
+// The library would write "stopped in the middle" for a failed quiz, so we turn that off first
 // יציאה אחרי הגשה: יציאה רגילה ולא השהיה, גם כשהסטטוס נכשל.
 // הספרייה הייתה כותבת השהיה לנכשל בעצמה בסגירה, ולכן קודם מכבים את הטיפול האוטומטי שלה.
 function setSubmittedExit() {
@@ -257,7 +249,7 @@ function setSubmittedExit() {
 
 
 // =========================================================
-// 7. Start – runs when the page loads
+// 7. Start: runs when the page loads
 // 7. התחלה – רץ כשהעמוד נטען
 // =========================================================
 
@@ -267,6 +259,6 @@ readLessonStatus();
 showLearnerName();
 showConnectionNotice();
 
-// pagehide works on computers and on mobile (also when the tab is closed)
+// pagehide = the learner leaves the page or closes the tab. It works on computers and on phones
 // האירוע עובד גם במחשב וגם בנייד (גם כשסוגרים את הלשונית)
 window.addEventListener("pagehide", endLmsConnection);

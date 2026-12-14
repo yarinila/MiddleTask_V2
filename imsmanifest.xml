@@ -18,7 +18,7 @@
   <!-- מבנה הקורס: יחידה אחת -->
   <organizations default="org1">
     <organization identifier="org1">
-      <title>מרכז לוגיסטי צומת - הדרכה לעובדים חדשים במחסן</title>
+      <title>מרכז לוגיסטי צומת – הדרכה לעובדים חדשים במחסן</title>
       <item identifier="item1" identifierref="resource1" isvisible="true">
         <title>בודקים משלוח ומדווחים על אי־התאמה</title>
       </item>

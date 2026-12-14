@@ -1,7 +1,6 @@
-// The "Submit" button of the summary quiz: sending the answers to the LMS as interactions,
-// then the score, the status and the session time, and closing the connection.
-// Loaded after quiz.js: it does not check answers by itself, it only reads the result of the last check.
-// Uses the helper functions in scorm.js (isLmsConnected, setLmsValue, saveLmsData...).
+// The "Submit" button of the summary quiz. It sends the answers and the score to the course system (LMS), and closes the connection.
+// It does not check the answers again. It uses the result of the last check in quiz.js.
+// The functions that talk to the LMS are in scorm.js
 // כפתור "הגשה" של הטופס המסכם: שליחת התשובות למערכת הלמידה כאינטראקציות,
 // ואחריהן הציון, הסטטוס וזמן הסשן, וסגירת החיבור.
 // נטען אחרי קובץ הבוחן: הוא לא בודק תשובות בעצמו, רק קורא את התוצאה של הבדיקה האחרונה.
@@ -13,7 +12,7 @@
 // 1. הגדרות וטקסטים
 // =========================================================
 
-// The interaction id in the LMS for each question or part (no spaces, no Hebrew)
+// The name of each question in the LMS (English letters only, without spaces)
 // המזהה של האינטראקציה במערכת לכל שאלה או חלק (בלי רווחים ובלי עברית)
 const interactionIds = {
     "q1":             "Q1_items_to_report",
@@ -24,7 +23,7 @@ const interactionIds = {
     "q3-description": "Q3_4_exception_description"
 };
 
-// The interaction type in the LMS for each type of question in quiz-data.js
+// How the LMS calls each type of question
 // סוג האינטראקציה במערכת לכל סוג שאלה בקובץ נתוני הבוחן
 const interactionTypes = {
     checkbox: "choice",
@@ -33,7 +32,7 @@ const interactionTypes = {
     text:     "fill-in"
 };
 
-// The result sent for each feedback status (partial = half a point)
+// What is sent to the LMS for each result. Partly correct = half a point
 // התוצאה שנשלחת לכל סטטוס משוב (חלקית = חצי נקודה)
 const interactionResults = {
     correct: "correct",
@@ -41,7 +40,7 @@ const interactionResults = {
     wrong:   "wrong"
 };
 
-// Points for the score: correct = 1, partial = half a point, wrong = 0
+// The points for each result
 // נקודות לציון: נכונה = 1, חלקית = חצי נקודה, שגויה = 0
 const scorePoints = {
     correct: 1,
@@ -53,8 +52,7 @@ const scorePoints = {
 // הציון הנמוך ביותר שעובר
 const passingScore = 60;
 
-// The messages after submitting (Bootstrap alert color + text).
-// {score} and {passingScore} are replaced with the numbers when the message is shown
+// The messages after submitting: color and text. {score} and {passingScore} turn into numbers
 // ההודעות אחרי ההגשה (צבע ההודעה של בוטסטרפ + טקסט).
 // הסימונים של הציון ושל ציון המעבר מוחלפים במספרים כשההודעה מוצגת
 const submitMessages = {
@@ -68,7 +66,7 @@ const submitMessages = {
 
 
 // =========================================================
-// 2. The questions as one flat list (question 3 is split into its 4 parts)
+// 2. All the questions in one list. Question 3 is split into its 4 parts
 // 2. השאלות כרשימה אחת שטוחה (שאלה 3 מתפרקת ל-4 החלקים שלה)
 // =========================================================
 
@@ -83,8 +81,8 @@ quizQuestions.forEach(function (question) {
     }
 });
 
-// The answer of a question or a part, as it is in the form now: the typed text, or a list of the values that were chosen.
-// Used for the submit here, and for saving the answers in quiz-storage.js
+// Get the answer that is in the quiz now: the typed text, or a list of the chosen answers.
+// quiz-storage.js uses it too
 // התשובה של שאלה או חלק, כמו שהיא עכשיו בטופס: הטקסט שהוקלד, או רשימה של הערכים שנבחרו.
 // משמש להגשה כאן, ולשמירת התשובות בקובץ השמירה
 function readAnswer(item) {
@@ -101,7 +99,8 @@ function readAnswer(item) {
     return chosenValues;
 }
 
-// The letters of some of the options, by their place in the list: the first = a, the second = b... (for example "a,c")
+// Turn answers into letters by their place in the list: the first = a, the second = b.
+// This is how the LMS saves them
 // האותיות של חלק מהאפשרויות, לפי המקום שלהן ברשימה: הראשונה = a, השנייה = b... (למשל "a,c")
 function getOptionLetters(options, values) {
     const letters = [];
@@ -113,7 +112,7 @@ function getOptionLetters(options, values) {
     return letters.join(",");
 }
 
-// The correct answer in the LMS format: letters of the correct options, or the answer from the data
+// The right answer, in the form that the LMS needs
 // התשובה הנכונה בפורמט של המערכת: האותיות של האפשרויות הנכונות, או התשובה מקובץ הנתונים
 function getCorrectPattern(item) {
     if (isTypedAnswer(item)) {
@@ -129,7 +128,7 @@ function getCorrectPattern(item) {
     return getOptionLetters(item.options, correctValues);
 }
 
-// What the learner answered, in the LMS format: the letters that were chosen, or the typed text
+// The learner's answer, in the form that the LMS needs
 // מה הלומד ענה, בפורמט של המערכת: האותיות שנבחרו, או הטקסט שהוקלד
 function getLearnerResponse(item) {
     const answer = readAnswer(item);
@@ -139,7 +138,7 @@ function getLearnerResponse(item) {
     return getOptionLetters(item.options, answer);
 }
 
-// The status the last check left on the feedback box (for example "quiz-feedback-partial" = "partial")
+// Get the result of the last check, from the class of the feedback box
 // הסטטוס שהבדיקה האחרונה השאירה על תיבת המשוב (למשל המחלקה של חלקית = חלקית)
 function getCheckStatus(item) {
     const feedbackBox = document.getElementById(item.id + "-feedback");
@@ -155,15 +154,15 @@ function getCheckStatus(item) {
 
 
 // =========================================================
-// 3. The results of the last check – this is what is sent on submit
+// 3. The results of the last check. This is what we send to the LMS
 // 3. התוצאות של הבדיקה האחרונה – זה מה שנשלח בהגשה
 // =========================================================
 
-// null = there is no valid check (no check yet, or the form changed after it)
+// null = there is nothing to send (no check yet, or the learner changed an answer after it)
 // ריק = אין בדיקה תקפה (עוד לא נבדק, או שהטופס השתנה אחרי הבדיקה)
 let lastCheckResults = null;
 
-// true after the learner submitted – then the button never opens again (one submit only)
+// true after submitting. The quiz can be submitted only once
 // אמת אחרי שהלומד הגיש – ואז הכפתור לא נפתח שוב (הגשה אחת בלבד)
 let hasSubmitted = false;
 
@@ -172,7 +171,7 @@ let hasSubmitted = false;
 const quizFinalSubmitButton = document.getElementById("quiz-final-submit");
 const quizFinalMessage = document.getElementById("quiz-final-message");
 
-// Save the results of the check that just ran. The button opens only if no field is missing or invalid
+// Save the results of the check. The button opens only if no answer is missing or invalid
 // שמירת התוצאות של הבדיקה שרצה עכשיו. הכפתור נפתח רק אם אף שדה לא חסר ולא לא-תקין
 function saveCheckResults() {
     const results = [];
@@ -203,7 +202,7 @@ function saveCheckResults() {
     quizFinalSubmitButton.disabled = (lastCheckResults === null || hasSubmitted);
 }
 
-// Any change in the form cancels the last check – the learner must check again before submitting
+// After any change in the quiz, the learner has to check again before submitting
 // כל שינוי בטופס מבטל את הבדיקה האחרונה – צריך לבדוק שוב לפני ההגשה
 function cancelCheckResults() {
     lastCheckResults = null;
@@ -216,8 +215,7 @@ function cancelCheckResults() {
 // 4. ההגשה
 // =========================================================
 
-// Show a message under the buttons with the score, and move the focus to it
-// (the submit button is locked, so the focus would be lost; role="status" in the HTML = read by screen readers)
+// Show a message with the score, and move the focus to it
 // הצגת הודעה מתחת לכפתורים עם הציון, והעברת הפוקוס אליה
 // (כפתור ההגשה ננעל, ולכן הפוקוס היה הולך לאיבוד; קורא המסך מקריא אותה)
 function showSubmitMessage(message, score) {
@@ -228,7 +226,7 @@ function showSubmitMessage(message, score) {
     quizFinalMessage.focus();
 }
 
-// The score 0-100: the sum of the points ÷ 6 × 100, rounded
+// Calculate the score, from 0 to 100
 // הציון 0 עד 100: סכום הנקודות ÷ 6 × 100, מעוגל
 function calculateScore(results) {
     let points = 0;
@@ -238,8 +236,7 @@ function calculateScore(results) {
     return Math.round(points / results.length * 100);
 }
 
-// Lock the whole form after the submit: every field and both buttons (the feedback stays on screen).
-// The buttons of the floating delivery note (phone, js/quiz-note.js) are not locked, so the note can be read together with the feedback
+// Lock the quiz after submitting. Only the buttons of the delivery note still work, so it can be read with the feedback
 // נעילת כל הטופס אחרי ההגשה: כל השדות ושני הכפתורים (המשוב נשאר על המסך).
 // הכפתורים של תעודת המשלוח המרחפת (בטלפון) לא ננעלים, כדי שאפשר יהיה לקרוא את התעודה יחד עם המשוב
 function lockQuizForm() {
@@ -248,7 +245,7 @@ function lockQuizForm() {
     });
 }
 
-// Write the score (raw, min, max). Returns true only if all were written
+// Send the score to the LMS. Returns true if all of it was saved
 // כתיבת הציון (הציון, המינימום והמקסימום). מחזירה אמת רק אם הכול נכתב
 function sendScore(score) {
     const rawSent = setLmsValue("cmi.core.score.raw", String(score));
@@ -257,8 +254,8 @@ function sendScore(score) {
     return rawSent && minSent && maxSent;
 }
 
-// Write the status: passed or failed by the score.
-// If the learner already passed in this attempt – nothing is written, so the status is not lowered
+// Send "passed" or "failed" to the LMS.
+// If the learner already passed before, nothing is sent, so the result does not get worse
 // כתיבת הסטטוס: עבר או נכשל לפי הציון.
 // אם הלומד כבר עבר בניסיון הזה – לא כותבים כלום, כדי שהסטטוס לא יירד
 function sendLessonStatus(score) {
@@ -272,7 +269,7 @@ function sendLessonStatus(score) {
     return setLmsValue("cmi.core.lesson_status", status);
 }
 
-// Choose the message after a submit that reached the LMS
+// Choose the message to show after submitting
 // בחירת ההודעה אחרי הגשה שהגיעה למערכת
 function getSavedMessage(allSaved, score) {
     if (!allSaved) {
@@ -287,14 +284,14 @@ function getSavedMessage(allSaved, score) {
     return submitMessages.savedFailed;
 }
 
-// The current time in the LMS format (formatTime is in scorm.js)
+// The time now, in the form that the LMS needs
 // השעה הנוכחית בפורמט של המערכת (פונקציית העיצוב של הזמן נמצאת בקובץ הסקורם)
 function getCurrentTime() {
     const now = new Date();
     return formatTime(now.getHours(), now.getMinutes(), now.getSeconds());
 }
 
-// Write one interaction at place n. Returns true only if every field was written
+// Send one answer to the LMS. n = its place in the list. Returns true if all of it was saved
 // כתיבת אינטראקציה אחת במקום n. מחזירה אמת רק אם כל השדות נכתבו
 function sendInteraction(n, interaction, time) {
     const prefix = "cmi.interactions." + n + ".";
@@ -316,8 +313,8 @@ function sendInteraction(n, interaction, time) {
     return allWritten;
 }
 
-// Click on "Submit": lock the form first (so a double click sends once), then send or explain why not.
-// Order: interactions, score, status, session time, exit, save – and then quit once
+// Submit the quiz: lock it, send everything to the LMS, close the connection and show a message.
+// The order is important, because after closing nothing can be sent
 // לחיצה על "הגשה": קודם נועלים את הטופס (כדי שלחיצה כפולה תשלח פעם אחת), ואז שולחים או מסבירים למה לא.
 // הסדר: אינטראקציות, ציון, סטטוס, זמן סשן, יציאה, שמירה – ואז סגירה אחת
 function submitQuiz() {
@@ -327,13 +324,13 @@ function submitQuiz() {
     hasSubmitted = true;
     lockQuizForm();
 
-    // Delete the saved answers (quiz-storage.js), so a new attempt starts empty
+    // Delete the saved answers, so a new attempt starts empty
     // מחיקת התשובות השמורות, כדי שניסיון חדש יתחיל ריק
     clearSavedAnswers();
 
     const score = calculateScore(lastCheckResults);
 
-    // Outside the LMS, or in review / browse mode – nothing is sent, only the score is shown
+    // Outside the LMS, or when only looking at an old attempt: nothing is sent, only the score is shown
     // מחוץ למערכת, או במצב צפייה / תצוגה מקדימה – לא שולחים כלום, רק מציגים את הציון
     if (!isLmsConnected) {
         showSubmitMessage(submitMessages.offline, score);
@@ -344,7 +341,7 @@ function submitQuiz() {
         return;
     }
 
-    // New interactions are added after the ones that already exist, all with the same submit time
+    // Add the new answers after the ones that are already in the LMS
     // האינטראקציות החדשות נוספות אחרי אלה שכבר קיימות, כולן עם אותה שעת הגשה
     const firstIndex = getInteractionCount();
     const time = getCurrentTime();
@@ -356,14 +353,14 @@ function submitQuiz() {
         }
     });
 
-    // Score, status, session time and a normal exit (each one is written even if an earlier one failed)
+    // Send the score, the result and the time. Each one is sent even if another one failed
     // ציון, סטטוס, זמן סשן ויציאה רגילה (כל אחד נכתב גם אם הקודם נכשל)
     const scoreSent = sendScore(score);
     const statusSent = sendLessonStatus(score);
     const timeSent = saveSessionTime();
     const exitSent = setSubmittedExit();
 
-    // Save once, after everything, then close the connection (after it, leaving the page does not call quit again)
+    // Save everything once, and close the connection
     // שומרים פעם אחת, אחרי הכול, ואז סוגרים את החיבור (אחרי זה, יציאה מהעמוד לא סוגרת שוב)
     const saved = saveLmsData();
     closeLmsConnection();
@@ -378,11 +375,11 @@ function submitQuiz() {
 // 5. אירועים
 // =========================================================
 
-// After "Check answers" – this listener runs after the check in quiz.js (it was added after it)
+// After "check answers". This runs after the check in quiz.js, because that file loads first
 // אחרי "בדיקת תשובות" – המאזין הזה רץ אחרי הבדיקה בקובץ הבוחן (כי הוא נוסף אחריו)
 quizForm.addEventListener("submit", saveCheckResults);
 
-// Typing or choosing – the check is no longer valid
+// After any change of an answer
 // הקלדה או בחירה – הבדיקה כבר לא תקפה
 quizForm.addEventListener("input", cancelCheckResults);
 

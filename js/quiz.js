@@ -1,28 +1,27 @@
-// The summary quiz (section 5)
-// The questions are NOT written in the HTML – this file builds them from the data in quiz-data.js.
-// Parts 1-4: building the form when the page loads. Parts 5-7: checking the answers and showing feedback.
+// The summary quiz (section 5).
+// The questions are not written in the HTML. This file builds them from quiz-data.js.
+// Parts 1-4: building the quiz when the page loads. Parts 5-7: checking the answers and showing feedback
 // הטופס המסכם (מקטע 5)
 // השאלות לא כתובות בקובץ העמוד – הקובץ הזה בונה אותן מהנתונים שבקובץ נתוני הבוחן.
 // חלקים 1 עד 4: בניית הטופס כשהעמוד נטען. חלקים 5 עד 7: בדיקת התשובות והצגת משוב.
 
 
 // =========================================================
-// 1. Helper functions for building – each one builds one small piece of the form
-//    (it does not put it on the page, it only returns the HTML code as text; part 4 puts everything on the page)
+// 1. Small functions that build the pieces of the quiz.
+//    Each one returns HTML as text. Part 4 puts it all on the page
 // 1. פונקציות עזר לבנייה – כל אחת בונה חתיכה קטנה אחת של הטופס
 //    (היא לא מכניסה אותה לעמוד, רק מחזירה את הקוד שלה כטקסט; חלק 4 מכניס הכל לעמוד)
 // =========================================================
 
-// true when the answer is typed (a number or a text field), and not chosen from options.
-// Used in the whole quiz: building, submitting, saving and the summary
+// Is the answer typed (a number or a text), and not chosen from a list? The other quiz files use it too
 // אמת כשהתשובה מוקלדת (שדה מספר או טקסט), ולא נבחרת מתוך אפשרויות.
 // משמש בכל הטופס: בנייה, הגשה, שמירה וסיכום
 function isTypedAnswer(item) {
     return item.type === "number" || item.type === "text";
 }
 
-// Answer options (checkboxes or radio buttons) with Bootstrap form-check.
-// groupId = the name that connects the options of the same question
+// Build the answers of a question: checkboxes or radio buttons.
+// groupId = the name that connects all the answers of the same question
 // אפשרויות תשובה (תיבות סימון או כפתורי בחירה) בעיצוב של בוטסטרפ.
 // מזהה הקבוצה = השם שמחבר בין האפשרויות של אותה שאלה
 function buildOptions(groupId, inputType, options) {
@@ -40,14 +39,13 @@ function buildOptions(groupId, inputType, options) {
     return html;
 }
 
-// An empty place for the feedback of a question (showFeedback in part 5 fills it). aria-live = read by screen readers when it changes
+// Build the empty place for the feedback. aria-live = screen readers read it when the text changes
 // מקום ריק למשוב של שאלה (מתמלא אחרי הבדיקה, בחלק 5). קורא המסך מקריא אותו כשהוא משתנה
 function buildFeedback(id) {
     return `<div class="quiz-feedback" id="${id}-feedback" aria-live="polite"></div>`;
 }
 
-// The delivery note (question 3): the same structure and classes as the label in section 1
-// (shipping-label = the card, label-field = one field, label-field-wide = a field that takes a full row)
+// Build the delivery note of question 3. It has the same design as the label in section 1. The game uses it too
 // תעודת המשלוח (שאלה 3): אותו מבנה ואותן מחלקות כמו המדבקה במקטע 1
 // (כרטיס המדבקה, שדה אחד, ושדה רחב שתופס שורה שלמה)
 function buildDeliveryNote(note) {
@@ -55,7 +53,7 @@ function buildDeliveryNote(note) {
 
     note.rows.forEach(function (row) {
 
-        // A wide field gets the class label-field-wide, the barcode field also gets label-barcode (the bars)
+        // A wide field takes a full row, and the barcode field also gets its lines
         // שדה רחב מקבל את המחלקה של שדה רחב, ושדה הברקוד מקבל גם את המחלקה של הברקוד (הפסים)
         let fieldClass = "label-field";
         if (row.wide) {
@@ -65,14 +63,14 @@ function buildDeliveryNote(note) {
             fieldClass = fieldClass + " label-barcode";
         }
 
-        // The barcode title is hidden from the eye and heard only by screen readers (like in the label)
+        // The title of the barcode is only for screen readers
         // כותרת הברקוד מוסתרת מהעין ונשמעת רק לקורא מסך (כמו במדבקה)
         let titleClass = "";
         if (row.barcode) {
             titleClass = "visually-hidden";
         }
 
-        // English text is marked as English, so screen readers read it correctly
+        // Mark English text, so screen readers read it correctly
         // טקסט באנגלית מסומן כאנגלית, כדי שקורא המסך יקריא אותו נכון
         let valueLanguage = "";
         if (row.english) {
@@ -95,14 +93,15 @@ function buildDeliveryNote(note) {
 
 
 // =========================================================
-// 2. Building one part of question 3 (number, text, checkboxes or one choice)
+// 2. Building one part of question 3
 // 2. בניית חלק אחד של שאלה 3 (מספר, טקסט, תיבות סימון או בחירה אחת)
 // =========================================================
 
+// Build one part of question 3, by its type
 function buildPart(part) {
 
-    // Number or text field: a label connected to the field, and the feedback connected to the field (aria-describedby).
-    // maxlength 255 = the most the LMS keeps in an answer, so a long answer is never cut silently (works on text fields only)
+    // Typing a number or a text. aria-describedby connects the feedback to the field, for screen readers.
+    // 255 = the longest answer that the LMS can save
     // שדה מספר או טקסט: תווית שמחוברת לשדה, והמשוב מחובר לשדה (כדי שקורא המסך יקריא אותו עם השדה).
     // מגבלת 255 תווים = המקסימום שהמערכת שומרת בתשובה, כדי שתשובה ארוכה לא תיחתך בשקט (פועל רק על שדות טקסט)
     if (isTypedAnswer(part)) {
@@ -114,7 +113,7 @@ function buildPart(part) {
             </div>`;
     }
 
-    // One choice (radio buttons): an inner fieldset with its own legend
+    // Choosing one answer
     // בחירה אחת (כפתורי בחירה): מסגרת פנימית עם כותרת משלה
     if (part.type === "radio") {
         return `
@@ -125,7 +124,7 @@ function buildPart(part) {
             </fieldset>`;
     }
 
-    // Checkboxes: an inner fieldset with its own legend. The options are short, so they are in a grid of 2 columns (quiz-options-grid)
+    // Choosing a few answers, shown in 2 columns
     // תיבות סימון: מסגרת פנימית עם כותרת משלה. האפשרויות קצרות, ולכן הן ברשת של 2 עמודות
     return `
         <fieldset class="quiz-part">
@@ -142,14 +141,14 @@ function buildPart(part) {
 // =========================================================
 // 3. Building one whole question
 // 3. בניית שאלה שלמה אחת
-//    Each question is a fieldset with a legend (the title) – screen readers read the title before each option
+//    fieldset and legend = screen readers hear the question together with its answers
 //    כל שאלה היא מסגרת עם כותרת – קורא המסך מקריא את הכותרת לפני כל אפשרות
 // =========================================================
 
+// Build one question, by its type
 function buildQuestion(question) {
 
-    // Question 1 type: checkboxes (multiple answers).
-    // The answers are short, so they are shown side by side in a grid (quiz-options-grid) and not one under the other
+    // A question with a few right answers. The answers are short, so they are side by side
     // סוג שאלה 1: תיבות סימון (רב-ברירה).
     // התשובות קצרות, ולכן הן מוצגות אחת ליד השנייה ברשת ולא אחת מתחת לשנייה
     if (question.type === "checkbox") {
@@ -164,7 +163,7 @@ function buildQuestion(question) {
             </fieldset>`;
     }
 
-    // Question 2 type: radio buttons (one answer)
+    // A question with one right answer
     // סוג שאלה 2: כפתורי בחירה (חד-ברירה)
     if (question.type === "radio") {
         return `
@@ -177,11 +176,9 @@ function buildQuestion(question) {
             </fieldset>`;
     }
 
-    // Question 3 type: a group of parts, with the delivery note.
-    // Bootstrap row: on large screens the note is on the left and the parts on the right (so there is no need to scroll back to the note),
-    // and the parts scroll inside their own area, so the whole note is always seen (css/style.css). On a tablet the note comes first, then the parts.
-    // On a phone this note is hidden (Bootstrap d-none d-md-block), and js/quiz-note.js shows a floating note instead.
-    // The short fields (number and text) are side by side in a Bootstrap row, and the choice parts come after them, each in a full row
+    // A question with a few parts and a delivery note (question 3).
+    // On a large screen the note stays next to the parts while they scroll. On a tablet it comes before them.
+    // On a phone it is hidden, and quiz-note.js shows another one
     // סוג שאלה 3: קבוצה של חלקים, עם תעודת המשלוח.
     // שורה של בוטסטרפ: במסך גדול התעודה משמאל והחלקים מימין (כדי שלא יצטרכו לגלול חזרה לתעודה),
     // והחלקים נגללים בתוך אזור משלהם, כך שתמיד רואים את כל התעודה (קובץ העיצוב). בטאבלט קודם התעודה ואחריה החלקים.
@@ -219,16 +216,16 @@ function buildQuestion(question) {
 
 
 // =========================================================
-// 4. Building the whole form when the page loads
+// 4. Building the whole quiz when the page loads
 // 4. בניית הטופס כולו כשהעמוד נטען
 // =========================================================
 
-// Find the empty place for the questions and the "check answers" button
+// The place of the questions, and the "check answers" button
 // מוצאים את המקום הריק לשאלות ואת כפתור "בדיקת תשובות"
 const quizQuestionsContainer = document.getElementById("quiz-questions");
 const quizCheckButton = document.getElementById("quiz-submit");
 
-// Build all the questions, one after the other, and put them in the empty place
+// Build all the questions and put them on the page
 // בונים את כל השאלות אחת אחרי השנייה, ומכניסים אותן למקום הריק
 let quizHtml = "";
 quizQuestions.forEach(function (question) {
@@ -236,7 +233,7 @@ quizQuestions.forEach(function (question) {
 });
 quizQuestionsContainer.innerHTML = quizHtml;
 
-// The button text comes from the data file
+// The text of the button comes from quiz-data.js
 // הטקסט של הכפתור מגיע מקובץ הנתונים
 quizCheckButton.textContent = quizMessages.submitButton;
 
@@ -246,18 +243,18 @@ quizCheckButton.textContent = quizMessages.submitButton;
 // 5. הצגת משוב
 // =========================================================
 
-// The first field that has a missing or invalid answer (the focus moves to it after checking)
+// The first field that is missing or invalid. After the check, the focus moves to it
 // השדה הראשון שיש בו תשובה חסרה או לא תקינה (הפוקוס עובר אליו אחרי הבדיקה)
 let firstProblemField = null;
 
-// Show feedback under a question or a part: a tag (symbol + word) and the message from the data file.
-// status = "correct" / "partial" / "wrong" / "missing" / "invalid" – the CSS colors the box by it
+// Show feedback under a question: a tag with the result, and a message. The game uses it too.
+// status = "correct" / "partial" / "wrong" / "missing" / "invalid". The CSS colors the box by it
 // הצגת משוב מתחת לשאלה או לחלק: תגית (סמל ומילה) וההודעה מקובץ הנתונים.
 // הסטטוס = נכונה / חלקית / שגויה / חסרה / לא תקינה – העיצוב צובע את התיבה לפיו
 function showFeedback(id, status, message) {
     const feedbackBox = document.getElementById(id + "-feedback");
 
-    // Reset the box first, so the animation runs again on every check
+    // Clean the box first, so the movement runs again in every check
     // קודם מאפסים את התיבה, כדי שהאנימציה תרוץ מחדש בכל בדיקה
     feedbackBox.className = "quiz-feedback";
     void feedbackBox.offsetWidth;
@@ -266,13 +263,13 @@ function showFeedback(id, status, message) {
     feedbackBox.innerHTML = `<span class="quiz-feedback-label">${quizMessages.statusLabels[status]}</span> ${message}`;
 }
 
-// Does the answer have a problem that must be fixed: missing or invalid (not a wrong answer)
+// Is the answer missing or invalid? (A wrong answer does not count here)
 // האם יש בתשובה בעיה שצריך לתקן: חסרה או לא תקינה (לא תשובה שגויה)
 function isMissingOrInvalid(status) {
     return status === "missing" || status === "invalid";
 }
 
-// Remember the first field with a problem (missing or invalid), so we can move the focus to it
+// Remember the first field that is missing or invalid
 // זוכרים את השדה הראשון שיש בו בעיה (חסרה או לא תקינה), כדי להעביר אליו את הפוקוס
 function rememberProblem(status, field) {
     if (isMissingOrInvalid(status) && firstProblemField === null) {
@@ -280,8 +277,8 @@ function rememberProblem(status, field) {
     }
 }
 
-// The end of checking a typed field (number or text): mark a missing or invalid answer for screen readers (aria-invalid),
-// show the feedback, and remember the field if it has a problem
+// The last step in checking a typed answer: show the feedback, and mark the field if it is missing or invalid.
+// aria-invalid = screen readers hear that the field has a problem
 // הסוף של בדיקת שדה הקלדה (מספר או טקסט): מסמנים לקורא המסך תשובה חסרה או לא תקינה,
 // מציגים את המשוב, וזוכרים את השדה אם יש בו בעיה
 function showTypedFieldResult(part, input, status) {
@@ -292,12 +289,12 @@ function showTypedFieldResult(part, input, status) {
 
 
 // =========================================================
-// 6. Checking functions – each one checks one question or part and shows its feedback
+// 6. Checking the answers: one function for each type of question
 // 6. פונקציות בדיקה – כל אחת בודקת שאלה או חלק אחד ומציגה את המשוב שלה
 // =========================================================
 
-// Checkboxes (question 1 and part 3 of question 3):
-// nothing checked = missing, all the correct ones and no wrong one = correct, none of the correct ones = wrong, anything else = partial
+// Check a question with a few right answers.
+// Nothing chosen = missing, only right answers and all of them = correct, only wrong answers = wrong, all the rest = partly correct
 // תיבות סימון (שאלה 1 וחלק 3 של שאלה 3):
 // לא סומן כלום = חסרה, כל הנכונות ואף שגויה = נכונה, אף אחת מהנכונות = שגויה, כל מצב אחר = חלקית
 function checkCheckboxGroup(groupId, options, feedback) {
@@ -305,7 +302,7 @@ function checkCheckboxGroup(groupId, options, feedback) {
     let correctChecked = 0;
     let wrongChecked = 0;
 
-    // Count: how many correct options exist, how many correct ones were checked, how many wrong ones were checked
+    // Count the right answers, and what the learner chose
     // סופרים: כמה אפשרויות נכונות יש, כמה נכונות סומנו, כמה שגויות סומנו
     options.forEach(function (option) {
         const input = document.getElementById(groupId + "-" + option.value);
@@ -321,7 +318,7 @@ function checkCheckboxGroup(groupId, options, feedback) {
         }
     });
 
-    // Decide the status by the counts
+    // Decide the result
     // קובעים את הסטטוס לפי הספירה
     let status;
     if (correctChecked === 0 && wrongChecked === 0) {
@@ -334,8 +331,7 @@ function checkCheckboxGroup(groupId, options, feedback) {
         status = "partial";
     }
 
-    // Choose the message. Partial with all the correct ones checked = there is also an extra one:
-    // the status stays "partial", only the text is different (partialExtra)
+    // If the learner chose all the right answers and also a wrong one, there is a special message
     // בוחרים את ההודעה. חלקית כשכל הנכונות סומנו = סומנה גם תשובה מיותרת:
     // הסטטוס נשאר חלקית, רק הטקסט שונה
     let message = feedback[status];
@@ -347,20 +343,18 @@ function checkCheckboxGroup(groupId, options, feedback) {
     rememberProblem(status, document.querySelector(`input[name="${groupId}"]`));
 }
 
-// Radio buttons (question 2 and the description part of question 3): nothing chosen = missing, otherwise the message of the chosen answer
+// Check a question with one right answer. Each answer has its own message
 // כפתורי בחירה (שאלה 2 וחלק התיאור של שאלה 3): לא נבחר כלום = חסרה, אחרת ההודעה של התשובה שנבחרה
 function checkRadioGroup(question) {
     const checkedInput = document.querySelector(`input[name="${question.id}"]:checked`);
 
-    // Nothing chosen
-    // לא נבחרה תשובה
     if (checkedInput === null) {
         showFeedback(question.id, "missing", question.feedback.missing);
         rememberProblem("missing", document.querySelector(`input[name="${question.id}"]`));
         return;
     }
 
-    // Find the chosen answer in the data, and show its own message
+    // Find the chosen answer in quiz-data.js
     // מוצאים בנתונים את התשובה שנבחרה, ומציגים את ההודעה שלה
     const chosenOption = question.options.find(function (option) {
         return option.value === checkedInput.value;
@@ -376,13 +370,13 @@ function checkRadioGroup(question) {
     showFeedback(question.id, status, chosenOption.message);
 }
 
-// Number field (question 3): empty = missing, letters or not a whole number = invalid (validation), then right or wrong
+// Check a typed number. Letters or a number that is not whole = invalid
 // שדה מספר (שאלה 3): ריק = חסרה, אותיות או מספר לא שלם = לא תקינה (ולידציה), ואז נכונה או שגויה
 function checkNumberField(part) {
     const input = document.getElementById(part.id);
     let status;
 
-    // badInput = the browser could not read the text as a number (for example letters)
+    // badInput = the learner typed something that is not a number
     // הדפדפן לא הצליח לקרוא את מה שהוקלד כמספר (למשל אותיות)
     if (input.validity.badInput) {
         status = "invalid";
@@ -399,13 +393,13 @@ function checkNumberField(part) {
     showTypedFieldResult(part, input, status);
 }
 
-// Text field (question 3): empty = missing. The check ignores spaces, dashes and upper/lower case
+// Check a typed text. Spaces, dashes and small or capital letters do not matter
 // שדה טקסט (שאלה 3): ריק = חסרה. הבדיקה מתעלמת מרווחים, מקפים ואותיות גדולות/קטנות
 function checkTextField(part) {
     const input = document.getElementById(part.id);
     let status;
 
-    // Clean the text: remove spaces and dashes, change to upper case (the same for the answer)
+    // Clean both texts in the same way, and then compare them
     // מנקים את הטקסט: מורידים רווחים ומקפים, ומעבירים לאותיות גדולות (וכך גם את התשובה)
     const typedText = input.value.replace(/[\s-]/g, "").toUpperCase();
     const answerText = part.answer.replace(/[\s-]/g, "").toUpperCase();
@@ -423,23 +417,22 @@ function checkTextField(part) {
 
 
 // =========================================================
-// 7. "Check answers": check all the questions and move the focus
+// 7. "Check answers": checking the whole quiz
 // 7. "בדיקת תשובות": בודקים את כל השאלות ומעבירים את הפוקוס
 // =========================================================
 
-// The form of the summary quiz
-// הטופס המסכם
 const quizForm = document.getElementById("quiz-form");
 
+// Runs when the learner clicks "check answers"
 quizForm.addEventListener("submit", function (event) {
 
-    // Stop the form from reloading the page (the default of a form)
+    // Without this, the browser reloads the page
     // עוצרים את הטופס מלרענן את העמוד (מה שטופס עושה כברירת מחדל)
     event.preventDefault();
 
     firstProblemField = null;
 
-    // Check every question with the checking function of its type
+    // Check every question, by its type
     // בודקים כל שאלה עם פונקציית הבדיקה של הסוג שלה
     quizQuestions.forEach(function (question) {
 
@@ -449,7 +442,7 @@ quizForm.addEventListener("submit", function (event) {
             checkRadioGroup(question);
         } else {
 
-            // Question 3: check each of its parts
+            // Question 3: check each part
             // שאלה 3: בודקים כל אחד מהחלקים שלה
             question.parts.forEach(function (part) {
                 if (part.type === "number") {
@@ -465,7 +458,7 @@ quizForm.addEventListener("submit", function (event) {
         }
     });
 
-    // If something is missing or invalid – move the focus to the first such field, so it is easy to fix
+    // If something is missing or invalid, move the focus there
     // אם משהו חסר או לא תקין – מעבירים את הפוקוס לשדה הראשון כזה, כדי שיהיה קל לתקן
     if (firstProblemField !== null) {
         firstProblemField.focus();

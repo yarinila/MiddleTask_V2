@@ -1,8 +1,7 @@
-// Keeping the answers of the summary quiz after a refresh, or after leaving and coming back.
-// Inside the LMS the answers are kept in cmi.suspend_data, outside it in the browser's localStorage.
-// Only the answers are kept (not the feedback). The saved data is deleted on submit.
-// Loaded after quiz-submit.js: it uses the form, the flat list of questions (submitItems), readAnswer and hasSubmitted,
-// and the helper functions in scorm.js (isLmsConnected, setLmsValue, saveLmsData, endLmsConnection).
+// Saving the answers of the summary quiz, so they stay after a refresh or after leaving and coming back.
+// Inside the course system (LMS) they are saved there. Outside it they are saved in the browser.
+// Only the answers are saved, not the feedback. They are deleted after submitting.
+// This file uses functions from quiz-submit.js and scorm.js, so it comes after them
 // שמירת התשובות של הטופס המסכם אחרי רענון, או אחרי יציאה וחזרה.
 // בתוך מערכת הלמידה התשובות נשמרות בשדה השמירה של המערכת, ומחוץ לה באחסון המקומי של הדפדפן.
 // נשמרות רק התשובות (לא המשוב). המידע השמור נמחק בהגשה.
@@ -15,11 +14,11 @@
 // 1. הגדרות
 // =========================================================
 
-// The key of the saved answers in the browser's storage (outside the LMS)
+// The name of the saved answers in the browser
 // המפתח של התשובות השמורות באחסון של הדפדפן (מחוץ למערכת)
 const savedAnswersKey = "tzomet-quiz-answers";
 
-// In review or browse mode nothing is saved and nothing is restored
+// Can we save now? When the learner only looks at an old attempt, nothing is saved
 // במצב צפייה או תצוגה מקדימה לא שומרים ולא משחזרים
 function canUseStorage() {
     return !isReviewOrBrowseMode;
@@ -27,12 +26,11 @@ function canUseStorage() {
 
 
 // =========================================================
-// 2. Reading the answers from the form, and putting them back
+// 2. Reading the answers from the quiz, and putting them back
 // 2. קריאת התשובות מהטופס, והחזרה שלהן לטופס
 // =========================================================
 
-// All the answers as one object, by the id of each question or part.
-// Checkboxes = a list of the checked values, radio = the chosen value ("" = none), number / text = the typed text
+// Collect all the answers from the quiz into one object
 // כל התשובות כאובייקט אחד, לפי המזהה של כל שאלה או חלק.
 // תיבות סימון = רשימת הערכים שסומנו, בחירה אחת = הערך שנבחר (ריק = לא נבחר), מספר או טקסט = מה שהוקלד
 function collectAnswers() {
@@ -51,8 +49,7 @@ function collectAnswers() {
     return answers;
 }
 
-// Fill the form with saved answers. A value that does not fit the question is skipped.
-// Filling by code does not fire change / input events, so no check runs and the submit button stays locked
+// Put saved answers back in the quiz. Answers that do not fit the question are skipped
 // מילוי הטופס בתשובות שמורות. ערך שלא מתאים לשאלה לא נכנס.
 // מילוי מהקוד לא מפעיל אירועי שינוי או הקלדה, ולכן שום בדיקה לא רצה וכפתור ההגשה נשאר נעול
 function restoreAnswers(answers) {
@@ -81,12 +78,12 @@ function restoreAnswers(answers) {
 
 // =========================================================
 // 3. Saving, loading and deleting.
-//    A failure is written in the console only – the learner keeps working without saving.
+//    If saving fails, the learner can continue as usual, and only the console shows it
 // 3. שמירה, טעינה ומחיקה.
 //    תקלה נרשמת רק בקונסול – הלומד ממשיך לעבוד בלי שמירה.
 // =========================================================
 
-// Save all the answers as JSON text. After the submit nothing is saved again
+// Save all the answers. After submitting, nothing is saved again
 // שמירת כל התשובות כטקסט. אחרי ההגשה לא שומרים יותר
 function saveAnswers() {
     if (!canUseStorage() || hasSubmitted) {
@@ -94,7 +91,7 @@ function saveAnswers() {
     }
     const answersText = JSON.stringify(collectAnswers());
 
-    // Inside the LMS: write the field, then ask the LMS to save it (setLmsValue already logs a failure)
+    // Inside the LMS: write the answers, and ask the LMS to keep them
     // בתוך המערכת: כותבים את השדה, ואז מבקשים מהמערכת לשמור (פונקציית הכתיבה כבר רושמת תקלה)
     if (isLmsConnected) {
         if (setLmsValue("cmi.suspend_data", answersText)) {
@@ -103,7 +100,7 @@ function saveAnswers() {
         return;
     }
 
-    // Outside the LMS: the browser's storage (may be blocked, for example in private browsing)
+    // Outside the LMS: save in the browser. Some browsers block this, for example in a private window
     // מחוץ למערכת: האחסון של הדפדפן (יכול להיות חסום, למשל בגלישה בסתר)
     try {
         localStorage.setItem(savedAnswersKey, answersText);
@@ -112,7 +109,7 @@ function saveAnswers() {
     }
 }
 
-// Read the saved answers. Returns null when there is nothing saved, or the saved text is broken
+// Read the saved answers. Returns null when there are none, or when they are broken
 // קריאת התשובות השמורות. מחזירה ריק כשאין כלום שמור, או כשהטקסט השמור פגום
 function loadSavedAnswers() {
     let answersText = "";
@@ -142,8 +139,7 @@ function loadSavedAnswers() {
     return null;
 }
 
-// Delete the saved answers – called by submitQuiz (quiz-submit.js).
-// Inside the LMS an empty field is written; the submit saves it together with everything else, before quit
+// Delete the saved answers (quiz-submit.js uses it after submitting)
 // מחיקת התשובות השמורות – נקרא מתוך פונקציית ההגשה.
 // בתוך המערכת נכתב שדה ריק; ההגשה שומרת אותו יחד עם כל השאר, לפני סגירת החיבור
 function clearSavedAnswers() {
@@ -163,8 +159,8 @@ function clearSavedAnswers() {
     }
 }
 
-// Leaving the page: first save the answers (also a text field the learner did not leave yet),
-// and only then close the LMS connection – after quit nothing can be written
+// When leaving the page: first save the answers, and only then close the connection.
+// After the connection is closed, nothing can be saved
 // יציאה מהעמוד: קודם שומרים את התשובות (גם שדה טקסט שהלומד עוד לא יצא ממנו),
 // ורק אחר כך סוגרים את החיבור למערכת – אחרי הסגירה אי אפשר לכתוב
 function saveAndLeave() {
@@ -174,11 +170,11 @@ function saveAndLeave() {
 
 
 // =========================================================
-// 4. Start – runs when the page loads
+// 4. Start: runs when the page loads
 // 4. התחלה – רץ כשהעמוד נטען
 // =========================================================
 
-// Fill the form with the saved answers, if there are any
+// If there are saved answers, put them back in the quiz
 // ממלאים את הטופס בתשובות השמורות, אם יש
 if (canUseStorage()) {
     const savedAnswers = loadSavedAnswers();
@@ -187,12 +183,11 @@ if (canUseStorage()) {
     }
 }
 
-// Save on every change of an answer (change = a choice, or leaving a field – not every key press)
+// Save after every change of an answer
 // שמירה בכל שינוי תשובה (בחירה, או יציאה משדה – לא בכל הקשה)
 quizForm.addEventListener("change", saveAnswers);
 
-// scorm.js closes the connection on pagehide. Its listener is replaced with one that saves first and then closes,
-// so the order is sure (listeners run in the order they were added, and scorm.js is loaded first)
+// scorm.js also closes the connection when leaving the page. We replace it with our function, which saves first and then closes
 // קובץ הסקורם סוגר את החיבור ביציאה מהעמוד. מחליפים את המאזין שלו במאזין ששומר קודם ואז סוגר,
 // כדי שהסדר יהיה בטוח (מאזינים רצים לפי סדר ההוספה, וקובץ הסקורם נטען ראשון)
 window.removeEventListener("pagehide", endLmsConnection);

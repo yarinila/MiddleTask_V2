@@ -1,27 +1,30 @@
 /* ==========================================================================
-   Game content – the packages and the game texts
-   תוכן המשחק – החבילות וטקסטי המשחק
+   Game content: the packages and the texts of the game.
+   game.js shows the packages from this file, one after the other.
+   To change a package or a text, change it only here.
 
-   The game code (game.js) shows the packages from this file, one after the other.
-   To change or add a package – change it here only.
+   Each package has:
+   order       = the purchase order (what we ordered)
+   label       = the shipping label on the carton
+   contents    = what is really inside the carton
+   damagedSide = the damaged side: "front" / "side" / "back" / "otherSide" / "top" / "bottom", or null when there is no damage
+   problems    = the right answer: "quantity" / "sku" / "damage". An empty list = the package is OK
+   explanation = what Tzachi says when the learner is right
+   hint        = what Tzachi says when the learner is wrong
+
+   תוכן המשחק: החבילות וטקסטי המשחק.
    קוד המשחק מציג את החבילות מהקובץ הזה, אחת אחרי השנייה.
-   כדי לשנות או להוסיף חבילה – משנים רק כאן.
+   כדי לשנות חבילה או טקסט, משנים רק כאן.
 
-   Each package has / לכל חבילה יש:
-   order       – the purchase order (what we ordered) / הזמנת הרכש (מה הזמנו)
-   label       – the shipping label on the carton / מדבקת המשלוח שעל הקרטון
-   contents    – what is inside when the carton is opened / מה יש בפנים כשפותחים את הקרטון
-   damagedSide – the side with damage: "front" / "side" / "back" / "otherSide" / "top" / "bottom" (see cartonSides below), or null = no damage / הצד עם הנזק, או ריק = אין נזק
-   problems    – the right answer: the list of problems, empty = the package is OK
-                 התשובה הנכונה: רשימת הבעיות, ריקה = החבילה תקינה
-                 "quantity" / "sku" / "damage" (the report stage uses this list / שלב הדיווח משתמש ברשימה הזו)
-   explanation – shown when the learner is right / מוצג כשהלומד צודק
-   hint        – shown when the learner is wrong / מוצג כשהלומד טועה
+   לכל חבילה יש, לפי הסדר:
+   הזמנת הרכש (מה הזמנו), מדבקת המשלוח שעל הקרטון, מה יש באמת בפנים,
+   הצד הפגום (או ריק, אם אין נזק), הבעיות שצריך למצוא (רשימה ריקה = החבילה תקינה),
+   מה צחי אומר כשהלומד צודק, ומה הוא אומר כשהלומד טועה
    ========================================================================== */
 
 const gamePackages = [
 
-  /* ----- Package 1: OK – notebooks ----- */
+  /* ----- Package 1: OK (notebooks) ----- */
   /* ----- חבילה 1: תקינה – מחברות ----- */
   {
     order: { number: "PO-2026-2001", sku: "NB-A4-080", product: "מחברות A4, 80 דף", quantity: "40 יחידות" },
@@ -37,7 +40,7 @@ const gamePackages = [
     hint: "בדקו שוב: המק\"ט, הכמות והאריזה תואמים להזמנה?"
   },
 
-  /* ----- Package 2: quantity gap – blue pens ----- */
+  /* ----- Package 2: wrong quantity (blue pens) ----- */
   /* ----- חבילה 2: פער בכמות – עטים כחולים ----- */
   {
     order: { number: "PO-2026-1052", sku: "PEN-BL-025", product: "עטים כדוריים כחולים 0.7 מ\"מ", quantity: "100 יחידות" },
@@ -53,7 +56,7 @@ const gamePackages = [
     hint: "השוו את הכמות שעל המדבקה לכמות שהוזמנה."
   },
 
-  /* ----- Package 3: wrong item code – binders ----- */
+  /* ----- Package 3: wrong item code (binders) ----- */
   /* ----- חבילה 3: מק"ט שגוי – קלסרים ----- */
   {
     order: { number: "PO-2026-2017", sku: "BND-A4-BL", product: "קלסר A4 כחול", quantity: "20 יחידות" },
@@ -69,7 +72,7 @@ const gamePackages = [
     hint: "השוו את המק\"ט שעל המדבקה, תו אחרי תו, למק\"ט בהזמנה."
   },
 
-  /* ----- Package 4: damaged carton (only on the side) – A4 paper ----- */
+  /* ----- Package 4: damaged carton, only on one side (A4 paper) ----- */
   /* ----- חבילה 4: אריזה פגומה (רק בצד) – דפי A4 ----- */
   {
     order: { number: "PO-2026-2023", sku: "PPR-A4-500", product: "דפי A4, חבילה של 500", quantity: "10 חבילות" },
@@ -85,7 +88,7 @@ const gamePackages = [
     hint: "סובבו את הקרטון ובדקו את כל הצדדים שלו."
   },
 
-  /* ----- Package 5: OK – desk lamp ----- */
+  /* ----- Package 5: OK (desk lamp) ----- */
   /* ----- חבילה 5: תקינה – מנורת שולחן ----- */
   {
     order: { number: "PO-2026-2031", sku: "LMP-DSK-01", product: "מנורת שולחן LED", quantity: "1 יחידה" },
@@ -101,7 +104,7 @@ const gamePackages = [
     hint: "בדקו שוב: המק\"ט, הכמות והאריזה תואמים להזמנה?"
   },
 
-  /* ----- Package 6: two problems (quantity + item code) – markers ----- */
+  /* ----- Package 6: two problems, quantity and item code (markers) ----- */
   /* ----- חבילה 6: שתי בעיות (כמות ומק"ט) – טושים ----- */
   {
     order: { number: "PO-2026-2040", sku: "MRK-12-AS", product: "טושים צבעוניים, מארז 12", quantity: "30 מארזים" },
@@ -118,15 +121,15 @@ const gamePackages = [
   }
 ];
 
-/* ----- General game texts ----- */
+/* ----- Texts of the game ----- */
 /* ----- טקסטים כלליים של המשחק ----- */
 const gameMessages = {
 
-  // The counter that screen readers say for the progress circles. "{current}" and "{total}" are replaced by numbers
+  // The sentence that screen readers hear instead of the progress circles. {current} and {total} turn into numbers
   // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "חבילה {current} מתוך {total}",
 
-  // The 6 sides of the carton (name = the value used in "damagedSide"; title = the name of the side, shown when it faces the learner: between the turning arrows, and on a phone above the carton)
+  // The 6 sides of the carton. name = the word used in "damagedSide", title = the name that the learner sees
   // 6 הצדדים של הקרטון (השם = הערך של צד הנזק בחבילות; הכותרת = שם הצד, שמוצג כשהוא מול הלומדת: בין חצי הסיבוב, ובטלפון מעל הקרטון)
   cartonSides: [
     { name: "front",     title: "חזית" },
@@ -137,60 +140,59 @@ const gameMessages = {
     { name: "bottom",    title: "תחתית" }
   ],
 
-  // The text for a damaged side: shown after the name of the side, and it is also what screen readers say for the drawing of the tear
+  // The text for a damaged side. It is seen next to the name of the side, and screen readers hear it too
   // הטקסט לצד פגום: מוצג אחרי שם הצד, וזה גם מה שקורא המסך אומר על הציור של הקרע
   damageText: "קרע בקרטון",
 
-  // Feedback texts that are the same for all packages
+  // Feedback for a wrong pile, and for the end of the sorting
   // טקסטי משוב שזהים לכל החבילות
   recheck:          "יש פרט שכדאי לבדוק שוב.",
   actuallyOk:       "רגע, החבילה הזו בעצם תקינה.",
   allPackagesDone:  "סיימתם לבדוק את כל החבילות!",
 
-  // Tzachi's welcome lines (also after "play again"). "\n" = a new line in the bubble
+  // What Tzachi says at the start of the game. "\n" = a new line
   // משפטי הפתיחה של צחי (גם אחרי "משחק חוזר"). הסימן של שורה חדשה = מעבר שורה בבועה
   welcome: "ברוכים הבאים למשמרת! הקרטונים לא יבדקו את עצמם.\nהשוו להזמנת הרכש, בדקו את הקרטון ובחרו את הערמה המתאימה.",
 
-  // Opening the carton: the side name after opening, short on the screen (the contents are on the slip inside the box),
-  // and what screen readers also hear after it ("{contents}" = the contents of the package)
+  // After opening the carton: the short name on the screen, and what screen readers hear.
+  // {contents} turns into what is inside the carton
   // פתיחת הקרטון: שם הצד אחרי הפתיחה, קצר על המסך (התכולה כתובה על הפתק שבתוך הקופסה),
   // ומה שקורא המסך שומע גם אחריו (במקום הסימן של התכולה תופיע התכולה של החבילה)
   openedSide: "מכסה – פתוח",
   openedContents: ". בפנים: {contents}",
 
-  // The icon of the sound button, when the sound is on and when it is off
+  // The icon of the sound button: sound on, sound off
   // האייקון של כפתור הצליל, כשהצליל פועל וכשהוא כבוי
   soundOn:  "🔊",
   soundOff: "🔇",
 
-  // Phone only: the line under the two check buttons (carton / data), for each check
+  // Phone only: the line of text under the two check buttons
   // רק בטלפון: השורה מתחת לשני כפתורי הבדיקה (קרטון / נתונים), לכל בדיקה
   tabHints: {
     carton: "בדקו את הקרטון מכל הצדדים, וגם מבפנים.",
     data:   "השוו בין המדבקה להזמנת הרכש."
   },
 
-  // Tzachi's line when the sorting ends and the report stage starts
+  // What Tzachi says between the sorting and the report
   // המשפט של צחי כשהמיון נגמר ומתחיל שלב הדיווח
   toReport: "בדקתם? מיינתם? עכשיו שגם המערכת תדע."
 };
 
-/* ----- Texts of the report stage (the WMS simulation) ----- */
+/* ----- Texts of the report stage ----- */
 /* ----- טקסטים של שלב הדיווח (הדמיית מערכת ניהול המחסן) ----- */
 const reportMessages = {
 
-  // The counter that screen readers say for the progress circles. "{current}" and "{total}" are replaced by numbers
+  // The sentence that screen readers hear instead of the progress circles. {current} and {total} turn into numbers
   // המונה שקורא המסך אומר בשביל עיגולי ההתקדמות. במקום "{current}" ו-"{total}" יופיעו מספרים
   counter: "דיווח {current} מתוך {total}",
 
-  // The tag that shows to which pile the package was sorted ("{pile}" = the pile name)
+  // The tag with the pile of the package. {pile} turns into the name of the pile
   // התגית שמראה לאיזו ערמה החבילה מוינה (במקום "{pile}" יופיע שם הערמה)
   sortedTo: "מוין לערמת: {pile}",
   pileNames: { ok: "תקין", problem: "לא תקין" },
 
-  // The guide of the first report: 4 steps like the sample in section 3, shown in Tzachi's bubble. Each step has its fields (the ids in the HTML):
-  // the area around them is highlighted, and the guide moves on when the step is done (step 1 – the search found the order;
-  // the other steps – the shown fields are filled). Step 3 is skipped when "no exception" is marked
+  // The guide of the first report: 4 steps that Tzachi explains.
+  // fields = the fields of the step. When they are filled in, the guide moves to the next step
   // ההדרכה של הדיווח הראשון: 4 שלבים כמו בדוגמה במקטע 3, מוצגים בבועה של צחי. לכל שלב יש את השדות שלו (המזהים בקובץ העמוד):
   // האזור שמסביבם מודגש, וההדרכה ממשיכה כשהשלב הושלם (שלב 1 – החיפוש מצא את ההזמנה;
   // שאר השלבים – השדות המוצגים מלאים). שלב 3 מדולג כשמסומן "אין חריגה"
@@ -205,7 +207,7 @@ const reportMessages = {
       text: "שלב 4: הכול מוכן? לחצו על \"אישור דיווח\"." }
   ],
 
-  // The field names, for the "missing" message
+  // The names of the fields, for the message about missing fields
   // שמות השדות, בשביל הודעת "חסר"
   fieldNames: {
     "report-order":              "מספר הזמנה",
@@ -216,12 +218,12 @@ const reportMessages = {
     "report-damage-description": "תיאור הפגם"
   },
 
-  // The search button: no order number was typed, or there is no open order with this number
+  // Messages of the search: nothing was typed, or the order was not found
   // כפתור החיפוש: לא הוקלד מספר הזמנה, או שאין הזמנה פתוחה עם המספר הזה
   searchEmpty:      "הקלידו מספר הזמנה ואז לחצו על \"חיפוש\".",
   orderNotFound:    "אין הזמנה פתוחה עם המספר הזה. בדקו את \"מס' הזמנה\" במדבקה.",
 
-  // Feedback texts of the report ("{fields}" = the names of the missing fields)
+  // Feedback for the report. {fields} turns into the names of the missing fields
   // טקסטי המשוב של הדיווח (במקום "{fields}" יופיעו שמות השדות החסרים)
   missing:          "חסר למלא: {fields}.",
   invalidQuantity:  "הכמות צריכה להיות מספר שלם, 0 או יותר.",
@@ -231,5 +233,5 @@ const reportMessages = {
   wrongQuantity:    "הכמות לא תואמת למה שהגיע בפועל. כמה כתוב במדבקה?",
   partialProblems:  "כיוון נכון, אבל סוג החריגה לא מלא. השוו שוב את המדבקה להזמנה.",
   wrongProblems:    "סוג החריגה לא מדויק. השוו את המדבקה להזמנה: אריזה, כמות, סוג ודגם.",
-  reportDone:       "הדיווח נקלט במערכת. יפה!"
+  reportDone:       "הדיווח נשלח בהצלחה. יפה!"
 };

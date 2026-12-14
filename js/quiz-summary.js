@@ -1,7 +1,5 @@
-// The summary of the quiz for download: after the submit a button appears, it fills the summary and opens the print window,
-// where the learner saves it as PDF (the CSS prints only the summary). Nothing is sent to the LMS or saved.
-// Uses what already exists: the questions (quiz-data.js), the answers (collectAnswers in quiz-storage.js),
-// the score and the check results (quiz-submit.js), the feedback that the check showed (quiz.js), and the learner name (scorm.js).
+// The summary of the quiz for download. After submitting, a button appears. It opens the print window, where the learner can save a PDF.
+// Nothing is sent or saved here. This file uses the questions, the answers, the score and the feedback from the other quiz files
 // הסיכום של הטופס להורדה: אחרי ההגשה מופיע כפתור, שממלא את הסיכום ופותח את חלון ההדפסה,
 // ושם הלומד שומר אותו כקובץ (העיצוב מדפיס רק את הסיכום). שום דבר לא נשלח למערכת ולא נשמר.
 // משתמש במה שכבר קיים: השאלות, התשובות, הציון ותוצאות הבדיקה, המשוב שהבדיקה הציגה, ושם הלומד.
@@ -15,11 +13,11 @@
 const summaryActions = document.getElementById("quiz-summary-actions");
 const summaryContainer = document.getElementById("quiz-print-summary");
 
-// The page title, so it can come back after printing (while printing, the title is the name of the PDF file)
+// The name of the page. It changes while printing, because it becomes the name of the PDF file
 // כותרת העמוד, כדי שתחזור אחרי ההדפסה (בזמן ההדפסה הכותרת היא שם קובץ ההורדה)
 const pageTitle = document.title;
 
-// Add an element with plain text (textContent = typed text is shown as text, never as code)
+// Add an element with text to the page. textContent = what the learner typed is always shown as text, and never runs as code
 // הוספת אלמנט עם טקסט רגיל (טקסט שהוקלד מוצג כטקסט ולא כקוד)
 function addSummaryElement(parent, tagName, text, className) {
     const element = document.createElement(tagName);
@@ -31,7 +29,7 @@ function addSummaryElement(parent, tagName, text, className) {
     return element;
 }
 
-// The answer as text: number / text = what was typed; choices = the texts of the chosen options (not values or letters)
+// The learner's answer as text. In questions with options, it is the text of the chosen answers
 // התשובה כטקסט: מספר או טקסט = מה שהוקלד; בחירה = הטקסטים של האפשרויות שנבחרו (לא ערכים ולא אותיות)
 function getAnswerText(item, answer) {
     if (isTypedAnswer(item)) {
@@ -45,7 +43,7 @@ function getAnswerText(item, answer) {
     }).join(", ");
 }
 
-// A line with a bold title and plain text after it (for example "התשובה שלך:" and the answer)
+// Add a line with a bold title and text after it
 // שורה עם כותרת מודגשת וטקסט רגיל אחריה (למשל "התשובה שלך:" והתשובה)
 function addTitledLine(parent, title, text, className) {
     const line = addSummaryElement(parent, "p", "", className);
@@ -53,9 +51,7 @@ function addTitledLine(parent, title, text, className) {
     line.append(text);
 }
 
-// One question or part, as a card: number and question, the answer, the result tag and the feedback.
-// The tag gets the same feedback class as on screen (quiz-feedback-correct / partial / wrong), so it has the same colors.
-// The feedback box holds the tag and then the message, so its last part is the message the learner saw
+// Add one question to the summary: the question, the answer, the result and the feedback
 // שאלה או חלק אחד, ככרטיס: מספר ושאלה, התשובה, תגית התוצאה והמשוב.
 // התגית מקבלת את אותה מחלקת משוב כמו במסך (נכונה, חלקית, שגויה), ולכן יש לה אותם צבעים.
 // בתיבת המשוב יש קודם תגית ואחריה ההודעה, ולכן החלק האחרון שלה הוא ההודעה שהלומד ראה
@@ -71,7 +67,7 @@ function addSummaryItem(item, number, answer) {
     addTitledLine(itemCard, "משוב:", feedbackBox.lastChild.textContent.trim(), "print-summary-feedback");
 }
 
-// The whole summary: a title bar, a box with the name (only a real name), date and time and the score, and every question (3 split into 3.1–3.4)
+// Build the whole summary: a title, the name, the date, the score and all the questions
 // הסיכום כולו: פס כותרת, תיבה עם השם (רק שם אמיתי), התאריך והשעה והציון, וכל השאלות (שאלה 3 בחלקים 3.1 עד 3.4)
 function buildSummary() {
     const answers = collectAnswers();
@@ -111,8 +107,7 @@ function buildSummary() {
 // 2. אירועים
 // =========================================================
 
-// After "Submit" – this listener runs after the submit in quiz-submit.js (it was added after it).
-// The button appears only if the submit really happened
+// After a click on "Submit", show the download button, but only if the quiz was really submitted
 // אחרי "הגשה" – המאזין הזה רץ אחרי ההגשה בקובץ ההגשה (כי הוא נוסף אחריו).
 // הכפתור מופיע רק אם ההגשה באמת קרתה
 quizFinalSubmitButton.addEventListener("click", function () {
@@ -121,8 +116,7 @@ quizFinalSubmitButton.addEventListener("click", function () {
     }
 });
 
-// "Download summary": fill the summary, change the page title (= the file name: "סיכום - name", or only "סיכום"),
-// mark the page as printing the summary (the CSS hides everything else), and open the print window
+// "Download summary": build the summary, change the name of the page and open the print window
 // "הורדת סיכום": ממלאים את הסיכום, משנים את כותרת העמוד (= שם הקובץ: "סיכום - שם", או רק "סיכום"),
 // מסמנים שהעמוד מדפיס את הסיכום (העיצוב מסתיר את כל השאר), ופותחים את חלון ההדפסה
 document.getElementById("quiz-summary-download").addEventListener("click", function () {
@@ -132,7 +126,7 @@ document.getElementById("quiz-summary-download").addEventListener("click", funct
     window.print();
 });
 
-// When the print window closes, the page goes back to normal: its title and its regular print
+// When the print window closes, bring the page back to normal
 // כשחלון ההדפסה נסגר, העמוד חוזר לרגיל: הכותרת שלו וההדפסה הרגילה שלו
 window.addEventListener("afterprint", function () {
     document.title = pageTitle;

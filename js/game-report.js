@@ -1,9 +1,7 @@
-// The game (section 4), stage 2 – reporting the sorted packages in the warehouse system (a WMS simulation), and the end screen.
-// The report has the same 4 steps as the sample of section 3: order number + search, the order details, the exception type and its fields, confirm.
-// It uses the results that game.js saved (gameSortedPackages, gameMistakes, gameFirstTryProblems) and Tzachi (tzachiSays),
-// and the texts from game-data.js (reportMessages).
-// Part 1: the fields, the search and the exception types. Part 2: showing the current report. Part 3: the guide of the first report
-// and the hint button. Part 4: checking the report. Part 5: the end screen and "play again".
+// The game (section 4), stage 2: the learner reports the packages in the warehouse system, and then sees the end screen.
+// The report has the same 4 steps as the example in section 3. The texts come from game-data.js, and the results from game.js.
+// Parts: 1. The fields and the search  2. Showing the current report  3. The guide and the hint button  4. Checking the report
+// 5. The end screen and "play again"
 // המשחק (מקטע 4), שלב 2 – דיווח על החבילות שמוינו במערכת המחסן (הדמיה), ומסך הסיום.
 // לדיווח יש אותם 4 שלבים כמו הדוגמה של מקטע 3: מספר הזמנה וחיפוש, פרטי ההזמנה, סוג החריגה והשדות שלו, אישור.
 // הוא משתמש בתוצאות שקובץ המשחק שמר ובצחי, ובטקסטים מקובץ נתוני המשחק.
@@ -12,11 +10,11 @@
 
 
 // =========================================================
-// 1. The fields, the search and the exception types
+// 1. The fields and the search
 // 1. השדות, החיפוש וסוגי החריגה
 // =========================================================
 
-// The places in the HTML that this file uses
+// The places on the page that this file uses
 // המקומות בקובץ העמוד שהקובץ הזה משתמש בהם
 const reportStage = document.getElementById("game-report-stage");
 const reportForm = document.getElementById("report-form");
@@ -31,27 +29,28 @@ const reportHintButton = document.getElementById("report-hint");
 const reportSortedTag = document.getElementById("report-sorted-tag");
 const reportLabel = document.getElementById("report-package");
 
-// What is above the stages: the column of Tzachi, and the column of the progress circles
+// The columns above the stages: Tzachi, and the progress
 // מה שנמצא מעל השלבים: העמודה של צחי, והעמודה של עיגולי ההתקדמות
 const gameHostColumn = document.getElementById("game-host-column");
 const gameProgressColumn = document.getElementById("game-progress-column");
 
-// The 6 report fields, in the order of the screen
+// All the fields of the report, from top to bottom
 // 6 שדות הדיווח, לפי הסדר במסך
 const reportFields = [reportOrderInput, reportProblemsGroup, reportQuantityInput, reportSkuInput,
     reportProductInput, reportDamageInput];
 
-// A typed code (order number or item code) without spaces at the sides and in capital letters, so "po-2026-2001 " = "PO-2026-2001"
+// Clean a code that was typed: no spaces at the sides, and capital letters.
+// This way "po-2026-2001 " is the same as "PO-2026-2001"
 // קוד שהוקלד (מספר הזמנה או מק"ט) בלי רווחים בצדדים ובאותיות גדולות, כך שאותיות קטנות ורווחים לא משנים
 function normalizeCode(text) {
     return text.trim().toUpperCase();
 }
 
-// true after the search found an order (step 1 of the guide is done)
+// Was the order found?
 // אמת אחרי שהחיפוש מצא הזמנה (שלב 1 של ההדרכה הושלם)
 let isReportOrderFound = false;
 
-// Show the details of an order in the table (item code, product type, ordered quantity), or "—" when there is no order
+// Show the order details in the table, or "—" when there is no order
 // הצגת הפרטים של הזמנה בטבלה (מק"ט, סוג המוצר, הכמות שהוזמנה), או קו כשאין הזמנה
 function showOrderDetails(order) {
     document.getElementById("report-order-sku").textContent = order === undefined ? "—" : order.sku;
@@ -59,7 +58,7 @@ function showOrderDetails(order) {
     document.getElementById("report-order-quantity").textContent = order === undefined ? "—" : order.quantity;
 }
 
-// "Search": find the open order with the typed number and show its details in the table (or explain why not)
+// Search for the order number that was typed, and show its details. If it is not found, Tzachi explains why
 // "חיפוש": מוצאים את ההזמנה הפתוחה עם המספר שהוקלד ומציגים את הפרטים שלה בטבלה (או מסבירים למה לא)
 function searchOrder() {
     const orderNumber = normalizeCode(reportOrderInput.value);
@@ -79,8 +78,7 @@ function searchOrder() {
 
 document.getElementById("report-search").addEventListener("click", searchOrder);
 
-// Enter never sends the report (only the "confirm report" button does): in the order number field it searches,
-// on an exception type check box it does nothing, and in the other fields it only leaves the field
+// Enter never sends the report. In the order number field it searches, and in the other fields it only leaves the field
 // אנטר אף פעם לא שולח את הדיווח (רק כפתור "אישור דיווח" שולח): בשדה מספר ההזמנה הוא מחפש,
 // על תיבת סימון של סוג חריגה הוא לא עושה כלום, ובשאר השדות הוא רק יוצא מהשדה
 reportForm.addEventListener("keydown", function (event) {
@@ -95,7 +93,7 @@ reportForm.addEventListener("keydown", function (event) {
     }
 });
 
-// The codes of the marked exception types (for example ["quantity", "sku"])
+// Get the list of the exception types that were chosen
 // הקודים של סוגי החריגה שסומנו (למשל כמות ומק"ט)
 function getCheckedProblems() {
     const checkedProblems = [];
@@ -105,7 +103,7 @@ function getCheckedProblems() {
     return checkedProblems;
 }
 
-// Show the fields of every marked type, and make the others invisible (they keep their place, so the screen does not jump)
+// Show only the fields of the types that were chosen
 // מציגים את השדות של כל סוג שסומן, ואת השאר הופכים לבלתי נראים (הם שומרים על המקום שלהם, כדי שהמסך לא יקפוץ)
 function showExceptionFields() {
     const checkedProblems = getCheckedProblems();
@@ -116,7 +114,7 @@ function showExceptionFields() {
 
 reportProblemsGroup.addEventListener("change", showExceptionFields);
 
-// true when a field is shown (its type is marked). Invisible fields are not checked
+// Is this field shown now? Hidden fields are not checked
 // אמת כששדה מוצג (הסוג שלו סומן). שדות בלתי נראים לא נבדקים
 function isFieldShown(field) {
     return field.closest(".invisible") === null;
@@ -128,11 +126,11 @@ function isFieldShown(field) {
 // 2. הצגת הדיווח הנוכחי
 // =========================================================
 
-// The place of the current report in the sorted packages list. It is also the number of reports that were accepted (shown on the end screen)
+// The place of the current report in the list. It is also the number of reports that were finished
 // המקום של הדיווח הנוכחי ברשימת החבילות שמוינו. זה גם מספר הדיווחים שנקלטו (מוצג במסך הסיום)
 let currentReportIndex = 0;
 
-// Show the package to report: the progress circles, its pile, its shipping label, an empty form, and the guide (only in the first report)
+// Show the current report: the progress, the pile tag, the label and an empty form
 // הצגת המשלוח לדיווח: עיגולי ההתקדמות, הערמה שלו, מדבקת המשלוח שלו, טופס ריק, וההדרכה (רק בדיווח הראשון)
 function showReport() {
     const gamePackage = gameSortedPackages[currentReportIndex];
@@ -156,21 +154,20 @@ function showReport() {
     }
 }
 
-// Phone only (when the label floats, see the CSS): a field must not hide under the floating label.
-// When the field in focus is hidden under it, or when the phone keyboard is open and the learner types,
-// the page scrolls so the field is right under the label
+// Space for the name of the field, above the field (in pixels)
 // רק בטלפון (כשהמדבקה מרחפת, לפי העיצוב): אסור ששדה יסתתר מתחת למדבקה המרחפת.
 // כשהשדה שבפוקוס מוסתר מתחתיה, או כשהמקלדת של הטלפון פתוחה ומקלידים,
 // הדף נגלל כך שהשדה נמצא בדיוק מתחת למדבקה
 const FIELD_NAME_SPACE = 36;
 
-// The keyboard is open when the visible part of the screen is much lower than the page area (and the page is not zoomed)
+// Is the phone keyboard open? If so, the part of the page that we can see is much lower
 // המקלדת פתוחה כשהחלק הגלוי של המסך נמוך בהרבה מאזור הדף (והדף לא מוגדל)
 function isKeyboardOpen() {
     return window.visualViewport.scale === 1
         && window.visualViewport.height < document.documentElement.clientHeight * 0.75;
 }
 
+// Phone only: scroll the page so the field the learner is filling is not hidden under the label
 function showFieldUnderLabel() {
     const labelStyle = getComputedStyle(reportLabel);
     const field = document.activeElement;
@@ -188,9 +185,8 @@ function showFieldUnderLabel() {
 
 reportForm.addEventListener("focusin", showFieldUnderLabel);
 
-// Phone only: while the learner types, Tzachi stops floating and the label moves up to the menu (is-typing, see the CSS),
-// because Tzachi, the label and the keyboard together leave no room for the field. He comes back with his feedback
-// when a button or a check box is pressed, when Enter is pressed, and when the keyboard closes
+// Phone only: while the learner is typing, Tzachi moves away, to leave more room for the field.
+// He comes back when the learner presses a button or Enter, or closes the keyboard
 // רק בטלפון: בזמן ההקלדה צחי מפסיק לרחף והמדבקה עולה עד התפריט (לפי העיצוב),
 // כי צחי, המדבקה והמקלדת יחד לא משאירים מקום לשדה. הוא חוזר עם המשוב שלו
 // כשלוחצים על כפתור, על תיבת סימון או על אנטר, וכשהמקלדת נסגרת
@@ -201,7 +197,7 @@ function setTyping(isTyping) {
     }
 }
 
-// These run before the other actions of the form (capture), so Tzachi is already back when his feedback is shown
+// true at the end = these run first, so Tzachi is already back when he gives feedback
 // אלה פועלים לפני שאר הפעולות של הטופס, כך שצחי כבר חזר כשהמשוב שלו מוצג
 reportForm.addEventListener("click", function (event) {
     setTyping(event.target.matches(".wms-field"));
@@ -227,8 +223,7 @@ window.visualViewport.addEventListener("resize", function () {
     }
 });
 
-// The widths above the stage (Bootstrap grid): in the sorting stage Tzachi is as wide as the station and the progress is above the purchase order;
-// in the report stage Tzachi is as wide as the system screen and the progress is above the label (from 1200 pixels the report columns are 8 and 4)
+// Change the width of the columns above the stage, so they fit the sorting or the report
 // הרוחב של מה שמעל השלב (רשת של בוטסטרפ): בשלב המיון צחי ברוחב של העמדה וההתקדמות מעל הזמנת הרכש;
 // בשלב הדיווח צחי ברוחב של מסך המערכת וההתקדמות מעל המדבקה (מ־1200 פיקסלים העמודות של הדיווח הן 8 ו־4)
 function setReportLayout(isReport) {
@@ -236,8 +231,8 @@ function setReportLayout(isReport) {
     gameProgressColumn.classList.toggle("col-xl-4", isReport);
 }
 
-// The place of the pile tag: under the progress strip, and on a phone in the row of the "view the carton" button (before it),
-// so the form starts higher on the screen. It is checked when the page loads and when the screen changes its size (a turned phone)
+// Put the pile tag in its place: under the progress, or on a phone next to the carton button.
+// Checked again when the size of the screen changes
 // המקום של תגית הערמה: מתחת לפס ההתקדמות, ובטלפון בשורה של הכפתור "צפייה בקרטון" (לפניו),
 // כדי שהטופס יתחיל גבוה יותר במסך. נבדק כשהדף נטען וכשגודל המסך משתנה (טלפון שסובבו)
 function placeSortedTag() {
@@ -251,9 +246,8 @@ function placeSortedTag() {
 placeSortedTag();
 phoneScreen.addEventListener("change", placeSortedTag);
 
-// "View the carton": the carton of the reported package in a window (Bootstrap modal), to check again what was wrong with it.
-// The inspection station of the sorting (hidden in this stage) moves into the window with a new closed carton of the package (game.js),
-// so it turns exactly like in the sorting; when the window closes the station goes back to its place
+// "View the carton": opens a window with the carton of this report, to look at it again.
+// The check station from stage 1 moves into the window, and goes back when the window closes
 // "צפייה בקרטון": הקרטון של החבילה שמדווחים עליה בחלונית (חלונית של בוטסטרפ), כדי לבדוק שוב מה לא היה בסדר בו.
 // עמדת הבדיקה של המיון (מוסתרת בשלב הזה) עוברת לחלונית עם קרטון חדש וסגור של החבילה (קובץ המשחק),
 // כך שהיא מסתובבת בדיוק כמו במיון; כשהחלונית נסגרת העמדה חוזרת למקום שלה
@@ -271,9 +265,7 @@ cartonModalElement.addEventListener("hidden.bs.modal", function () {
     document.querySelector(".game-station-column").appendChild(stationFrame);
 });
 
-// The button between the stages: show the report stage and the first report. The pile tag is shown too
-// (the sound button in the strip is the same button as in the sorting, so the sounds stay on or off). The page scrolls to the top of the game (Tzachi and the progress),
-// and the focus moves to the system title without scrolling again (so the page does not jump down past the label on a phone)
+// The button between the stages: start the report stage, from the first package
 // הכפתור שבין השלבים: מציגים את שלב הדיווח ואת הדיווח הראשון. גם תגית הערמה מוצגת
 // (כפתור הצליל שבפס הוא אותו כפתור כמו במיון, ולכן הצלילים נשארים פועלים או כבויים). הדף נגלל לראש המשחק (צחי וההתקדמות),
 // והפוקוס עובר לכותרת המערכת בלי לגלול שוב (כדי שבטלפון הדף לא יקפוץ למטה אחרי המדבקה)
@@ -290,16 +282,16 @@ document.getElementById("game-to-report").addEventListener("click", function () 
 
 
 // =========================================================
-// 3. The guide of the first report (in Tzachi's bubble) and the hint button (from the second report)
+// 3. The guide and the hint button. The guide is only in the first report, and the hint button comes after it
 // 3. ההדרכה של הדיווח הראשון (בבועה של צחי) וכפתור הרמז (מהדיווח השני)
 // =========================================================
 
-// true while the guide is on (only in the first report), and the current step of the guide
+// Is the guide on, and which step is shown now
 // אמת כל עוד ההדרכה פועלת (רק בדיווח הראשון), והשלב הנוכחי של ההדרכה
 let isGuideOn = true;
 let guideStepIndex = 0;
 
-// Remove the highlight of the last step
+// Remove the mark from the last step
 // הסרת ההדגשה של השלב הקודם
 function hideGameGuideStep() {
     reportForm.querySelectorAll(".is-highlighted").forEach(function (area) {
@@ -307,8 +299,7 @@ function hideGameGuideStep() {
     });
 }
 
-// Highlight the area of the current step, like in the sample of section 3 (orange frame and a light background).
-// The area is the one around the step's fields (steps 2 and 3 – the exception types and their fields – are in the same area)
+// Mark the area of the current step
 // הדגשת האזור של השלב הנוכחי, כמו בדוגמה של מקטע 3 (מסגרת כתומה ורקע בהיר).
 // האזור הוא זה שמסביב לשדות של השלב (שלבים 2 ו-3 – סוגי החריגה והשדות שלהם – נמצאים באותו אזור)
 function highlightGuideFields() {
@@ -317,14 +308,14 @@ function highlightGuideFields() {
     document.getElementById(firstFieldId).closest(".wms-area").classList.add("is-highlighted");
 }
 
-// Show the current step: highlight its area, and Tzachi says its text in his bubble (screen readers hear it too)
+// Show the current step: mark its area, and Tzachi explains it
 // הצגת השלב הנוכחי: מדגישים את האזור שלו, וצחי אומר את הטקסט שלו בבועה (גם קורא המסך שומע אותו)
 function showGameGuideStep() {
     highlightGuideFields();
     tzachiSays(null, reportMessages.guideSteps[guideStepIndex].text);
 }
 
-// Is a step done? Step 1 – the search found the order; the other steps – none of their fields is in the list of missing fields
+// Is this step done? Step 1: the order was found. Other steps: none of their fields is missing
 // האם שלב הושלם? שלב 1 – החיפוש מצא את ההזמנה; שאר השלבים – אף שדה שלהם לא נמצא ברשימת השדות החסרים
 function isGuideStepDone(step, missingFields) {
     if (step.fields.includes("report-order")) {
@@ -335,8 +326,7 @@ function isGuideStepDone(step, missingFields) {
     });
 }
 
-// The guide shows the first step that is not done yet (up to the last step, "confirm"). So step 3 is skipped when it has no fields
-// ("no exception"), and the guide goes back if something was erased. Tzachi speaks only when the step changes
+// Move the guide to the first step that is not done yet. It can also go back, if the learner erased something
 // ההדרכה מציגה את השלב הראשון שעוד לא הושלם (עד השלב האחרון, "אישור"). כך שלב 3 מדולג כשאין לו שדות
 // ("אין חריגה"), וההדרכה חוזרת אחורה אם משהו נמחק. צחי מדבר רק כשהשלב משתנה
 function updateGuideStep() {
@@ -359,7 +349,7 @@ function updateGuideStep() {
 
 reportForm.addEventListener("change", updateGuideStep);
 
-// "Need a hint?": Tzachi tells how to fill the first field that is empty or wrong (the same text as the guide step of that field)
+// The hint button: Tzachi explains the first field that is missing or wrong
 // "צריכים רמז?": צחי אומר איך למלא את השדה הראשון שריק או שגוי (אותו טקסט כמו שלב ההדרכה של השדה הזה)
 reportHintButton.addEventListener("click", function () {
     const check = checkReportFields();
@@ -376,7 +366,7 @@ reportHintButton.addEventListener("click", function () {
 // 4. בדיקת הדיווח
 // =========================================================
 
-// The fields that are still empty: the order number, at least one exception type, and the shown fields of the marked types
+// Get the list of the fields that are still empty
 // השדות שעדיין ריקים: מספר ההזמנה, לפחות סוג חריגה אחד, והשדות המוצגים של הסוגים שסומנו
 function getMissingFields() {
     return reportFields.filter(function (field) {
@@ -387,8 +377,8 @@ function getMissingFields() {
     });
 }
 
-// Check the report without changing anything on the screen. Returns the result: status, the fields with a problem, and the message.
-// The order of the checks: missing fields, invalid values, and then wrong answers (the order number, the exception types, the values)
+// Check the report, and return the result: the status, the fields with a problem and the message.
+// It only checks, and does not change anything on the screen
 // בדיקת הדיווח בלי לשנות כלום במסך. מחזירה את התוצאה: סטטוס, השדות עם הבעיה, וההודעה.
 // סדר הבדיקות: שדות חסרים, ערכים לא תקינים, ואז תשובות שגויות (מספר ההזמנה, סוגי החריגה, הערכים)
 function checkReportFields() {
@@ -396,7 +386,7 @@ function checkReportFields() {
     const problems = gameSortedPackages[currentReportIndex].problems;
     const checkedProblems = getCheckedProblems();
 
-    // 1. Missing fields
+    // 1. Are there empty fields?
     // 1. שדות חסרים
     const missingFields = getMissingFields();
     if (missingFields.length > 0) {
@@ -406,8 +396,7 @@ function checkReportFields() {
         return { status: "missing", fields: missingFields, message: reportMessages.missing.replace("{fields}", names) };
     }
 
-    // 2. Invalid values: the received quantity (when "quantity" is marked) must be a whole number, 0 or more;
-    //    "no exception" cannot come with a problem
+    // 2. Do the answers make sense? The quantity must be a whole number, and "no exception" cannot come with a problem
     // 2. ערכים לא תקינים: הכמות שהתקבלה (כשמסומן "כמות") חייבת להיות מספר שלם, 0 או יותר;
     //    "אין חריגה" לא יכול לבוא יחד עם חריגה
     const quantity = Number(reportQuantityInput.value);
@@ -418,14 +407,13 @@ function checkReportFields() {
         return { status: "invalid", fields: [reportProblemsGroup], message: reportMessages.noneWithProblem };
     }
 
-    // 3. The order number: compared with the label of the package
+    // 3. Is it the right order number?
     // 3. מספר ההזמנה: משווים למדבקה של החבילה
     if (normalizeCode(reportOrderInput.value) !== label.orderNumber) {
         return { status: "wrong", fields: [reportOrderInput], message: reportMessages.wrongOrder };
     }
 
-    // 4. The exception types: exactly the problems of the package ("none" when it has no problems).
-    //    Only right types but not all of them = partial
+    // 4. Are these the right exception types? Only some of them = partly correct
     // 4. סוגי החריגה: בדיוק הבעיות של החבילה ("אין חריגה" כשאין לה בעיות).
     //    רק סוגים נכונים אבל לא כולם = חלקי
     const expectedProblems = problems.length > 0 ? problems : ["none"];
@@ -441,8 +429,7 @@ function checkReportFields() {
         return { status: "wrong", fields: [reportProblemsGroup], message: reportMessages.wrongProblems };
     }
 
-    // 5. The values of the marked types, compared with the label (what really arrived).
-    //    The product type and the damage description are free text, so any text is OK
+    // 5. Are the quantity and the item code the same as on the label? The texts about the product and the damage are free, so any text is OK
     // 5. הערכים של הסוגים שסומנו, בהשוואה למדבקה (מה שהגיע בפועל).
     //    סוג המוצר ותיאור הפגם הם טקסט חופשי, ולכן כל טקסט מתקבל
     if (checkedProblems.includes("quantity") && quantity !== parseInt(label.quantity)) {
@@ -455,7 +442,7 @@ function checkReportFields() {
     return { status: "correct", fields: [], message: reportMessages.reportDone };
 }
 
-// Remove the red marks from all the fields
+// Remove the red frame from all the fields
 // הסרת הסימון האדום מכל השדות
 function clearInvalidFields() {
     reportFields.forEach(function (field) {
@@ -463,8 +450,8 @@ function clearInvalidFields() {
     });
 }
 
-// "Confirm report": check, and then either accept the report, or mark the fields, let Tzachi explain and move the focus to the first field.
-// A wrong report never passes. Wrong and partial answers count as mistakes; missing and invalid are only reminders
+// "Confirm report": check the report. If it is right, continue. If not, mark the fields, and Tzachi explains.
+// Only wrong and partly correct reports count as mistakes
 // "אישור דיווח": בודקים, ואז או שהדיווח נקלט, או שמסמנים את השדות, צחי מסביר, והפוקוס עובר לשדה הראשון.
 // דיווח שגוי אף פעם לא עובר. תשובה שגויה או חלקית נספרת כטעות; חסר ולא תקין הם רק תזכורת
 reportForm.addEventListener("submit", function (event) {
@@ -485,15 +472,14 @@ reportForm.addEventListener("submit", function (event) {
     });
     tzachiSays(check.status, check.message);
 
-    // A group of check boxes cannot get the focus – its first box gets it
+    // The focus cannot move to a group, so it moves to the first checkbox in it
     // קבוצה של תיבות סימון לא יכולה לקבל פוקוס – התיבה הראשונה שלה מקבלת אותו
     const firstField = check.fields[0];
     const focusTarget = firstField === reportProblemsGroup ? firstField.querySelector("input") : firstField;
     focusTarget.focus();
 });
 
-// The report was accepted: stop the guide (it was only for the first report),
-// and move to the next report – or to the end screen after the last one
+// The report is right: stop the guide, and go to the next report or to the end screen
 // הדיווח נקלט: עוצרים את ההדרכה (היא הייתה רק לדיווח הראשון),
 // ועוברים לדיווח הבא – או למסך הסיום אחרי האחרון
 function reportAccepted() {
@@ -520,18 +506,18 @@ function reportAccepted() {
 // 5. מסך הסיום ו"משחק חוזר"
 // =========================================================
 
-// The card of the end screen
+// The end screen
 // הכרטיס של מסך הסיום
 const gameEndCard = document.getElementById("game-end");
 
-// Tzachi with his bubble, and the progress next to him: hidden on the end screen (Bootstrap d-none), so only the summary is seen
+// Hide or show Tzachi and the progress (they are hidden on the end screen)
 // צחי עם הבועה שלו, וההתקדמות שלידו: מוסתרים במסך הסיום (מחלקה של בוטסטרפ), כדי שיראו רק את הסיכום
 function setGameHostHidden(isHidden) {
     gameHostColumn.classList.toggle("d-none", isHidden);
     gameProgressColumn.classList.toggle("d-none", isHidden);
 }
 
-// Hide the report stage (and its pile tag) and show the summary of the shift. The focus moves to the summary, so screen readers read it
+// Show the end screen with the results. The focus moves to it, so screen readers read it
 // מסתירים את שלב הדיווח (ואת תגית הערמה שלו) ומציגים את סיכום המשמרת. הפוקוס עובר לסיכום, כדי שקורא המסך יקריא אותו
 function showEndScreen() {
     reportStage.hidden = true;
@@ -549,8 +535,7 @@ function showEndScreen() {
     scrollToGameTop();
 }
 
-// "Play again": reset the report stage (with the guide again) and the widths of the sorting stage,
-// and start the sorting stage from the beginning (game.js). The focus moves to the open button of the first carton
+// "Play again": bring back the guide, and start the sorting from the beginning
 // "משחק חוזר": מאפסים את שלב הדיווח (כולל ההדרכה מחדש) ואת הרוחב של שלב המיון,
 // ומתחילים את שלב המיון מההתחלה (קובץ המשחק). הפוקוס עובר לכפתור הפתיחה של הקרטון הראשון
 document.getElementById("game-replay").addEventListener("click", function () {

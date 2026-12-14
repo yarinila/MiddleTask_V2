@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Guide content – the texts of the guided walkthrough in section 3 ("how to report")
-   תוכן המדריך – הטקסטים של הסיור המודרך במקטע 3 ("איך מדווחים")
+   Guide content: the texts of the guide in section 3 ("how to report").
+   main.js (part 3) shows them in Tzachi's speech bubble.
+   To change a text, change it only here.
 
-   The guide code (main.js, part 3) shows these texts in the explanation bubble.
-   To change a text – change it here only.
-   קוד המדריך מציג את הטקסטים האלה בבועת ההסבר.
-   כדי לשנות טקסט – משנים רק כאן.
+   תוכן המדריך: הטקסטים של המדריך במקטע 3 ("איך מדווחים").
+   קוד המדריך מציג אותם בבועה של צחי.
+   כדי לשנות טקסט, משנים רק כאן.
    ========================================================================== */
 
-/* ----- The 4 steps: a title and a text for the explanation bubble. "instruction" (only where needed) = what to do now, shown marked after the text ----- */
+/* ----- The 4 steps. instruction = what to do now. It is shown after the text, marked ----- */
 /* ----- 4 השלבים: כותרת וטקסט לבועת ההסבר. השדה השלישי (רק איפה שצריך) = מה לעשות עכשיו, ומוצג מודגש אחרי הטקסט ----- */
 const guideSteps = [
     {
@@ -30,7 +30,7 @@ const guideSteps = [
     }
 ];
 
-/* ----- Step 3: the bubble text of each exception type (the key = the value of its radio button in the HTML, the same names as in the game) ----- */
+/* ----- Step 3: what the bubble says about each exception type ----- */
 /* ----- שלב 3: הטקסט בבועה לכל סוג חריגה (המפתח = הערך של כפתור הבחירה שלו בקובץ העמוד, אותם שמות כמו במשחק) ----- */
 const guideExceptionTexts = {
     none: "אין חריגה: הכל תואם להזמנה? בוחרים \"אין חריגה\", ולא צריך למלא שום דבר נוסף.",
@@ -39,7 +39,7 @@ const guideExceptionTexts = {
     damage: "אריזה: האריזה קרועה, רטובה או מעוכה? בוחרים \"אריזה\" ומתארים את הפגם במילים שלכם. כמה שיותר מדויק: איפה הפגם ומה רואים."
 };
 
-/* ----- Step 2: the order that the search finds (shown in the table) ----- */
+/* ----- Step 2: the order that the search finds ----- */
 /* ----- שלב 2: ההזמנה שהחיפוש מוצא (מוצגת בטבלה) ----- */
 const guideOrder = {
     sku: "PEN-BL-025",
