@@ -126,7 +126,7 @@
                     <!-- Tzachi waving next to a pile of cartons -->
                     <!-- צחי מנופף לשלום ליד ערמת קרטונים -->
                     <div class="col-lg-5 text-center">
-                        <img src="assets/images/tzachi/welcome.png" alt="צחי, עובד המחסן, מנופף לשלום ליד ערמת קרטונים" class="hero-image" width="577" height="638">
+                        <img src="assets/images/tzachi/welcome.jpg" alt="צחי, עובד המחסן, מנופף לשלום ליד ערמת קרטונים" class="hero-image" width="577" height="638">
                     </div>
 
                     <!-- Link as a button (our orange pill) – scrolls to the first section. On a large screen it is under the text column -->
@@ -246,18 +246,20 @@
                     </div>
                 </div>
 
-                <!-- Phone only (d-md-none): a video about the shipping label, instead of the interactive label. Browser controls, no autoplay, and a cover picture until played -->
-                <!-- רק בטלפון: סרטון על מדבקת המשלוח, במקום המדבקה האינטראקטיבית. פקדי הדפדפן, בלי הפעלה אוטומטית, ותמונת שער עד שמפעילים -->
-                <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/shipping-label-cover-mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                <!-- Phone only (d-md-none): a video about the shipping label, instead of the interactive label. Browser controls, no autoplay, and a cover picture until played.
+                     preload="none" = a hidden video is not loaded; the JS loads the basic information when the player is shown -->
+                <!-- רק בטלפון: סרטון על מדבקת המשלוח, במקום המדבקה האינטראקטיבית. פקדי הדפדפן, בלי הפעלה אוטומטית, ותמונת שער עד שמפעילים.
+                     סרטון מוסתר לא נטען; הקוד טוען את המידע הבסיסי כשהנגן מוצג -->
+                <video class="guide-video d-md-none" controls preload="none" poster="assets/images/cover/shipping-label-cover-mobile.png" aria-label="סרטון הסבר: מדבקת המשלוח">
                     <source src="assets/videos/shipping-label-mobile.mp4" type="video/mp4">
                     הדפדפן שלך לא תומך בהצגת סרטונים.
                 </video>
 
                 <!-- The shipping label video window (Bootstrap modal, large, centered): opened by "צפו בסרטון" above.
-                     Bootstrap closes it with X, Esc or a click outside, and returns the focus to the button. The video loads only when played (preload="none"),
+                     Bootstrap closes it with X, Esc or a click outside, and returns the focus to the button. The video starts to load only when the window opens,
                      and the JS stops it when the window closes -->
                 <!-- חלונית סרטון מדבקת המשלוח (חלונית גדולה וממורכזת של בוטסטרפ): נפתחת מ"צפו בסרטון" שמעל.
-                     בוטסטרפ סוגר אותה באיקס, ב-Esc או בלחיצה בחוץ, ומחזיר את הפוקוס לכפתור. הסרטון נטען רק כשמפעילים אותו,
+                     בוטסטרפ סוגר אותה באיקס, ב-Esc או בלחיצה בחוץ, ומחזיר את הפוקוס לכפתור. הסרטון מתחיל להיטען רק כשהחלונית נפתחת,
                      והקוד עוצר אותו כשהחלונית נסגרת -->
                 <div class="modal fade" id="label-video-modal" tabindex="-1" aria-labelledby="label-video-modal-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -267,7 +269,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
                             </div>
                             <div class="modal-body">
-                                <video class="guide-video" id="label-video" controls preload="none" poster="assets/images/cover/shipping-label-cover-regular.png" aria-label="סרטון הסבר: מדבקת המשלוח">
+                                <video class="guide-video" controls preload="none" poster="assets/images/cover/shipping-label-cover-regular.png" aria-label="סרטון הסבר: מדבקת המשלוח">
                                     <source src="assets/videos/shipping-label-regular.mp4" type="video/mp4">
                                     הדפדפן שלך לא תומך בהצגת סרטונים.
                                 </video>
@@ -294,15 +296,15 @@
 
                         <!-- Explanation video: browser controls, no autoplay, loads only basic info until played. The captions are burned into the video.
                              Two players, each with its own video and cover picture (poster, shown until played): the phone version only on a phone (d-md-none),
-                             the regular version from a tablet up (d-none d-md-block). The hidden one is not shown and not read by screen readers -->
+                             the regular version from a tablet up (d-none d-md-block). The hidden one is not shown, not loaded and not read by screen readers -->
                         <!-- סרטון ההסבר: פקדי הדפדפן, בלי הפעלה אוטומטית, נטען רק מידע בסיסי עד שמפעילים. הכתוביות צרובות בתוך הסרטון.
                              שני נגנים, לכל אחד סרטון ותמונת שער משלו (מוצגת עד שמפעילים): גרסת הטלפון רק בטלפון,
-                             והגרסה הרגילה מטאבלט ומעלה. הנגן המוסתר לא מוצג ולא מוקרא לקורא מסך -->
-                        <video class="guide-video d-md-none" controls preload="metadata" poster="assets/images/cover/check-cover-mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                             והגרסה הרגילה מטאבלט ומעלה. הנגן המוסתר לא מוצג, לא נטען ולא מוקרא לקורא מסך -->
+                        <video class="guide-video d-md-none" controls preload="none" poster="assets/images/cover/check-cover-mobile.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
                             <source src="assets/videos/check-mobile.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
                         </video>
-                        <video class="guide-video d-none d-md-block" controls preload="metadata" poster="assets/images/cover/check-cover-regular.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
+                        <video class="guide-video d-none d-md-block" controls preload="none" poster="assets/images/cover/check-cover-regular.png" aria-label="סרטון הסבר: מה בודקים כשמגיע משלוח">
                             <source src="assets/videos/check-regular.mp4" type="video/mp4">
                             הדפדפן שלך לא תומך בהצגת סרטונים.
                         </video>
@@ -376,7 +378,7 @@
                             <!-- כרטיס ההסבר: צחי מימין (קישוט, ולכן הטקסט החלופי ריק) ובועת דיבור עם כותרת השלב והטקסט שלו משמאל.
                                  קורא המסך מקריא את הבועה מחדש בכל מעבר שלב -->
                             <div class="guide-card">
-                                <img src="assets/images/tzachi/natural.png" alt="" class="guide-host-image" width="1248" height="1668">
+                                <img src="assets/images/tzachi/natural.png" alt="" class="guide-host-image" width="416" height="556">
                                 <div class="guide-bubble" aria-live="polite">
                                     <h3 id="guide-bubble-title">שלב 1: איתור ההזמנה</h3>
                                     <p id="guide-bubble-text">קודם כול מוצאים את ההזמנה: מקלידים את מספר ההזמנה מהמדבקה שעל הקרטון ולוחצים "חיפוש". כאן המספר כבר מופיע לדוגמה, אז רק לחצו על "חיפוש".</p>
@@ -545,7 +547,7 @@
                          המשפטים שלו והמשוב של המשחק מוצגים בתוך הבועה, וקורא המסך מקריא אותם כשהם משתנים -->
                     <div class="col-lg-7" id="game-host-column">
                         <div class="game-host">
-                            <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="1248" height="1668">
+                            <img src="assets/images/tzachi/natural.png" alt="צחי" class="game-host-image" id="game-host-image" width="416" height="556">
                             <div class="game-host-bubble">
                                 <p class="game-host-intro" id="game-host-intro" aria-live="polite"></p>
                                 <div class="quiz-feedback" id="game-feedback" aria-live="polite"></div>

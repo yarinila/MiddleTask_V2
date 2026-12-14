@@ -470,12 +470,13 @@ gameCartonPlace.addEventListener("pointercancel", function () {
 const gameLabelModal = new bootstrap.Modal(document.getElementById("game-label-modal"));
 
 function openLabelZoom() {
-    // Inside the carton window of the report the label is not enlarged (only one window at a time)
-    // בתוך חלונית הקרטון של הדיווח לא מגדילים את המדבקה (רק חלונית אחת בכל פעם)
-    if (gameStation.closest(".modal") !== null) {
+    const gamePackage = gamePackages[currentPackageIndex];
+
+    // After the last package was sorted there is no label to enlarge (also in the carton window of the report)
+    // אחרי שהחבילה האחרונה מוינה אין מדבקה להגדיל (גם בחלונית הקרטון של הדיווח)
+    if (gamePackage === undefined) {
         return;
     }
-    const gamePackage = gamePackages[currentPackageIndex];
     document.getElementById("game-label-modal-body").innerHTML = buildPackageLabel(gamePackage.label);
     document.getElementById("game-label-modal-order").innerHTML = buildPurchaseOrder(gamePackage.order);
     gameLabelModal.show();

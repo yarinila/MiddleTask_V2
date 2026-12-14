@@ -2,12 +2,12 @@
 // 1. Close the mobile menu after a link is clicked
 // 2. The label explanations: all open on small screens, closed on large screens
 // 3. The guided walkthrough in the sample warehouse system (section 3)
-// 4. The shipping label video window (section 1)
+// 4. The videos: a hidden player is stopped and not loaded (sections 1 and 2)
 // בקובץ הזה 4 חלקים:
 // 1. סגירת התפריט במובייל אחרי לחיצה על קישור
 // 2. ההסברים של המדבקה: כולם פתוחים במסך קטן, וסגורים במסך גדול
 // 3. הסיור המודרך במערכת המחסן לדוגמה (מקטע 3)
-// 4. חלונית סרטון מדבקת המשלוח (מקטע 1)
+// 4. הסרטונים: נגן מוסתר נעצר ולא נטען (מקטעים 1 ו-2)
 
 
 // =========================================================
@@ -343,12 +343,28 @@ guideSectionObserver.observe(guideSection);
 
 
 // =========================================================
-// 4. The shipping label video window (section 1)
-// 4. חלונית סרטון מדבקת המשלוח (מקטע 1)
+// 4. The videos: a hidden player is stopped and not loaded (sections 1 and 2)
+// 4. הסרטונים: נגן מוסתר נעצר ולא נטען (מקטעים 1 ו-2)
 // =========================================================
 
-// When the window closes (Bootstrap event), stop the video, so it does not keep playing in the background
-// כשהחלונית נסגרת (אירוע של בוטסטרפ), עוצרים את הסרטון, כדי שלא ימשיך להתנגן ברקע
-document.getElementById("label-video-modal").addEventListener("hidden.bs.modal", function () {
-    document.getElementById("label-video").pause();
+// The browser tells us when the size of a player changes (ResizeObserver). A hidden player has no width. It happens when the video window closes,
+// and when the screen changes between a phone and a wide screen (a turned phone, a resized window).
+// Hidden: stop the video, so it does not keep playing unseen (except on an iPhone in full screen, which is a separate player).
+// Shown: load the basic information (the length), so a click on the cover picture plays it. This way a hidden video is never loaded
+// הדפדפן מודיע לנו כשהגודל של נגן משתנה. לנגן מוסתר אין רוחב. זה קורה כשחלונית הסרטון נסגרת,
+// וכשהמסך עובר בין טלפון למסך רחב (טלפון שסובבו, חלון ששינו לו גודל).
+// מוסתר: עוצרים את הסרטון, כדי שלא ימשיך להתנגן בלי שרואים אותו (חוץ מאייפון במסך מלא, שהוא נגן נפרד).
+// מוצג: טוענים את המידע הבסיסי (האורך), כדי שלחיצה על תמונת השער תפעיל אותו. כך סרטון מוסתר אף פעם לא נטען
+const videoObserver = new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) {
+        const video = entry.target;
+        if (entry.contentRect.width > 0) {
+            video.preload = "metadata";
+        } else if (!video.webkitDisplayingFullscreen) {
+            video.pause();
+        }
+    });
+});
+document.querySelectorAll(".guide-video").forEach(function (video) {
+    videoObserver.observe(video);
 });

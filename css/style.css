@@ -1612,6 +1612,12 @@ h3 {
     box-shadow: var(--shadow-card);
 }
 
+/* In full screen the player is always shown: without this, Bootstrap hides the phone player when the phone is turned and the screen gets wide */
+/* במסך מלא הנגן תמיד מוצג: בלי זה בוטסטרפ מסתיר את הנגן של הטלפון כשמסובבים את הטלפון והמסך נהיה רחב */
+.guide-video:fullscreen {
+    display: block !important;
+}
+
 /* The checklist (the list itself is in part 5). The checkbox (Bootstrap form-check-input) in our look: a square with an ink outline and a small hard shadow.
    Not marked: paper color, empty */
 /* הצ'קליסט (הרשימה עצמה בחלק 5). תיבת הסימון (של בוטסטרפ) בעיצוב שלנו: ריבוע עם קו מתאר בצבע דיו וצל קשה קטן.

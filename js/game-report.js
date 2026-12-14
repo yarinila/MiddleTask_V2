@@ -324,17 +324,14 @@ function showGameGuideStep() {
     tzachiSays(null, reportMessages.guideSteps[guideStepIndex].text);
 }
 
-// Is a step done? Step 1 – the search found the order; the other steps – none of their shown fields is missing
-// האם שלב הושלם? שלב 1 – החיפוש מצא את ההזמנה; שאר השלבים – אף שדה מוצג שלהם לא חסר
-function isGuideStepDone(step) {
+// Is a step done? Step 1 – the search found the order; the other steps – none of their fields is in the list of missing fields
+// האם שלב הושלם? שלב 1 – החיפוש מצא את ההזמנה; שאר השלבים – אף שדה שלהם לא נמצא ברשימת השדות החסרים
+function isGuideStepDone(step, missingFields) {
     if (step.fields.includes("report-order")) {
         return isReportOrderFound;
     }
-    const missingIds = getMissingFields().map(function (field) {
-        return field.id;
-    });
-    return step.fields.every(function (fieldId) {
-        return !missingIds.includes(fieldId);
+    return !missingFields.some(function (field) {
+        return step.fields.includes(field.id);
     });
 }
 
@@ -347,8 +344,9 @@ function updateGuideStep() {
         return;
     }
     const lastStepIndex = reportMessages.guideSteps.length - 1;
+    const missingFields = getMissingFields();
     let stepIndex = 0;
-    while (stepIndex < lastStepIndex && isGuideStepDone(reportMessages.guideSteps[stepIndex])) {
+    while (stepIndex < lastStepIndex && isGuideStepDone(reportMessages.guideSteps[stepIndex], missingFields)) {
         stepIndex = stepIndex + 1;
     }
     if (stepIndex !== guideStepIndex) {

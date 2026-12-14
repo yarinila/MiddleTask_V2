@@ -385,6 +385,5 @@ quizForm.addEventListener("submit", saveCheckResults);
 // Typing or choosing – the check is no longer valid
 // הקלדה או בחירה – הבדיקה כבר לא תקפה
 quizForm.addEventListener("input", cancelCheckResults);
-quizForm.addEventListener("change", cancelCheckResults);
 
 quizFinalSubmitButton.addEventListener("click", submitQuiz);
