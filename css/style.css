@@ -105,7 +105,7 @@
                                        /* הידית של סכין החיתוך */
     --color-beam-orange: #CF7B45;      /* primary buttons only (with ink text) */
                                        /* כפתורים ראשיים בלבד (עם טקסט בצבע דיו) */
-    --color-beam-orange-hover: #D98A57;  /* primary buttons on hover */
+    --color-beam-orange-hover: #F0AC7C;  /* primary buttons on hover */
                                        /* כפתורים ראשיים במעבר עכבר */
     --color-success-soft: #A9BE98;     /* soft fill for correct answers */
                                        /* מילוי עדין לתשובה נכונה */
@@ -135,6 +135,10 @@
                                        /* תגיות ומספרים קטנים */
     --font-size-compact: 0.9rem;       /* the text of the system screen and of the game */
                                        /* הטקסט של מסך המערכת ושל המשחק */
+    --font-size-base-small: 0.95rem;   /* a little smaller than the regular text */
+                                       /* מעט קטן יותר מהטקסט הרגיל */
+    --font-size-base-large: 1.1rem;    /* a little bigger than the regular text */
+                                       /* מעט גדול יותר מהטקסט הרגיל */
     --font-size-subtitle: 1.25rem;     /* small titles */
                                        /* כותרות קטנות */
     --font-size-md: 1.618rem;
@@ -143,9 +147,18 @@
     --font-size-display: clamp(2.618rem, min(7vw, 9vh), 5rem);   /* by width and height, so the intro fits a laptop screen */
                                        /* לפי הרוחב וגם לפי הגובה, כדי שהפתיח ייכנס במסך של מחשב נייד */
 
+    /* Font weights */
+    /* עובי הטקסט */
+    --font-weight-strong: 600;         /* names, values and buttons */
+                                       /* שמות, ערכים וכפתורים */
+    --font-weight-bold: 700;           /* the number of the current step, results and what is marked now */
+                                       /* המספר של השלב הנוכחי, תוצאות ומה שמסומן עכשיו */
+
     /* Line heights */
     /* מרווחי שורות */
     --line-height-heading: 1.05;
+    --line-height-compact: 1.3;        /* where the room is small: the delivery note, the slip in the carton and the game on a phone */
+                                       /* במקומות צפופים: תעודת המשלוח, הפתק שבקרטון והמשחק בטלפון */
     --line-height-body: 1.65;
 
     /* Outlines */
@@ -164,6 +177,10 @@
     --radius-small: 0.625rem;
     --radius-card: 1.125rem;
     --radius-pill: 999px;
+
+    /* Tilt of the feedback tags and the pile tag, like a stamp */
+    /* ההטיה של תגיות המשוב ותגית הערמה, כמו חותמת */
+    --tag-tilt: -3deg;
 
     /* Hard flat shadows (no blur) */
     /* צללים קשים ושטוחים (בלי טשטוש) */
@@ -350,7 +367,7 @@ h3 {
     --bs-btn-color: var(--color-ink);
     --bs-btn-border-color: var(--color-ink);
     --bs-btn-border-radius: var(--radius-pill);
-    --bs-btn-font-weight: 600;
+    --bs-btn-font-weight: var(--font-weight-strong);
     --bs-btn-hover-color: var(--color-ink);
     --bs-btn-hover-border-color: var(--color-ink);
     --bs-btn-active-color: var(--color-ink);
@@ -394,12 +411,12 @@ h3 {
     --bs-btn-active-bg: var(--color-beam-orange);
 }
 
-/* Hover – the same in the whole site: what can be clicked lifts a little. An orange button also gets a lighter orange, and a light button the tape color
-   (Bootstrap takes these colors from the variables above). A locked button does not react.
+/* Hover – the same in the whole site: what can be clicked lifts a little. An orange button also gets a much lighter orange and a bigger shadow (below),
+   and a light button the tape color (Bootstrap takes these colors from the variables above). A locked button does not react.
    In the list: the buttons of the site, the buttons of the system screen, the numbers on the label, the checkboxes of the checklist,
    the answers of the quiz, and the exception types in the guide and in the game report */
-/* מעבר עכבר – אותו דבר בכל האתר: מה שאפשר ללחוץ עליו מתרומם מעט. כפתור כתום גם מקבל כתום בהיר יותר, וכפתור בהיר את צבע סרט ההדבקה
-   (בוטסטרפ לוקח את הצבעים האלה מהמשתנים שלמעלה). כפתור נעול לא מגיב.
+/* מעבר עכבר – אותו דבר בכל האתר: מה שאפשר ללחוץ עליו מתרומם מעט. כפתור כתום גם מקבל כתום בהיר הרבה יותר וצל גדול יותר (בהמשך),
+   וכפתור בהיר את צבע סרט ההדבקה (בוטסטרפ לוקח את הצבעים האלה מהמשתנים שלמעלה). כפתור נעול לא מגיב.
    ברשימה: הכפתורים של האתר, הכפתורים של מסך המערכת, המספרים שעל המדבקה, תיבות הסימון של הצ'קליסט,
    התשובות של הטופס, וסוגי החריגה במדריך ובדיווח במשחק */
 .btn-beam,
@@ -409,12 +426,30 @@ h3 {
 .checklist .form-check-input,
 .quiz-question .form-check,
 :is(.wms-guide, .game-report) .form-check-input {
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
 }
 
 :is(.btn-beam, .guide-nav-button, .wms-button):not(:disabled):hover,
 .shipping-label .field-number:hover {
     transform: translateY(-2px);
+}
+
+/* The orange buttons also get a bigger shadow, so they look higher. Only with a mouse (hover: hover): on a touch screen it would stay after the touch */
+/* הכפתורים הכתומים גם מקבלים צל גדול יותר, כך שהם נראים גבוהים יותר. רק עם עכבר: במסך מגע הוא היה נשאר אחרי הנגיעה */
+@media (hover: hover) {
+    :is(.btn-beam, .guide-nav-button-primary, .game-tab[aria-pressed="true"], .wms-button-primary):not(:disabled):hover,
+    .shipping-label .field-number:hover {
+        box-shadow: var(--shadow-card);
+    }
+}
+
+/* Touch screen: without the light orange, which would also stay after the touch */
+/* מסך מגע: בלי הכתום הבהיר, שגם הוא היה נשאר אחרי הנגיעה */
+@media (hover: none) {
+    :root {
+        --color-beam-orange-hover: var(--color-beam-orange);
+    }
 }
 
 /* The boxes and answers also get the light tape color while they are not marked. Hovering on the text works too (the browser treats a box and its text as one).
@@ -472,7 +507,7 @@ h3 {
 /* The decorative subtitles are a little bigger */
 /* תתי-הכותרות הדקורטיביות מעט גדולות יותר */
 .decorative-line {
-    font-size: 1.1rem;
+    font-size: var(--font-size-base-large);
 }
 
 /* No motion on the main button and on the menu line for users who asked for less motion */
@@ -669,7 +704,7 @@ h3 {
     align-items: center;
     gap: 0.5rem;
     margin: 0;
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* Barcode bars – decorative flat stripes above the digits */
@@ -698,21 +733,30 @@ h3 {
     letter-spacing: 0.15em;
 }
 
-/* Number circle – on the label and on each explanation */
-/* עיגול המספר – על המדבקה ובכל הסבר */
+/* A circle with a number in the middle, in the data font and with an ink outline – on the label, on each explanation,
+   and in the progress of the guide and of the game (part 6). The size and the color of each one are in its own rule */
+/* עיגול עם מספר באמצע, בפונט הנתונים ועם קו מתאר בצבע דיו – על המדבקה, בכל הסבר,
+   ובהתקדמות של המדריך ושל המשחק (חלק 6). הגודל והצבע של כל אחד נמצאים בכלל שלו */
 .field-number,
-.label-explanations li::before {
+.label-explanations li::before,
+.guide-dots-numbered .guide-dot {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: var(--border-small);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    font-family: var(--font-data);
+}
+
+/* The number on the label and on each explanation */
+/* המספר שעל המדבקה ובכל הסבר */
+.field-number,
+.label-explanations li::before {
     flex-shrink: 0;
     width: 1.75rem;
     height: 1.75rem;
-    border: var(--border-small);
-    border-radius: var(--radius-pill);
     background-color: var(--color-tape);
-    color: var(--color-ink);
-    font-family: var(--font-data);
     font-size: var(--font-size-sm);
     font-weight: 400;
     letter-spacing: 0;
@@ -725,12 +769,10 @@ h3 {
     width: 2.25rem;
     height: 2.25rem;
     background-color: var(--color-beam-orange);
-    font-size: 0.95rem;
+    font-size: var(--font-size-base-small);
     padding: 0;
     box-shadow: var(--shadow-small);
     cursor: pointer;
-    transition: transform var(--duration-fast) var(--ease-out),
-        box-shadow var(--duration-fast) var(--ease-out);
 }
 
 /* Hover on a closed number: the same lighter orange as the other orange buttons (the lift is in part 4) */
@@ -751,7 +793,7 @@ h3 {
 /* עיגול פתוח: גם משתנה לצבע סרט הדבקה עם מספר מודגש, כדי שיהיה ברור מה כבר נפתח */
 .shipping-label .field-number[aria-expanded="true"] {
     background-color: var(--color-tape);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 
 /* Hover on an open hotspot: keeps the tape color, rises halfway out of the press with a small shadow */
@@ -1073,18 +1115,24 @@ h3 {
     padding: 0.2rem 0.5rem;
 }
 
+/* The fields and the buttons of the system screen: wall color with an ink outline */
+/* השדות והכפתורים של מסך המערכת: בצבע הקיר עם קו מתאר בצבע דיו */
+.wms-field,
+.wms-button {
+    display: inline-block;
+    border: var(--border-small);
+    background-color: var(--color-wall);
+    color: var(--color-ink);
+    font-size: var(--font-size-compact);
+}
+
 /* Sample field: looks like a form field (also the real fields of the guide and of the game report) */
 /* שדה לדוגמה: נראה כמו שדה בטופס (גם השדות האמיתיים של המדריך ושל הדיווח במשחק) */
 .wms-field {
-    display: inline-block;
     min-width: 3rem;
     padding: 0.1rem 0.6rem;
-    border: var(--border-small);
     border-radius: var(--radius-small);
-    background-color: var(--color-wall);
-    color: var(--color-ink);
     font-family: var(--font-data);
-    font-size: var(--font-size-compact);
 }
 
 /* The example text in an empty field (placeholder): the secondary text color, without the browser's fading,
@@ -1099,14 +1147,9 @@ h3 {
 /* Sample button: outlined pill */
 /* כפתור לדוגמה: גלולה עם קו מתאר */
 .wms-button {
-    display: inline-block;
     padding: 0.25rem 1rem;
-    border: var(--border-small);
     border-radius: var(--radius-pill);
-    background-color: var(--color-wall);
-    color: var(--color-ink);
-    font-size: var(--font-size-compact);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* The main sample button ("confirm report"): beam orange with hard shadow */
@@ -1217,7 +1260,7 @@ h3 {
     border: var(--border-small);
     border-radius: var(--radius-small);
     background-color: var(--color-success-soft);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* Phone: a smaller font, so the message fits in one line next to the button */
@@ -1225,7 +1268,7 @@ h3 {
 @media (max-width: 767.98px) {
     .wms-confirmation {
         padding-inline: 0.5rem;
-        font-size: 0.8rem;
+        font-size: var(--font-size-xs);
     }
 }
 
@@ -1415,7 +1458,7 @@ h3 {
     padding-inline: 0.2em;
     border-radius: 0.2em;
     background-color: var(--color-tape);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
@@ -1478,19 +1521,12 @@ h3 {
     background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 2px no-repeat;
 }
 
-/* One circle: paper with an ink outline, and the step number in the middle, in the data font */
-/* עיגול אחד: נייר עם קו מתאר בצבע דיו, ומספר השלב באמצע, בפונט הנתונים */
+/* One circle (the circle itself is in part 5, with the numbers of the label): paper color, with the step number */
+/* עיגול אחד (העיגול עצמו בחלק 5, עם המספרים של המדבקה): בצבע נייר, עם מספר השלב */
 .guide-dots-numbered .guide-dot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: var(--dot-size);
     height: var(--dot-size);
-    border: var(--border-small);
-    border-radius: var(--radius-pill);
     background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-data);
     font-size: var(--dot-font-size);
     line-height: 1;
 }
@@ -1507,7 +1543,7 @@ h3 {
     width: var(--dot-current-size);
     height: var(--dot-current-size);
     font-size: var(--dot-current-font-size);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     box-shadow: var(--shadow-small);
 }
 
@@ -1517,7 +1553,7 @@ h3 {
     .guide-dots-numbered {
         --dots-gap: 0.25rem;
         --dot-size: 1.35rem;
-        --dot-font-size: 0.8rem;
+        --dot-font-size: var(--font-size-xs);
         --dot-current-size: 1.75rem;
         --dot-current-font-size: 1rem;
     }
@@ -1626,8 +1662,8 @@ h3 {
 /* כותרת הבדיקה: חצי מודגשת וקצת גדולה יותר, בשורה נפרדת */
 .checklist strong {
     display: block;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-base-large);
+    font-weight: var(--font-weight-strong);
 }
 
 
@@ -1665,7 +1701,7 @@ h3 {
 .quiz-part legend {
     font-family: var(--font-body);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* Answer option: an outlined row (Bootstrap form-check), with room for the check box at the start */
@@ -1801,7 +1837,7 @@ h3 {
     padding-bottom: 0.5rem;
     border-bottom: var(--line-data);
     font-family: var(--font-data);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* Question 3 on a computer with a low screen (a laptop): the card and the note are more compact, so the whole note fits under the menu.
@@ -1832,7 +1868,7 @@ h3 {
     #q3 .delivery-note {
         margin-top: 0.5rem;
         padding-block: 0.25rem;
-        line-height: 1.3;
+        line-height: var(--line-height-compact);
     }
 
     #q3 .delivery-note-title {
@@ -1892,7 +1928,7 @@ h3 {
     background-color: transparent;
     color: var(--color-ink);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
     white-space: nowrap;
 }
 
@@ -1963,7 +1999,7 @@ h3 {
         border: none;
         box-shadow: none;
         transform: none;
-        line-height: 1.3;
+        line-height: var(--line-height-compact);
     }
 
     .compact-note .delivery-note-title {
@@ -2011,7 +2047,7 @@ html:has(.quiz-note-panel.collapsing) {
 }
 
 .quiz-note-modal .delivery-note {
-    line-height: 1.3;
+    line-height: var(--line-height-compact);
 }
 
 .quiz-note-modal .label-field {
@@ -2057,7 +2093,7 @@ html:has(.quiz-note-panel.collapsing) {
     border: var(--border-small);
     border-radius: var(--radius-small);
     font-family: var(--font-data);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* The result tag at the start of the feedback: like a rubber stamp, slightly tilted */
@@ -2067,7 +2103,7 @@ html:has(.quiz-note-panel.collapsing) {
     margin-inline-end: 0.5rem;
     padding: 0.1rem 0.6rem;
     background-color: var(--color-paper);
-    transform: rotate(-3deg);
+    transform: rotate(var(--tag-tilt));
 }
 
 /* Correct (and the tag of the OK pile in the game report): green outline, soft green background */
@@ -2111,12 +2147,12 @@ html:has(.quiz-note-panel.collapsing) {
 
 @keyframes feedback-stamp {
     from {
-        transform: rotate(-3deg) scale(1.8);
+        transform: rotate(var(--tag-tilt)) scale(1.8);
         opacity: 0;
     }
 
     to {
-        transform: rotate(-3deg) scale(1);
+        transform: rotate(var(--tag-tilt)) scale(1);
         opacity: 1;
     }
 }
@@ -2157,13 +2193,20 @@ html:has(.quiz-note-panel.collapsing) {
    9. מקטע 4 – המשחק: סצנת המחסן, המסוע, הקרטון התלת־ממדי, צחי ושתי הערמות
    ========================================================= */
 
-/* The frame of the station: ink outline, rounded corners and hard shadow, around the scene and the button bar under it */
-/* המסגרת של העמדה: קו מתאר בצבע דיו, פינות מעוגלות וצל קשה, סביב הסצנה ופס הכפתורים שמתחתיה */
-.game-station-frame {
+/* The boxes of the game: the station, the two piles and the results of the end screen – a column with an ink outline, as tall as its place */
+/* התיבות של המשחק: העמדה, שתי הערמות והתוצאות של מסך הסיום – טור עם קו מתאר בצבע דיו, בגובה המקום שלו */
+.game-station-frame,
+.game-pile,
+.game-stat {
     display: flex;
     flex-direction: column;
     height: 100%;
     border: var(--border-main);
+}
+
+/* The frame of the station: rounded corners and hard shadow, around the scene and the button bar under it */
+/* המסגרת של העמדה: פינות מעוגלות וצל קשה, סביב הסצנה ופס הכפתורים שמתחתיה */
+.game-station-frame {
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     overflow: hidden;
@@ -2260,7 +2303,7 @@ html:has(.quiz-note-panel.collapsing) {
     margin: 0;
     text-align: center;
     font-family: var(--font-data);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* The conveyor: across the bottom of the scene – the belt surface on top, the steel rail under it, and legs to the floor */
@@ -2622,8 +2665,8 @@ html:has(.quiz-note-panel.collapsing) {
     position: absolute;
     inset: 14%;
     background: repeating-linear-gradient(to right,
-            var(--color-box-interior) 0 7px,
-            var(--color-ink) 7px 9px);
+            var(--color-box-interior) 0 0.4375rem,
+            var(--color-ink) 0.4375rem 0.5625rem);
     clip-path: var(--tear-shape);
 }
 
@@ -2641,7 +2684,7 @@ html:has(.quiz-note-panel.collapsing) {
 .game-desk-title {
     font-size: var(--font-size-base);
     font-family: var(--font-data);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* The purchase order: an office form on a clipboard – paper sheet, a metal clip at the top, a header and a ruled table */
@@ -2696,7 +2739,7 @@ html:has(.quiz-note-panel.collapsing) {
 }
 
 .game-order-table td {
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* On a wide screen the order starts at the top line of the station (its clip sticks out above it), a little smaller,
@@ -2726,7 +2769,7 @@ html:has(.quiz-note-panel.collapsing) {
     }
 
     .game-order-table td {
-        font-size: 1.1rem;
+        font-size: var(--font-size-base-large);
     }
 }
 
@@ -2799,12 +2842,8 @@ html:has(.quiz-note-panel.collapsing) {
    הקרטונים בערמה מקבלים גודל ומקום לפי רוחב המקום של הערמה (יחידה = 1% מהרוחב שלו), כדי שהערמה תתאים למסכים קטנים */
 .game-pile {
     --pile-box-width: min(2.6rem, 30cqi);
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    height: 100%;
     padding: 0.75rem 0.5rem;
-    border: var(--border-main);
     border-radius: var(--radius-card);
     background-color: var(--color-wall-shade);
     outline: var(--line-floor);
@@ -2866,7 +2905,7 @@ html:has(.quiz-note-panel.collapsing) {
 .game-tab {
     --bs-btn-padding-x: 0.5rem;
     --bs-btn-padding-y: 0.25rem;
-    --bs-btn-font-size: 0.95rem;
+    --bs-btn-font-size: var(--font-size-base-small);
     min-height: var(--button-height-compact);
 }
 
@@ -2875,7 +2914,7 @@ html:has(.quiz-note-panel.collapsing) {
 .game-tab-hint {
     margin: 0.35rem 0 0;
     font-size: var(--font-size-compact);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 /* What each check hides (data-tab on the stage, from the JS): the data check shows only the purchase order and the label;
@@ -3008,10 +3047,10 @@ html:has(.quiz-note-panel.collapsing) {
 /* החריץ שסכין החיתוך חותך לאורך אמצע סרט ההדבקה: גדל מקצה לקצה בזמן החיתוך */
 .game-carton-slit {
     position: absolute;
-    top: calc(50% - 2px);
+    top: calc(50% - 0.125rem);
     left: 0;
     width: 0;
-    height: 4px;
+    height: 0.25rem;
     background-color: var(--color-ink);
 }
 
@@ -3114,9 +3153,9 @@ html:has(.quiz-note-panel.collapsing) {
 
 .game-carton-slip-text {
     margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--font-size-base-small);
+    font-weight: var(--font-weight-strong);
+    line-height: var(--line-height-compact);
 }
 
 
@@ -3156,11 +3195,7 @@ html:has(.quiz-note-panel.collapsing) {
 /* One result on the end screen: like a stamped card – a big number in stamp green and a small title */
 /* תוצאה אחת במסך הסיום: כמו כרטיס מוחתם – מספר גדול בירוק חותמת וכותרת קטנה */
 .game-stat {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
     padding: 1rem 0.5rem;
-    border: var(--border-main);
     border-radius: var(--radius-small);
     background-color: var(--color-wall);
     transform: rotate(-2deg);
@@ -3169,7 +3204,7 @@ html:has(.quiz-note-panel.collapsing) {
 .game-stat-number {
     font-family: var(--font-data);
     font-size: var(--font-size-xl);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     line-height: 1;
     color: var(--color-stamp-green);
 }
@@ -3177,7 +3212,7 @@ html:has(.quiz-note-panel.collapsing) {
 .game-stat-label {
     margin-top: 0.4rem;
     font-size: var(--font-size-compact);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 
@@ -3247,7 +3282,7 @@ html:has(.quiz-note-panel.collapsing) {
 
     .game-layout {
         --game-host-height: 6.6rem;
-        --game-note-font-size: 0.9rem;
+        --game-note-font-size: var(--font-size-compact);
         min-height: calc(100vh - var(--nav-height));
         min-height: calc(100svh - var(--nav-height));
         padding-bottom: 0.5rem;
@@ -3297,8 +3332,8 @@ html:has(.quiz-note-panel.collapsing) {
 
     .game-host-bubble {
         padding: 0 0.6rem;
-        font-size: 0.9rem;
-        line-height: 1.3;
+        font-size: var(--font-size-compact);
+        line-height: var(--line-height-compact);
     }
 
     .game-host-bubble .quiz-feedback {
@@ -3325,7 +3360,7 @@ html:has(.quiz-note-panel.collapsing) {
 
     .game-tab-hint {
         margin-top: 0.6rem;
-        line-height: 1.3;
+        line-height: var(--line-height-compact);
     }
 
     /* The carton check: the scene takes the free height. The carton is smaller on a low screen, and full size on a high one */
@@ -3374,7 +3409,7 @@ html:has(.quiz-note-panel.collapsing) {
     #game-open-button {
         --bs-btn-padding-x: 0.6rem;
         --bs-btn-padding-y: 0;
-        --bs-btn-font-size: 0.9rem;
+        --bs-btn-font-size: var(--font-size-compact);
         --bs-btn-line-height: 1.2;
     }
 
@@ -3387,7 +3422,7 @@ html:has(.quiz-note-panel.collapsing) {
         border: var(--border-small);
         border-radius: var(--radius-small);
         background-color: var(--color-paper);
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
     }
 
     /* The data check: a low purchase order (no clip, the title and the number in one row) above a low label, so both are seen with the buttons */
@@ -3396,7 +3431,7 @@ html:has(.quiz-note-panel.collapsing) {
         margin-top: 0;
         padding: 0.3rem 1rem;
         box-shadow: var(--shadow-small);
-        line-height: 1.3;
+        line-height: var(--line-height-compact);
     }
 
     .game-desk .game-order-sheet::before {
@@ -3412,11 +3447,11 @@ html:has(.quiz-note-panel.collapsing) {
     }
 
     .game-desk .game-order-title {
-        font-size: 1.1rem;
+        font-size: var(--font-size-base-large);
     }
 
     .game-desk .game-order-number {
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
     }
 
     .game-desk .game-order-table th,
@@ -3484,7 +3519,7 @@ html:has(.quiz-note-panel.collapsing) {
         margin: 0;
         padding-inline: 0.4rem;
         zoom: 1;
-        font-size: 0.95rem;
+        font-size: var(--font-size-base-small);
     }
 
     /* The form: a field that is not needed takes no place, and the confirm button is at the bottom of the screen.
@@ -3658,7 +3693,7 @@ html:has(.quiz-note-panel.collapsing) {
         margin: 0 0 0.15rem;
         font-family: var(--font-body);
         font-size: 10.5pt;
-        font-weight: 600;
+        font-weight: var(--font-weight-strong);
     }
 
     .print-summary p {
@@ -3670,7 +3705,7 @@ html:has(.quiz-note-panel.collapsing) {
     .print-summary-passed,
     .print-summary-failed {
         font-size: 12pt;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
 
     .print-summary-passed {
@@ -3691,7 +3726,7 @@ html:has(.quiz-note-panel.collapsing) {
         border-style: solid;
         border-radius: var(--radius-small);
         font-family: var(--font-data);
-        font-weight: 600;
+        font-weight: var(--font-weight-strong);
         white-space: nowrap;
     }
 
@@ -3776,7 +3811,7 @@ html:has(.quiz-note-panel.collapsing) {
         /* בוטסטרפ: הצבעים שכתובים כמספרים, טקסט מודגש יותר, קווי טבלה עבים יותר, וההודעות */
         --bs-tertiary-bg-rgb: 255, 255, 255;
         --bs-secondary-bg-rgb: 255, 255, 255;
-        --bs-body-font-weight: 600;
+        --bs-body-font-weight: var(--font-weight-strong);
         --bs-border-width: 2px;
         --bs-warning-bg-subtle: var(--sun-warning);
         --bs-warning-text-emphasis: var(--color-ink);
@@ -3810,11 +3845,11 @@ html:has(.quiz-note-panel.collapsing) {
     /* Texts and data that have a light weight of their own */
     /* טקסטים ונתונים שיש להם משקל דק משלהם */
     .sun-mode :is(.lead, .form-control, .btn-link) {
-        font-weight: 600;
+        font-weight: var(--font-weight-strong);
     }
 
     .sun-mode :is(.label-field dt, .label-field dd, .label-explanations strong, .field-number, .wms-label, .wms-field, .wms-table th, .game-order-number) {
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
 
     /* Numbered circles: dark orange with a white number (the main buttons keep the regular orange, with black text) */
@@ -3826,7 +3861,7 @@ html:has(.quiz-note-panel.collapsing) {
         --color-beam-orange-hover: var(--sun-circle-hover);
         --color-tape: var(--sun-circle);
         color: var(--color-white);
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
 
     /* Lines that are not in the variable: the lines of the low label, and from an explanation to its field */
