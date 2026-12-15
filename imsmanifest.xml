@@ -30,6 +30,8 @@
               adlcp:scormType="sco"
               href="index.html">
       <file href="index.html"/>
+      <!-- Information about the unit, for people. The unit does not use it -->
+      <file href="README.md"/>
       <file href="css/bootstrap.rtl.min.css"/>
       <file href="css/style.css"/>
       <file href="js/sun-mode.js"/>
