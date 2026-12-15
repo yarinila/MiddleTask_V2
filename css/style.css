@@ -2707,14 +2707,15 @@ html:has(.quiz-note-panel.collapsing) {
     transform: rotate(-2deg);
 }
 
+/* The note is bigger, so it is easy to read on a small phone too. The longest contents still fit in the carton */
 .game-carton-slip-title {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: var(--font-size-base);
 }
 
 .game-carton-slip-text {
     margin: 0;
-    font-size: var(--font-size-base-small);
+    font-size: var(--font-size-subtitle);
     font-weight: var(--font-weight-strong);
     line-height: var(--line-height-compact);
 }
