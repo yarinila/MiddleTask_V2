@@ -343,9 +343,9 @@ function checkReportFields() {
         return { status: "missing", fields: missingFields, message: reportMessages.missing.replace("{fields}", names) };
     }
 
-    // 2. Do the answers make sense? The quantity must be a whole number, and "no exception" cannot come with a problem
+    // 2. Do the answers make sense? The quantity must be a whole number, 0 or more, and "no exception" cannot come with a problem
     const quantity = Number(reportQuantityInput.value);
-    if (isFieldShown(reportQuantityInput) && (!Number.isInteger(quantity) || quantity < 0)) {
+    if (isFieldShown(reportQuantityInput) && !isValidQuantity(quantity)) {
         return { status: "invalid", fields: [reportQuantityInput], message: reportMessages.invalidQuantity };
     }
     if (checkedProblems.includes("none") && checkedProblems.length > 1) {

@@ -117,6 +117,9 @@
     --line-floor: 3px dashed var(--color-beam-orange);     /* the marks on the floor around the piles */
     --focus-outline: 3px dashed var(--color-rack-blue);    /* the frame that shows keyboard users where they are */
 
+    /* The magnifier icon: on the search button, and on the label of the carton */
+    --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231F1C19' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='m10 10 4.5 4.5'/%3E%3C/svg%3E");
+
     /* Rounded corners */
     --radius-small: 0.625rem;
     --radius-card: 1.125rem;
@@ -587,7 +590,8 @@ h3 {
    The size and the color of each one are in its own rule */
 .field-number,
 .label-explanations li::before,
-.guide-dots-numbered .guide-dot {
+.guide-dots-numbered .guide-dot,
+.game-label-zoom {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1019,7 +1023,7 @@ h3 {
     height: 0.9em;
     margin-inline-end: 0.35em;
     vertical-align: -0.1em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231F1C19' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='m10 10 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: var(--icon-search) center / contain no-repeat;
 }
 
 /* The message after "confirm report". It is next to the button, so the screen does not get taller */
@@ -2009,6 +2013,7 @@ html:has(.quiz-note-panel.collapsing) {
     --box-height: 13rem;
     --box-depth: 11rem;
     --label-zoom: 0.5;
+    display: flow-root;    /* keeps the margins of the box inside the carton (used on a phone) */
     position: relative;
     z-index: 1;
     perspective: 60rem;
@@ -2244,8 +2249,22 @@ html:has(.quiz-note-panel.collapsing) {
 
 /* The small label on the front. A click enlarges it */
 .game-carton-label {
+    position: relative;
     zoom: var(--label-zoom);
     cursor: zoom-in;
+}
+
+/* Phone only: a small round button with a magnifier on the corner of the label, so it is clear that it can be enlarged.
+   Its size is divided by the zoom of the label, so it stays the size of a small button */
+.game-label-zoom {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    width: calc(var(--button-height-compact) / var(--label-zoom));
+    height: calc(var(--button-height-compact) / var(--label-zoom));
+    padding: 0;
+    background: var(--icon-search) center / 55% no-repeat, var(--color-paper);
+    translate: -25% -25%;
 }
 
 .game-carton-label .delivery-note {
@@ -2759,7 +2778,8 @@ html:has(.quiz-note-panel.collapsing) {
 }
 
 /* The carton window in the report is only for turning the carton, so the other buttons are hidden */
-.game-carton-modal .game-carton-actions .btn {
+.game-carton-modal .game-carton-actions .btn,
+.game-carton-modal .game-label-zoom {
     display: none;
 }
 
@@ -2887,8 +2907,13 @@ html:has(.quiz-note-panel.collapsing) {
         bottom: 0.1rem;
     }
 
+    /* The carton is smaller. scale is used and not zoom, because zoom breaks the 3D box on an iPhone.
+       scale does not change the place the box takes, so the negative margins give back the extra place */
     #game-sorting-stage .game-carton-box {
-        zoom: 0.55;
+        --carton-scale: 0.55;
+        scale: var(--carton-scale) var(--carton-scale) var(--carton-scale);
+        margin-block: calc(var(--box-height) * (var(--carton-scale) - 1) / 2);
+        margin-inline: calc(var(--box-width) * (var(--carton-scale) - 1) / 2);
     }
 
     /* The buttons of the carton, all in one row. The name of the side is at the top of the scene */
@@ -3072,7 +3097,7 @@ html:has(.quiz-note-panel.collapsing) {
     }
 
     #game-sorting-stage .game-carton-box {
-        zoom: 0.85;
+        --carton-scale: 0.85;
     }
 }
 

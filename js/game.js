@@ -99,6 +99,7 @@ function buildCartonSide(gamePackage, side) {
         sideContent = `
             <div class="game-carton-label">
                 ${buildPackageLabel(gamePackage.label)}
+                <button type="button" class="game-label-zoom d-md-none" aria-labelledby="game-zoom-label-button"></button>
             </div>`;
     } else {
         sideContent = `<div class="game-carton-decor" aria-hidden="true">${buildCartonDecor(gamePackage, side.name)}</div>`;
@@ -392,8 +393,10 @@ gameCartonPlace.addEventListener("pointercancel", function () {
     endDrag();
 });
 
-// The window with the big label and the purchase order next to it
-const gameLabelModal = new bootstrap.Modal(document.getElementById("game-label-modal"));
+// The window with the big label and the purchase order next to it, and the button that opens it on a computer
+const gameLabelModalElement = document.getElementById("game-label-modal");
+const gameLabelModal = new bootstrap.Modal(gameLabelModalElement);
+const gameZoomLabelButton = document.getElementById("game-zoom-label-button");
 
 // Open the window with the label and the order of the current package
 function openLabelZoom() {
@@ -409,7 +412,24 @@ function openLabelZoom() {
 }
 
 // The "enlarge label" button
-document.getElementById("game-zoom-label-button").addEventListener("click", openLabelZoom);
+gameZoomLabelButton.addEventListener("click", openLabelZoom);
+
+// The magnifier on the label (phone only) opens the same window. This also works with the keyboard
+gameCartonPlace.addEventListener("click", function (event) {
+    if (event.target.closest(".game-label-zoom")) {
+        openLabelZoom();
+    }
+});
+
+// When the window closes, the focus goes back to the button that opens it on this screen:
+// the magnifier on a phone, and the "enlarge label" button on a computer
+gameLabelModalElement.addEventListener("hidden.bs.modal", function () {
+    if (phoneScreen.matches) {
+        gameCartonPlace.querySelector(".game-label-zoom").focus();
+    } else {
+        gameZoomLabelButton.focus();
+    }
+});
 
 
 // =========================================================

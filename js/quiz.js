@@ -13,6 +13,11 @@ function isTypedAnswer(item) {
     return item.type === "number" || item.type === "text";
 }
 
+// Is it a whole number, 0 or more? A quantity cannot be negative or have a decimal point. The game uses it too
+function isValidQuantity(number) {
+    return Number.isInteger(number) && number >= 0;
+}
+
 // Build the answers of a question: checkboxes or radio buttons.
 // groupId = the name that connects all the answers of the same question
 function buildOptions(groupId, inputType, options) {
@@ -322,7 +327,7 @@ function checkRadioGroup(question) {
     showFeedback(question.id, status, chosenOption.message);
 }
 
-// Check a typed number. Letters or a number that is not whole = invalid
+// Check a typed number. Letters, a negative number or a number that is not whole = invalid
 function checkNumberField(part) {
     const input = document.getElementById(part.id);
     let status;
@@ -332,7 +337,7 @@ function checkNumberField(part) {
         status = "invalid";
     } else if (input.value === "") {
         status = "missing";
-    } else if (!Number.isInteger(Number(input.value))) {
+    } else if (!isValidQuantity(Number(input.value))) {
         status = "invalid";
     } else if (Number(input.value) === part.answer) {
         status = "correct";
