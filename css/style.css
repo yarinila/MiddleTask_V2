@@ -1399,6 +1399,12 @@ h3 {
     line-height: var(--line-height-heading);
 }
 
+/* The red star of a question that must be answered.
+   A little darker than the red of errors, so it is clear also on the gray background */
+.required-mark {
+    color: color-mix(in srgb, var(--color-stamp-red) 70%, var(--color-ink));
+}
+
 /* One part of question 3, with a dashed line between the parts */
 .quiz-part {
     margin-top: 1.5rem;

@@ -85,12 +85,12 @@ function buildDeliveryNote(note) {
 function buildPart(part) {
 
     // Typing a number or a text. aria-describedby connects the feedback to the field, for screen readers.
-    // 255 = the longest answer that the LMS can save
+    // 255 = the longest answer that the LMS can save. aria-required = screen readers hear that the field must be filled in
     if (isTypedAnswer(part)) {
         return `
             <div class="quiz-part">
                 <label class="form-label" for="${part.id}">${part.label}</label>
-                <input class="form-control" type="${part.type}" id="${part.id}" name="${part.id}" maxlength="255" aria-describedby="${part.id}-feedback">
+                <input class="form-control" type="${part.type}" id="${part.id}" name="${part.id}" maxlength="255" aria-required="true" aria-describedby="${part.id}-feedback">
                 ${buildFeedback(part.id)}
             </div>`;
     }
@@ -126,11 +126,15 @@ function buildPart(part) {
 // Build one question, by its type
 function buildQuestion(question) {
 
+    // The title of the question, with a red star that shows it must be answered.
+    // Screen readers do not hear the star. They hear the hidden text after it instead
+    const title = `${question.title} <span class="required-mark" aria-hidden="true">*</span> <span class="visually-hidden">(שאלת חובה)</span>`;
+
     // A question with a few right answers. The answers are short, so they are side by side
     if (question.type === "checkbox") {
         return `
             <fieldset class="quiz-question" id="${question.id}">
-                <legend>${question.title}</legend>
+                <legend>${title}</legend>
                 <p>${question.instructions}</p>
                 <div class="quiz-options-grid">
                     ${buildOptions(question.id, "checkbox", question.options)}
@@ -143,7 +147,7 @@ function buildQuestion(question) {
     if (question.type === "radio") {
         return `
             <fieldset class="quiz-question" id="${question.id}">
-                <legend>${question.title}</legend>
+                <legend>${title}</legend>
                 <p>${question.scenario}</p>
                 <p>${question.question}</p>
                 ${buildOptions(question.id, "radio", question.options)}
@@ -166,7 +170,7 @@ function buildQuestion(question) {
 
     return `
         <fieldset class="quiz-question" id="${question.id}">
-            <legend>${question.title}</legend>
+            <legend>${title}</legend>
             <p>${question.scenario}</p>
             <div class="row g-4">
                 <div class="col-lg-5 order-lg-2 d-none d-md-block">
